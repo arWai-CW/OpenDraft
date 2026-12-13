@@ -165,7 +165,8 @@
       "optional": "ଇଚ୍ଛାଧୀନ",
       "testing": "ପରୀକ୍ଷା ହେଉଛି…",
       "test": "ସଂଯୋଗ ପରୀକ୍ଷା କରନ୍ତୁ",
-      "saveFailed": "ଏହି ଡିଭାଇସରେ ସେଟିଂସ୍ ସେଭ୍ କରିହେଲା ନାହିଁ: {{message}}"
+      "saveFailed": "ଏହି ଡିଭାଇସରେ ସେଟିଂସ୍ ସେଭ୍ କରିହେଲା ନାହିଁ: {{message}}",
+      "geminiModelHint": "Pick a Gemini model such as gemini-2.5-flash; the default suits most scripts."
     }
   },
   "readingTime": {

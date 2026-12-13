@@ -166,7 +166,8 @@
       "optional": "opcional",
       "testing": "Probando…",
       "test": "Probar conexión",
-      "saveFailed": "No se pudieron guardar los ajustes en este dispositivo: {{message}}"
+      "saveFailed": "No se pudieron guardar los ajustes en este dispositivo: {{message}}",
+      "geminiModelHint": "Elige un modelo de Gemini como gemini-2.5-flash; el predeterminado sirve para la mayoría de los guiones."
     }
   },
   "readingTime": {

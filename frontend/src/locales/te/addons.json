@@ -165,7 +165,8 @@
       "optional": "ఐచ్ఛికం",
       "testing": "పరీక్షిస్తోంది…",
       "test": "కనెక్షన్‌ను పరీక్షించు",
-      "saveFailed": "ఈ డివైస్‌లో సెట్టింగ్స్‌ను సేవ్ చేయలేకపోయాం: {{message}}"
+      "saveFailed": "ఈ డివైస్‌లో సెట్టింగ్స్‌ను సేవ్ చేయలేకపోయాం: {{message}}",
+      "geminiModelHint": "Pick a Gemini model such as gemini-2.5-flash; the default suits most scripts."
     }
   },
   "readingTime": {

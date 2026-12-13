@@ -165,7 +165,8 @@
       "optional": "ಐಚ್ಛಿಕ",
       "testing": "ಪರೀಕ್ಷಿಸಲಾಗುತ್ತಿದೆ…",
       "test": "ಸಂಪರ್ಕ ಪರೀಕ್ಷಿಸಿ",
-      "saveFailed": "ಈ ಸಾಧನದಲ್ಲಿ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ: {{message}}"
+      "saveFailed": "ಈ ಸಾಧನದಲ್ಲಿ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ: {{message}}",
+      "geminiModelHint": "Pick a Gemini model such as gemini-2.5-flash; the default suits most scripts."
     }
   },
   "readingTime": {

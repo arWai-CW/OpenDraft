@@ -1,0 +1,1043 @@
+{
+  "synopsis": {
+    "title": "劇情摘要",
+    "manualSuffix": "（手動）",
+    "placeholder": "為這個場景撰寫劇情摘要...",
+    "sceneDuration": "場景時長",
+    "auto": "自動",
+    "manual": "手動",
+    "sceneColor": "場景顏色",
+    "customColor": "自訂顏色",
+    "pageSingular": "{{n}} 頁",
+    "pagePlural": "{{n}} 頁",
+    "autoWithDuration": "自動 ({{duration}})",
+    "colors": {
+      "violet": "紫羅蘭",
+      "indigo": "靛藍",
+      "blue": "藍色",
+      "green": "綠色",
+      "yellow": "黃色",
+      "orange": "橙色",
+      "red": "紅色",
+      "black": "黑色",
+      "white": "白色",
+      "none": "無顏色"
+    }
+  },
+  "scriptProfile": {
+    "title": "型別與節奏",
+    "pacing": "節奏",
+    "pacingHelp": "影片將如何與頁面對應。它會調整預估播放時間；您手動設定的場景時長將保留。",
+    "genre": "型別",
+    "genreHelp": "選擇適合的多項型別，或新增您自己的型別。將與劇本一起儲存。",
+    "genresGroup": "型別列表",
+    "remove": "移除",
+    "removeGenre": "移除 {{genre}}",
+    "customPlaceholder": "新增您自己的型別，例如慢節奏新西部",
+    "addGenre": "新增一個型別",
+    "maxGenres": "最多 {{max}} 個型別。",
+    "saveFailed": "無法儲存：{{message}}",
+    "pace": {
+      "brisk": {
+        "label": "輕快",
+        "description": "說話快速、剪接迅速、對話重疊——螢幕時間短於頁面時間。"
+      },
+      "standard": {
+        "label": "標準",
+        "description": "一頁 ≈ 一分鐘。適合大多數劇本。"
+      },
+      "measured": {
+        "label": "衡量",
+        "description": "慢節奏或沉思——長時間沉默、停留畫面、定格片刻，其播放時間比閱讀時間還長。"
+      }
+    },
+    "genres": {
+      "action": "動作",
+      "adventure": "冒險",
+      "animation": "動畫",
+      "biopic": "傳記",
+      "comedy": "喜劇",
+      "comingOfAge": "成長",
+      "crime": "犯罪",
+      "darkComedy": "黑色喜劇",
+      "documentary": "紀錄片",
+      "drama": "劇情",
+      "family": "家庭",
+      "fantasy": "奇幻",
+      "historical": "歷史",
+      "horror": "驚悚恐怖",
+      "legal": "法律",
+      "musical": "音樂劇",
+      "mystery": "懸疑",
+      "noir": "黑色電影",
+      "political": "政治",
+      "psychologicalThriller": "心理驚悚",
+      "romance": "愛情",
+      "romanticComedy": "愛情喜劇",
+      "satire": "諷刺",
+      "sciFi": "科幻",
+      "sports": "運動",
+      "superhero": "超級英雄",
+      "thriller": "驚悚",
+      "war": "戰爭",
+      "western": "西部片"
+    }
+  },
+  "treatment": {
+    "placeholder": "開始撰寫您的提案…",
+    "backToProject": "返回專案",
+    "titlePlaceholder": "提案標題…",
+    "saving": "儲存中…",
+    "saved": "已儲存",
+    "saveFailed": "儲存失敗",
+    "saveTitle": "儲存 （⌘S）",
+    "loadFailed": "未能載入治療",
+    "changedOutside": "{{name}} 在 OpenDraft 之外被更改——也就是開啟了那個版本。",
+    "initializing": "正在初始化編輯器...",
+    "style": {
+      "paragraph": "段落",
+      "h1": "法案/章節",
+      "h2": "順序/節拍",
+      "h3": "子標題",
+      "blockquote": "區塊引言"
+    },
+    "tool": {
+      "bold": "粗體",
+      "italic": "斜體",
+      "underline": "底線",
+      "bulletList": "專案符號列表",
+      "numberedList": "編號列表",
+      "blockQuote": "引用"
+    },
+    "exportEpub": "匯出為 EPUB 電子書",
+    "exportEpubFailed": "無法匯出 EPUB",
+    "contents": "目錄"
+  },
+  "timeline": {
+    "title": "故事時間軸",
+    "sceneCount_other": "{{count}} 場景",
+    "beatCount_other": "{{count}} 節拍",
+    "meta": "{{scenes}} ·{{duration}}",
+    "summary": "{{scenes}} ·{{duration}}",
+    "summaryWithBeats": "{{scenes}} ·{{duration}} ·{{beats}}",
+    "empty": "目前還沒有場景。輸入場景標題（INT. 或 EXT.），它就會顯示在這裡。",
+    "scene": "場景",
+    "beats": "節拍",
+    "linked": "{{count}} 連結",
+    "colour": "顏色",
+    "colourOf": "顏色為{{name}}",
+    "plotlineLower": "劇情線",
+    "plotlineCap": "劇情簡介",
+    "plotlineName": "劇情線名稱",
+    "deletePlotlineTitle": "刪除劇情線",
+    "deleteNamed": "刪除 {{name}}",
+    "noPlotline": "沒有劇情線",
+    "addPlotline": "+ 新增劇情線",
+    "linkedBeats": "已連結事件",
+    "sceneTitle": "{{number}}。 {{heading}} — {{duration}}",
+    "goToScene": "{{scene}} — 前往場景",
+    "untitledBeat": "未命名事件",
+    "beatsTitle": "{{scene}}\n{{beats}}\n點選前往場景",
+    "beatsAtScene_other": "場景 {{number}} 的 {{count}} 事件 — 前往場景",
+    "thisPlotline": "此劇情線",
+    "cellOn": "{{scene}} — 在 {{name}} 中；點選移除",
+    "cellOff": "{{scene}} — 不在 {{name}} 中；點選新增",
+    "inNoPlotline": "{{scene}} — 不在任何劇情線中",
+    "addHint": "新增劇情線 — A 故事、B 故事、角色弧線 — 然後點選包含它的場景。",
+    "deleteHeader": "刪除劇情線",
+    "deleteConfirm": "刪除 “{{name}}”？它的場景和事件仍然保留在劇本中；只是離開此劇情線。",
+    "setupsPayoffs": "鋪陳與呼應",
+    "setupsSummary": "設定：{{setups}} · 未付款：{{unpaid}}",
+    "linksTitle": "{{scene}}\n{{items}}\n點選前往場景",
+    "linksAtScene": "場景 {{number}} 的設定與結果 — 前往場景",
+    "setupLine": "設定：{{label}}",
+    "unpaidSetupLine": "設定，無結果：{{label}}",
+    "payoffLine": "結果：{{label}}",
+    "orphanPayoffLine": "結果，無設定：{{label}}",
+    "untitledNote": "未命名筆記"
+  },
+  "indexCards": {
+    "title": "索引卡",
+    "sceneCount_other": "{{count}} 場景",
+    "undo": "復原（{{shortcut}}）",
+    "redo": "重做（{{shortcut}}）",
+    "cancelReorder": "取消重新排序",
+    "applyReorder": "將場景重新排序應用到劇本",
+    "noChanges": "無變更可應用",
+    "enterReorder": "進入拖放模式",
+    "reorder": "重新排序",
+    "exitFullscreen": "退出全螢幕",
+    "fullscreen": "全螢幕",
+    "close": "關閉索引卡",
+    "empty": "尚無場景。寫一個場景標題即可在此處看到索引卡。",
+    "dragToReorder": "拖曳以重新排序",
+    "goToScene": "點選以導航至場景",
+    "synopsisPlaceholder": "新增劇情摘要...",
+    "expandSynopsis": "展開劇情摘要",
+    "timeline": "時間軸",
+    "showTimeline": "顯示場景時間軸",
+    "hideTimeline": "隱藏場景時間軸",
+    "print": "列印…"
+  },
+  "outline": {
+    "title": "大綱",
+    "viewLabel": "大綱檢視",
+    "acts": "幕",
+    "sections": "章節",
+    "addAct": "幕",
+    "addSequence": "序列",
+    "addSection": "章節",
+    "close": "關閉大綱",
+    "empty": "還沒有場景。請撰寫場景標題，或新增一個幕、序列或章節。",
+    "writeSceneFirst": "先撰寫一個場景",
+    "tagScene": "將當前場景標記為新的序列",
+    "sequence": "序列",
+    "sequenceForScene": "場景 {{number}} 的序列",
+    "sequenceName": "序列名稱",
+    "renameSequence": "重新命名序列",
+    "deleteSequence": "刪除序列（可復原）",
+    "untitledSection": "未命名章節",
+    "target": "目標",
+    "targetTitle": "此場景的頁數目標",
+    "targetForScene": "場景 {{number}} 的頁數目標",
+    "targetProgress": "已撰寫頁數 / 頁數目標",
+    "targetFailed": "無法設定頁數目標。"
+  },
+  "relMap": {
+    "characterA": "角色 A",
+    "characterB": "角色 B",
+    "character": "角色",
+    "type": "型別",
+    "dynamic": "動態",
+    "description": "描述",
+    "descriptionPlaceholder": "描述關係...",
+    "select": "選擇...",
+    "selectCharacter": "選擇角色...",
+    "update": "更新",
+    "emptyTitle": "劇本中還沒有角色。",
+    "emptyHint": "將角色元素加入你的劇本以便在此檢視。",
+    "addRelationship": "+ 新增關係",
+    "viewProfile": "檢視檔案",
+    "zoomHint": "滾動以縮放。拖曳背景以平移。",
+    "fitTitle": "將所有角色調整至螢幕",
+    "fit": "適合",
+    "deleteRelationship": "刪除關係"
+  },
+  "relType": {
+    "allies": "盟友",
+    "rivals": "對手",
+    "family": "家人",
+    "romantic": "戀愛",
+    "mentor": "導師",
+    "antagonist": "反派",
+    "employer": "僱主",
+    "friends": "朋友"
+  },
+  "relDynamic": {
+    "stable": "穩定",
+    "evolving": "發展中",
+    "tense": "緊張",
+    "oneSided": "單方面",
+    "supportive": "支援",
+    "adversarial": "對立",
+    "complex": "複雜"
+  },
+  "role": {
+    "lead": "主角",
+    "supporting": "配角",
+    "featured": "特寫",
+    "background": "背景",
+    "dayPlayer": "臨時演員"
+  },
+  "locations": {
+    "title": "地點檔案",
+    "type": {
+      "interior": "室內",
+      "exterior": "室外",
+      "both": "皆有"
+    },
+    "loadFailed": "無法載入地點",
+    "discovered_other": "發現 {{count}} 個新地點",
+    "noneFound": "未找到新地點",
+    "discoveryFailed": "發現失敗",
+    "updated": "地點已更新",
+    "saveFailed": "儲存失敗",
+    "confirmDelete": "刪除地點「{{name}}」？場景標題將不會改變。",
+    "deleted": "位置已刪除",
+    "deleteFailed": "刪除失敗",
+    "skippedHeadings_other": "跳過含有換行的 {{count}} 場景標題",
+    "renamedHeadings_other": "已重新命名 {{count}} 場景標題",
+    "discoverTitle": "掃描劇本並自動建立位置條目",
+    "scanning": "掃描中…",
+    "discover": "⟳ 探索",
+    "searchPlaceholder": "搜尋位置…",
+    "emptyNone": "目前沒有位置。點選探索以從場景標題自動建立。",
+    "emptyNoMatch": "沒有位置符合您的搜尋。",
+    "fullName": "全名",
+    "typeLabel": "型別",
+    "address": "地址",
+    "contact": "聯絡方式",
+    "availability": "可用性",
+    "notes": "備註",
+    "aliases": "別名",
+    "tags": "標籤",
+    "noScenes": "沒有場景參考這個位置。",
+    "name": "名稱",
+    "images": "參考圖片",
+    "noImages": "目前沒有圖片。為此位置新增照片或參考藝術作品。",
+    "uploadImageTitle": "為此位置上傳新圖片",
+    "noImageAssets": "這個專案中沒有圖片資產。透過資產管理器或位置上的上傳按鈕上傳圖片。",
+    "tab": {
+      "details": "詳細資訊",
+      "production": "製作",
+      "scenes": "場景"
+    },
+    "noProject": "將劇本儲存到專案中以保留場景設定檔。",
+    "new": "新建",
+    "newTitle": "在任何場景撰寫之前手動新增一個地點",
+    "newPlaceholder": "地點名稱，例如 ROOFTOP",
+    "noAddress": "尚無地址",
+    "scenesSetHere": "在此設定的場景",
+    "backToList": "返回場景設定檔",
+    "rename": "重新命名",
+    "alsoRenameHeadings": "也在每個場景標題中重新命名",
+    "description": "它的外觀",
+    "descriptionPlaceholder": "觀眾看到的：大小、光線、材質",
+    "fullNamePlaceholder": "比場景標題使用的名稱更長",
+    "looks": "外觀",
+    "looksHelp": "場景選擇一個",
+    "noLooks": "尚無外觀。新增「白天」和「夜晚」，或像「派對穿著」的外觀。",
+    "lookName": "外觀名稱",
+    "removeLook": "移除{{look}}",
+    "newLookPlaceholder": "新外觀，例如「夜晚」",
+    "addLook": "新增外觀",
+    "noAliases": "無",
+    "aliasPlaceholder": "另一個標題使用的名稱",
+    "addAlias": "新增",
+    "addAliasTitle": "計算此名稱下的場景為此地點",
+    "removeAlias": "移除{{alias}}",
+    "noTags": "無",
+    "tagPlaceholder": "新標籤",
+    "addTag": "新增",
+    "removeTag": "移除{{tag}}",
+    "lookInScene": "場景{{n}}中的外觀",
+    "settingPlaceholder": "這場景有什麼不同？",
+    "settingInScene": "場景設定 {{n}}",
+    "settingShort": "設定",
+    "whoShort": "誰",
+    "whoIsHere": "誰在這裡，以及在哪裡",
+    "thenJoin": "，那麼",
+    "noCostumeSet": "沒有服裝套裝"
+  },
+  "tags": {
+    "title": "製作標籤",
+    "hideHighlights": "隱藏標籤高亮",
+    "showHighlights": "顯示標籤重點",
+    "closePanel": "關閉生產標籤面板",
+    "tabView": "檢視",
+    "tabManage": "管理",
+    "createTag": "建立標籤",
+    "empty": "還沒標籤。",
+    "selectText": "在編輯器中選取文字以建立標籤。",
+    "entityCount_other": "{{count}} 實體",
+    "occurrenceCount_other": "{{count}} 出現次數",
+    "countsTitle": "{{entities}}, {{occurrences}}",
+    "firstOccurrence": "導覽至首次出現地點",
+    "hasNotes": "附註",
+    "hideOccurrences": "隱藏出現次數",
+    "showOccurrences": "顯示出現事件",
+    "hideOccurrencesFor": "隱藏出現次數 {{name}}",
+    "showOccurrencesFor": "顯示出現次數 {{name}}",
+    "gotoOccurrence": "前往此事件",
+    "untitledScene": "無題場景",
+    "pendingTag": "標籤：「{{text}}」",
+    "pendingTarget": "{{category}} → 「{{text}}」",
+    "cancelPending": "取消待選標籤",
+    "selectCategory": "選擇一個分類：",
+    "createNew": "新建：",
+    "entityPlaceholder": "實體名稱...",
+    "newEntityName": "新實體名稱",
+    "create": "建立",
+    "addToExisting": "或新增到現有：",
+    "backToCategories": "← 返回分類",
+    "noCategories": "尚無分類。請在下方新增一個。",
+    "deleteCategory": "刪除自訂分類",
+    "deleteCategoryNamed": "刪除自訂分類 {{name}}",
+    "clickToEdit": "點選以編輯",
+    "deleteEntity": "刪除實體及所有出現",
+    "deleteEntityNamed": "刪除實體 {{name}} 及所有出現",
+    "name": "名稱",
+    "editNameFor": "編輯 {{name}} 的名稱",
+    "notesPlaceholder": "新增詳細資訊：描述、需求、預算註記...",
+    "notesFor": "{{name}} 的註記",
+    "occurrencesHeading": "出現次數 ({{count}})",
+    "removeOccurrence": "移除此出現",
+    "removeOccurrenceOf": "移除 {{name}} 的出現",
+    "categoryPlaceholder": "分類名稱...",
+    "newCategoryName": "新分類名稱",
+    "newCategoryColor": "新分類顏色",
+    "addCategory": "+ 新增分類",
+    "category": {
+      "cast": "演員",
+      "extras": "臨時演員",
+      "stunts": "特技",
+      "vehicles": "車輛",
+      "props": "道具",
+      "specialEffects": "特效",
+      "costumes": "服裝  ",
+      "makeup": "化妝/髮型  ",
+      "animals": "動物  ",
+      "animalHandler": "動物馴養師  ",
+      "music": "音樂  ",
+      "sound": "音效  ",
+      "setDressing": "場景佈置  ",
+      "greenery": "綠化  ",
+      "specialEquipment": "特殊裝置  ",
+      "security": "保安  ",
+      "additionalLabor": "額外人力  ",
+      "vfx": "視覺特效  ",
+      "opticalFx": "光學特效  ",
+      "mechanicalFx": "機械特效  "
+    }
+  },
+  "navigator": {
+    "tabs": {
+      "scenes": "場景",
+      "pages": "頁數  ",
+      "locations": "拍攝地點  ",
+      "structure": "結構  ",
+      "bookmarks": "書籤  "
+    },
+    "close": "關閉導航  ",
+    "filterScenes": "篩選場景  ",
+    "characterFilter": "角色…  ",
+    "locationFilter": "地點…  ",
+    "intExtFilter": "室內/室外…  ",
+    "timeFilter": "時段…  ",
+    "allColors": "所有顏色  ",
+    "synopsisFilter": "劇情摘要包含…  ",
+    "clearAll": "清除全部  ",
+    "searchPlaceholder": "搜尋標題和劇情摘要…  ",
+    "noMatch": "目前篩選條件下沒有符合的場景。  ",
+    "noScenes": "尚無場景。請先開始撰寫場景標題（室內或室外）。  ",
+    "actTitle": "幕 {{number}}  ",
+    "plotline": "劇情簡介",
+    "pageSingular": "{{n}} 頁",
+    "pagePlural": "{{n}} 頁",
+    "pageAndDuration": "{{pages}} · {{duration}}  ",
+    "noPages": "尚無頁面。請開始撰寫以檢視頁面預覽。  ",
+    "pageLabel": "頁 {{label}}  ",
+    "sectionCount_other": "{{count}} 節",
+    "actCount_other": "{{count}} 幕  ",
+    "actCountNone": "— 幕  ",
+    "outline": "大綱",
+    "untitledSection": "未命名章節",
+    "noStructure": "尚無結構。新增大綱標題的章節，從元素選擇器插入幕分隔符，或開始撰寫場景。  ",
+    "noBookmarks": "尚無書籤。右鍵點選一行並選擇「新增書籤…」，或使用 編輯 → 新增書籤…  ",
+    "goToBookmark": "前往書籤  ",
+    "renameBookmark": "重新命名書籤  ",
+    "renameBookmarkNamed": "重新命名書籤 {{name}}  ",
+    "removeBookmark": "移除書籤  ",
+    "removeBookmarkNamed": "移除書籤 {{name}}  ",
+    "noLocations": "尚無地點。像「INT. COFFEE SHOP - DAY」的場景標題將顯示在此處。  ",
+    "renameLocation": "重新命名地點  ",
+    "skippedHeadings_other": "跳過含有換行的 {{count}} 場景標題",
+    "showAllSynopses": "顯示所有摘要  ",
+    "hideAllSynopses": "隱藏所有摘要  ",
+    "expandScene": "顯示摘要  ",
+    "collapseScene": "隱藏摘要  ",
+    "changeColor": "場景顏色  ",
+    "changeColorFor": "場景 {{number}} 顏色  ",
+    "headingFontScript": "以劇本字型顯示標題  ",
+    "headingFontInterface": "以介面字型顯示標題  ",
+    "startsOnPage": "從第 {{label}} 頁開始  ",
+    "synopsisFor": "{{heading}} 的摘要",
+    "synopsisEditHint": "輸入儲存 ·Shift+Enter 可新增一行 ·Esc 鍵取消",
+    "clickToEditSynopsis": "點選以編輯摘要",
+    "clickToAddSynopsis": "補充劇情簡介......",
+    "moreSceneOptions": "更多...",
+    "moreSceneOptionsTitle": "劇情簡介、色彩與場景長度",
+    "sceneNotFound": "那場戲已經不在劇本裡了。",
+    "sceneSaveFailed": "場景無法挽救。再試一次。"
+  },
+  "beatBoard": {
+    "title": "節奏板",
+    "beatCount_other": "{{count}} 節拍",
+    "autoArrange": "自動排列",
+    "autoArrangeTitle": "自動排列 — 基於欄位的版面配置",
+    "custom": "自訂",
+    "customTitle": "自訂排列 — 自由擺放",
+    "addColumn": "+ 新增欄位",
+    "addBeat": "+ 新增節拍",
+    "close": "接近淘汰牌",
+    "empty": "節奏是你故事的轉折點。加入一欄——一個行動、一個序列——然後再加入節拍。",
+    "columnName": "欄位名稱...",
+    "restoreColumn": "還原欄位",
+    "maximizeColumn": "最大化欄位",
+    "deleteColumn": "刪除欄位",
+    "removePreview": "移除預覽",
+    "fillCard": "填寫卡片",
+    "resetImageSize": "重設影像大小",
+    "removeImage": "移除影像",
+    "defaultSize": "預設大小",
+    "beatTitle": "擊敗冠軍...",
+    "deleteBeat": "刪除節拍",
+    "describe": "描述一下這個節拍......",
+    "plotline": "劇情簡介",
+    "plotlines": "劇情線",
+    "goToScene": "前往場景 {{scene}}",
+    "sceneDeleted": "場景已刪除",
+    "sceneDeletedTitle": "此節點所連結的場景已不在劇本中。撤銷刪除可恢復連結。",
+    "removeLink": "移除此連結",
+    "removeLinkAria": "移除與已刪除場景的連結",
+    "color": "顏色",
+    "noColor": "無顏色",
+    "linkedScenes": "連結場景",
+    "noScenesYet": "劇本中尚無場景。",
+    "findScene": "尋找場景...",
+    "findSceneAria": "尋找場景",
+    "noSceneMatches": "無符合的場景。",
+    "attachImage": "附加圖片",
+    "resetSize": "重置大小",
+    "toast": {
+      "readOnly": "此劇本為唯讀，因此無法將節點連結到新場景。",
+      "sceneMoved": "該場景已移動。再次開啟列表並選擇它。",
+      "suggesting": "在建議時無法連結該場景。請作家來連結它。",
+      "linkFailed": "無法將節點連結到該場景。",
+      "sceneGone": "那場戲已經不在劇本裡了。"
+    }
+  },
+  "characters": {
+    "title": "角色檔案",
+    "tableReadVoice": "閱劇角色配音",
+    "field": {
+      "description": "描述",
+      "gender": "性別",
+      "age": "年齡",
+      "role": "角色",
+      "backstory": "背景故事",
+      "arc": "角色發展",
+      "speechPattern": "說話習慣",
+      "vocabulary": "詞彙",
+      "verbalTics": "語言口癖",
+      "image": "圖片",
+      "voiceProfile": "聲音檔案  ",
+      "sampleDialogue": "範例對話  ",
+      "color": "顏色",
+      "highlight": "精選  "
+    },
+    "placeholder": {
+      "description": "一位五十多歲的疲憊偵探，被一宗懸案所困擾…  ",
+      "gender": "例如 男性  ",
+      "age": "例如 30多歲  ",
+      "backstory": "角色歷史、動機、秘密…  ",
+      "arc": "這個角色在故事中如何改變…  ",
+      "speechPatternShort": "簡短句子，正式語氣…  ",
+      "vocabularyShort": "受過教育，使用法律術語…  ",
+      "verbalTicsShort": "經常說『你看』…  ",
+      "sampleDialogueShort": "3-5 句代表性臺詞…  ",
+      "relationship": "描述關係...",
+      "search": "搜尋角色  ",
+      "filterImages": "按名稱篩選…  "
+    },
+    "selectCharacter": "選擇角色...",
+    "imageUploaded": "上傳的圖片  ",
+    "imageUploadFailed": "圖片上傳失敗：{{message}}  ",
+    "unknownError": "未知錯誤  ",
+    "setPrimaryImage": "設為主要圖片  ",
+    "removeImage": "移除影像",
+    "uploadImageTitle": "為此角色上傳新圖片  ",
+    "uploading": "上傳中…  ",
+    "uploadImage": "上傳圖片  ",
+    "fromAssetsTitle": "關聯現有專案資產  ",
+    "fromAssets": "從資產中選擇  ",
+    "customColor": "自訂顏色",
+    "removeRelationship": "移除關係  ",
+    "addRelationship": "+ 新增  ",
+    "noRelationships": "尚未定義任何關係  ",
+    "tabProfiles": "檔案  ",
+    "tabMap": "關係圖  ",
+    "buildFromScript": "從劇本建立",
+    "buildFromScriptTitle": "掃描劇本中的角色，並從動作行提取描述",
+    "sort": {
+      "label": "排序",
+      "name": "名稱",
+      "importance": "重要性",
+      "scenes": "場景",
+      "dialogues": "對白",
+      "appearance": "外貌"
+    },
+    "noMatch": "沒有符合搜尋的角色。",
+    "noneDetected": "未檢測到角色。請在劇本中新增角色元素。",
+    "notInScript": "劇本中不存在",
+    "navigateToFirst": "點選以導航至首次出現",
+    "linesShort_other": "{{count}} 行",
+    "scenesShort_other": "{{count}} 場景",
+    "profileCompleteness": "個人資料：{{filled}}/{{total}}",
+    "renameEverywhere": "在所有地方重新命名角色",
+    "renameNamed": "重新命名 {{name}}",
+    "referredButton": "劇本中引用（{{n}}）",
+    "referredTitle": "劇本中引用",
+    "referredHelp": "動作行中的大寫名稱，但尚未包含在角色列表中。",
+    "addToList": "新增至角色列表",
+    "selectImageFor": "選擇 {{name}} 的圖片",
+    "noImageAssets": "這個專案中沒有圖片資產。請透過資產管理器或角色上的上傳按鈕上傳圖片。",
+    "alreadyAssociated": "已關聯",
+    "associateNamed": "關聯 {{name}}",
+    "linked": "已連結",
+    "removeTitle": "移除角色",
+    "removeConfirm": "要從角色列表中移除“{{name}}”嗎？",
+    "tab": {
+      "profile": "個人資料",
+      "story": "故事",
+      "voice": "聲音",
+      "relationships": "人際關係",
+      "scenes": "場景"
+    },
+    "noRole": "無角色",
+    "noDescription": "尚無描述",
+    "backToList": "返回角色資料",
+    "rename": "重新命名",
+    "costumes": "服裝  ",
+    "costumesHelp": "場景可從這些選擇",
+    "noCostumes": "尚無服裝。請在下方命名一個，或從場景詳情中新增。",
+    "costumeName": "服裝名稱",
+    "removeCostume": "移除 {{costume}}",
+    "newCostumePlaceholder": "新服裝，例如 廚師制服",
+    "addCostume": "新增服裝",
+    "openMap": "開啟人際關係圖",
+    "noScenesYet": "尚未在劇本中出現。當此角色有戲份或被新增到場景詳情中時，場景會顯示在這裡。",
+    "allScenes_other": "所有 {{count}} 場景",
+    "then": "然後",
+    "change": "更改",
+    "notSet": "未設定",
+    "alone": "單獨",
+    "col": {
+      "number": "否。",
+      "scene": "場景",
+      "location": "位置",
+      "costumes": "服裝，按順序",
+      "with": "與",
+      "lines": "對白"
+    },
+    "traits": "你的欄位",
+    "traitsHelp": "每個角色的種族、殘障、年齡範圍…",
+    "traitValue": "{{field}} 的 {{name}}",
+    "addTrait": "新增欄位",
+    "newTraitPlaceholder": "新欄位，例如：族裔",
+    "traitLimit": "最多 {{count}} 個欄位",
+    "removeTrait": "從每個角色移除 {{field}} 欄位",
+    "removeTraitTitle": "移除欄位",
+    "removeTraitConfirm": "從每個角色移除 {{field}} 欄位及其內容？"
+  },
+  "storyMap": {
+    "title": "故事地圖",
+    "measureIn": "測量地圖單位",
+    "pages": "頁數  ",
+    "pagesTip": "按頁數長度調整場景大小",
+    "time": "時間",
+    "timeTip": "按預估螢幕時間調整場景大小",
+    "pagesTotal": "{{pages}} 頁",
+    "pagesShort": "{{pages}}頁",
+    "noLength": "尚無長度",
+    "close": "關閉 {{title}}",
+    "empty": "目前還沒有場景。輸入場景標題（INT. 或 EXT.），它就會顯示在這裡。"
+  },
+  "splitScreen": {
+    "pageView": "頁面檢視",
+    "closePageView": "關閉頁面檢視",
+    "noPages": "尚無頁面。開始寫作，頁面將會出現在此處。",
+    "close": "關閉分割畫面",
+    "research": "研究",
+    "closeResearch": "關閉研究",
+    "researchFile": "顯示檔案",
+    "researchChoose": "選擇檔案…",
+    "researchPick": "選擇上方檔案以在劇本旁閱讀",
+    "researchNoProject": "研究顯示專案的檔案。將此劇本儲存到專案中以使用它。",
+    "researchNoFiles": "此專案目前尚無檔案。請在資產管理器中新增 PDF、影像或已儲存的網頁。",
+    "researchLoadFailed": "無法載入專案的檔案。"
+  },
+  "storyPanels": {
+    "wideView": "寬螢幕檢視",
+    "sideView": "回到側邊面板"
+  },
+  "sceneDetails": {
+    "title": "場景詳情",
+    "countOf": "{{n}} ／ {{total}}",
+    "followsCursor": "跟隨遊標",
+    "noScenes": "尚無場景。撰寫場景標題，其詳情將顯示於此。",
+    "untitled": "未命名場景",
+    "previousScene": "上一場景",
+    "nextScene": "下一場景",
+    "goToScene": "前往劇本中的此場景",
+    "synopsis": "劇情摘要",
+    "synopsisPlaceholder": "此場景中發生了什麼？",
+    "storyDay": "故事日",
+    "storyDayPlaceholder": "例如：DAY 1, NIGHT 1",
+    "storyDaySame": "與之前相同：{{day}}",
+    "storyDayNext": "接下來：{{day}}",
+    "location": "位置",
+    "noLocation": "場景標題未指明地點。",
+    "locationNotRecorded": "尚未加入地點資料庫。",
+    "locationAdded": "已將 {{name}} 加入地點資料庫",
+    "look": "外觀",
+    "lookAuto": "如標題所示 ({{look}})",
+    "lookNone": "尚未選擇外觀",
+    "noLooks": "此地點尚無外觀。",
+    "addLooks": "新增外觀",
+    "setting": "這個場景的設定",
+    "settingPlaceholder": "這個場景的地點有什麼不同？",
+    "characters": "角色",
+    "costumesInOrder": "服裝排列順序",
+    "noCharacters": "這個場景還沒有人說話。",
+    "lines_other": "{{count}} 行",
+    "doesNotSpeak": "不說話",
+    "fromStart": "從一開始",
+    "whenPlaceholder": "變化何時發生？",
+    "whenLabel": "當 {{name}} 變成 {{costume}} 時",
+    "moveEarlier": "之前",
+    "moveLater": "之後",
+    "moveEarlierNamed": "之前穿 {{costume}}",
+    "moveLaterNamed": "之後穿 {{costume}}",
+    "removeCostume": "移除 {{costume}}",
+    "costumeGone": "已刪除的服裝",
+    "chooseCostume": "選擇一套服裝…",
+    "addAnotherCostume": "新增另一套服裝…",
+    "addCostumeFor": "為 {{name}} 新增服裝",
+    "newCostume": "新服裝…",
+    "newCostumeFor": "{{name}} 的新服裝名稱",
+    "newCostumePlaceholder": "服裝名稱",
+    "addPresent": "新增在場但不說話的人…",
+    "removePresent": "將 {{name}} 從此場景中移除",
+    "tagged": "在此場景中被標記",
+    "noTags": "這裡還沒有標記。先在劇本中選擇文字，然後選擇標記。",
+    "shots": "鏡頭",
+    "shotsHint": "劇本中的鏡頭臺詞",
+    "noShots": "這個場景中沒有鏡頭臺詞。劇本中寫的鏡頭會顯示在這裡。",
+    "emptyShot": "（空鏡頭）",
+    "shotCostume": "鏡頭 {{n}} 中 {{name}} 穿什麼服裝",
+    "saveFailed": "無法儲存場景。請再試一次。",
+    "addFrame": "為鏡頭 {{n}} 新增分鏡畫面",
+    "frameFailed": "無法新增畫面：{{message}}",
+    "shotField": {
+      "size": "鏡頭 {{n}} 的尺寸",
+      "angle": "鏡頭 {{n}} 的角度",
+      "movement": "鏡頭 {{n}} 的攝影機移動",
+      "lens": "鏡頭 {{n}} 的鏡頭",
+      "setup": "鏡頭 {{n}} 的設定時間，單位為分鐘"
+    },
+    "shotFieldEmpty": {
+      "size": "尺寸",
+      "angle": "角度",
+      "movement": "移動"
+    },
+    "lensPlaceholder": "鏡頭",
+    "setupMinutes": "最少設定時間"
+  },
+  "popout": {
+    "movePanel": "將 {{panel}} 移到新視窗",
+    "addTo": "新增到 {{window}} 視窗",
+    "moveMenu": "移動 {{panel}}…",
+    "windowTabs": "此視窗中的面板",
+    "returnPanel": "將 {{panel}} 返回主視窗",
+    "return": "返回主視窗",
+    "failed": "無法開啟新視窗。",
+    "popupsHint": "如果此網站封鎖了彈出視窗，請允許它們並再試一次。",
+    "panelFailed": "此面板無法在此顯示。"
+  },
+  "export": {
+    "outlineTitle": "匯出大綱",
+    "beatBoardTitle": "匯出節奏板",
+    "outlineDocument": "{{title}}：大綱",
+    "beatBoardDocument": "{{title}}：節奏板",
+    "groupBy": "依此分類",
+    "groupActs": "幕",
+    "groupSections": "章節",
+    "groupScenes": "僅場景",
+    "partsLabel": "要包含的部分",
+    "selectAll": "全部",
+    "selectNone": "無",
+    "preview": "預覽",
+    "emptyOutline": "尚無場景。",
+    "emptyBoard": "節奏板尚無欄位。",
+    "nothingChosen": "至少選擇一個部分以匯出。",
+    "exportMarkdown": "匯出 Markdown",
+    "exportPdf": "匯出 PDF",
+    "exported": "已匯出 {{name}}。",
+    "exportFailed": "無法匯出：{{message}}",
+    "beforeFirstAct": "第一步劇情前",
+    "outsideSections": "第一部分前",
+    "allScenes": "所有場景",
+    "missingScene": "缺少場景",
+    "untitledBeat": "未命名事件",
+    "linkedScenes": "場景：{{scenes}}"
+  },
+  "cards": {
+    "title": "列印索引卡",
+    "intro": "為每個選擇的場景列印一張卡片：其場景顏色編號、標題和摘要。",
+    "paper": "列印於",
+    "paperCards": "3 × 5 索引卡，每張一張",
+    "paperA6": "A6 卡片，每張一張紙  ",
+    "paperSheet": "空白紙，每張紙四張卡片，可剪下  ",
+    "sheetFallback": "你的劇本紙張太小，每張紙無法放四張卡片，因此它們將印在 {{paper}} 上。  ",
+    "showLengths": "顯示每個場景的長度和螢幕時間  ",
+    "length_other": "{{pages}} 頁 · {{time}}  ",
+    "continued": "（續）  "
+  },
+  "beatTemplates": {
+    "open": "範本…  ",
+    "title": "從故事結構開始  ",
+    "choose": "結構  ",
+    "add": "加入板上  ",
+    "addedAfter": "它的幕將加在板上已經存在的列之後。復原可將它們拿回。  ",
+    "template": {
+      "threeAct": {
+        "name": "三幕結構  ",
+        "hint": "設定、對抗和解決，由兩個情節點轉折。  "
+      },
+      "fifteenBeats": {
+        "name": "十五節拍表  ",
+        "hint": "Blake Snyder 《拯救貓咪！》中的節拍，適用於長片電影。  "
+      },
+      "herosJourney": {
+        "name": "英雄之旅  ",
+        "hint": "Christopher Vogler 的十二個階段，依 Joseph Campbell 之理念。  "
+      },
+      "storyCircle": {
+        "name": "故事圓圈  ",
+        "hint": "Dan Harmon 的八步：角色出發、改變並回來。  "
+      },
+      "sequences": {
+        "name": "八序列",
+        "hint": "影片分為八個序列，每個約十五分鐘。"
+      },
+      "fiveAct": {
+        "name": "五幕結構",
+        "hint": "弗雷塔克金字塔，如同古典戲劇和許多電視劇集。"
+      }
+    },
+    "column": {
+      "actOne": "第一幕",
+      "actTwo": "第二幕",
+      "actThree": "第三幕",
+      "actFour": "第四幕",
+      "actFive": "第五幕",
+      "departure": "出發",
+      "initiation": "開端",
+      "return": "歸來",
+      "order": "秩序",
+      "chaos": "混亂",
+      "orderAgain": "秩序恢復"
+    },
+    "beat": {
+      "setup": {
+        "title": "設定",
+        "text": "英雄的世界，以及其中缺少的東西。"
+      },
+      "incitingIncident": {
+        "title": "觸發事件",
+        "text": "擾亂英雄世界的事件。"
+      },
+      "plotPointOne": {
+        "title": "第一劇情轉折點",
+        "text": "英雄承諾追求目標；故事進入轉折。"
+      },
+      "risingAction": {
+        "title": "上升行動",
+        "text": "障礙增加，風險升高。"
+      },
+      "midpoint": {
+        "title": "中點",
+        "text": "一個虛假的勝利或失敗，改變遊戲局勢。"
+      },
+      "plotPointTwo": {
+        "title": "第二劇情轉折點",
+        "text": "最低點，並推進至最後一幕。"
+      },
+      "climax": {
+        "title": "高潮",
+        "text": "最終對決；衝突得到解決。"
+      },
+      "resolution": {
+        "title": "結局",
+        "text": "高潮過後的新常態。"
+      },
+      "openingImage": {
+        "title": "開場畫面",
+        "text": "故事開始前英雄的一個快照。"
+      },
+      "themeStated": {
+        "title": "主題陳述",
+        "text": "有人暗示故事的內容。"
+      },
+      "setUp": {
+        "title": "鋪陳",
+        "text": "英雄的生活、缺點以及所面臨的風險。"
+      },
+      "catalyst": {
+        "title": "觸發事件",
+        "text": "開始故事的事件。"
+      },
+      "debate": {
+        "title": "爭議",
+        "text": "英雄猶豫：是否要出發？"
+      },
+      "breakIntoTwo": {
+        "title": "進入第二幕",
+        "text": "英雄選擇行動並進入一個新世界。"
+      },
+      "bStory": {
+        "title": "B故事",
+        "text": "第二個故事，通常是一段關係，承載主題。"
+      },
+      "funAndGames": {
+        "title": "樂趣與戲劇",
+        "text": "呈現前提設定的場景，以及觀眾想看的內容。"
+      },
+      "badGuysCloseIn": {
+        "title": "反派逼近",
+        "text": "敵人重新集結，疑慮加深。"
+      },
+      "allIsLost": {
+        "title": "一切皆失",
+        "text": "英雄最糟的時刻；失去某物或某人。"
+      },
+      "darkNight": {
+        "title": "靈魂的黑夜",
+        "text": "英雄面對失落的時刻。"
+      },
+      "breakIntoThree": {
+        "title": "進入第三幕",
+        "text": "透過結合A故事與B故事所找到的答案。"
+      },
+      "finale": {
+        "title": "結局",
+        "text": "英雄運用所學的教訓，贏或輸。"
+      },
+      "finalImage": {
+        "title": "最後的畫面",
+        "text": "開場畫面，已改變。"
+      },
+      "ordinaryWorld": {
+        "title": "普通世界",
+        "text": "英雄在家中的情況，冒險前。"
+      },
+      "callToAdventure": {
+        "title": "冒險的召喚",
+        "text": "問題或挑戰出現。"
+      },
+      "refusal": {
+        "title": "拒絕召喚",
+        "text": "恐懼讓英雄退縮。"
+      },
+      "mentor": {
+        "title": "遇見導師",
+        "text": "給予建議、訓練或旅途的禮物。"
+      },
+      "threshold": {
+        "title": "跨越門檻",
+        "text": "英雄離開普通世界。"
+      },
+      "tests": {
+        "title": "測試、盟友、敵人",
+        "text": "英雄學習新世界的規則。"
+      },
+      "approach": {
+        "title": "接近最深的洞穴",
+        "text": "為中心的考驗做準備。"
+      },
+      "ordeal": {
+        "title": "考驗",
+        "text": "英雄面對死亡或他們最大的恐懼。"
+      },
+      "reward": {
+        "title": "獎勵",
+        "text": "英雄獲得獎賞。"
+      },
+      "roadBack": {
+        "title": "回程之路",
+        "text": "回家的路，通常伴隨追逐。"
+      },
+      "resurrection": {
+        "title": "復活",
+        "text": "最後的考驗，英雄重生。"
+      },
+      "elixir": {
+        "title": "伴隨靈藥回歸",
+        "text": "英雄帶著改變回家，帶回一些東西。"
+      },
+      "you": {
+        "title": "你",
+        "text": "我們在英雄安定下來的地方遇見他。"
+      },
+      "need": {
+        "title": "需求",
+        "text": "有些東西缺失，他們開始渴望它。"
+      },
+      "go": {
+        "title": "前行",
+        "text": "他們跨入一個未知的世界。"
+      },
+      "search": {
+        "title": "探索",
+        "text": "他們奮鬥並學習那裡的規則。"
+      },
+      "find": {
+        "title": "發現",
+        "text": "他們達到了他們所追求的。"
+      },
+      "take": {
+        "title": "取得",
+        "text": "獲得它的代價非常高昂。"
+      },
+      "returnHome": {
+        "title": "歸來",
+        "text": "他們回到了曾經離開的世界。"
+      },
+      "change": {
+        "title": "變化",
+        "text": "他們已經不是一開始的自己。"
+      },
+      "sequence": {
+        "title": "序列 {{n}}"
+      },
+      "sequence1": {
+        "text": "世界和英雄，直到誘發事件。"
+      },
+      "sequence2": {
+        "text": "英雄接受問題並投入；第一幕結束。"
+      },
+      "sequence3": {
+        "text": "在新情境中對目標的第一次嘗試。"
+      },
+      "sequence4": {
+        "text": "複雜情節累積至中點。"
+      },
+      "sequence5": {
+        "text": "中點的後果；一種新的方法。"
+      },
+      "sequence6": {
+        "text": "事情瓦解，到達最低點。"
+      },
+      "sequence7": {
+        "text": "通往高潮的最後衝刺。"
+      },
+      "sequence8": {
+        "text": "高潮及其後果。"
+      },
+      "exposition": {
+        "title": "鋪陳",
+        "text": "誰、在哪裡以及衝突的內容。"
+      },
+      "fallingAction": {
+        "title": "降落行動",
+        "text": "高潮的後果展開。"
+      },
+      "denouement": {
+        "title": "結局",
+        "text": "收拾零散的線索；建立新的平衡。"
+      }
+    },
+    "added": "將 {{name}} 新增到板上。"
+  }
+}

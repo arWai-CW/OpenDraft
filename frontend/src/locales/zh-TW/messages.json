@@ -1,0 +1,656 @@
+{
+  "avFrame": {
+    "notImage": "請選擇一個圖片檔案",
+    "needRow": "請先將游標放在 AV 列中，然後新增影格",
+    "failed": "無法新增影格：{{message}}"
+  },
+  "image": {
+    "degraded": "此圖片必須儲存在文件內。儲存至你的資料庫可將其另行保存。",
+    "couldNotAdd": "無法新增「{{name}}」。",
+    "fileFallbackName": "圖片"
+  },
+  "template": {
+    "unreadable": "此劇本已儲存的格式無法被此版本的 OpenDraft 讀取。目前使用本機格式顯示；儲存時會保留原始格式資料。請更新 OpenDraft 以使用已儲存的格式。"
+  },
+  "pacing": {
+    "brisk": {
+      "label": "節奏明快",
+      "description": "語速快、剪接快、台詞重疊——螢幕時間比頁面更短。"
+    },
+    "standard": {
+      "label": "標準",
+      "description": "一頁 ≈ 一分鐘。適合大多數劇本。"
+    },
+    "measured": {
+      "label": "沉穩",
+      "description": "慢燃或沉思風格——長時間靜默、遲緩畫面、停留的瞬間，播放時間長於閱讀時間。"
+    }
+  },
+  "stats": {
+    "bucket": {
+      "under1": "< 1 頁",
+      "p1to2": "1-2 頁",
+      "p2to3": "2-3 頁",
+      "p3to5": "3-5 頁",
+      "p5plus": "5+ 頁"
+    }
+  },
+  "pdfFonts": {
+    "hebrew": "希伯來文",
+    "arabic": "阿拉伯文",
+    "thai": "泰文",
+    "latin": "拉丁文（含變音符號）",
+    "cyrillic": "西里爾文、希臘文、亞美尼亞文與喬治亞文",
+    "khmer": "高棉文",
+    "lao": "寮文",
+    "myanmar": "緬甸文（緬甸語）",
+    "ethiopic": "衣索比亞文",
+    "tibetan": "西藏文",
+    "cherokee": "切羅基文",
+    "chinese": "中文",
+    "japanese": "日文",
+    "korean": "韓文",
+    "chineseTraditional": "中文（繁體）",
+    "and": " 和 ",
+    "missing": "無法載入 {{fonts}} 字型，因此該文字在 PDF 中會是空白。",
+    "unsupported": "{{scripts}} 目前無法寫入 PDF，因此該文字會遺漏或變成亂碼。劇本其餘部分已正常匯出。"
+  },
+  "grammar": {
+    "harper": {
+      "Agreement": {
+        "label": "主詞–動詞一致",
+        "description": "動詞形式必須與主詞一致（“she walk” → “she walks”）。"
+      },
+      "Grammar": {
+        "label": "文法",
+        "description": "時態、易混詞（their/they're）、代名詞格位，以及類似錯誤。"
+      },
+      "Capitalization": {
+        "label": "大小寫",
+        "description": "專有名詞、句首、代名詞 “I”。"
+      },
+      "Repetition": {
+        "label": "重複單字",
+        "description": "意外重複的 “the the”。"
+      },
+      "Punctuation": {
+        "label": "標點符號",
+        "description": "缺少逗號、標點符號周圍多餘的空格。"
+      },
+      "WordChoice": {
+        "label": "選詞",
+        "description": "建議更清楚或更地道的用詞。"
+      },
+      "Readability": {
+        "label": "可讀性",
+        "description": "冗長或難以解析的句子。"
+      },
+      "Typo": {
+        "label": "錯字",
+        "description": "根據上下文偵測可能的錯字（例如 “teh” → “the”）。"
+      },
+      "Spelling": {
+        "label": "拼字",
+        "description": "拼錯的單字（與拼字檢查重疊——請停用其中一項）。"
+      },
+      "Style": {
+        "label": "風格",
+        "description": "風格建議（冗詞、措辭薄弱）。"
+      },
+      "Enhancement": {
+        "label": "潤飾",
+        "description": "可選的改寫，通常能提升清晰度。"
+      },
+      "Formatting": {
+        "label": "格式",
+        "description": "空格、引號、破折號。"
+      },
+      "Regionalism": {
+        "label": "地域用語",
+        "description": "在特定地區以外較不常見的用詞。"
+      },
+      "Miscellaneous": {
+        "label": "其他",
+        "description": "不符合上述類別的其他文法問題。"
+      }
+    },
+    "retext": {
+      "passive": {
+        "label": "被動語態",
+        "description": "標示被動句型（“was kicked”）。"
+      },
+      "repeated": {
+        "label": "重複單字",
+        "description": "抓出意外重複的 “the the”。"
+      },
+      "indefiniteArticle": {
+        "label": "a / an",
+        "description": "偵測 “a hour” / “an university”。"
+      },
+      "redundantAcronyms": {
+        "label": "冗餘縮寫",
+        "description": "例如 “ATM machine”。"
+      },
+      "intensify": {
+        "label": "弱化強調詞",
+        "description": "為 “very”、“really” 建議更強的替代詞。"
+      },
+      "simplify": {
+        "label": "冗長片語",
+        "description": "精簡 “in order to” → “to”。"
+      }
+    }
+  },
+  "reports": {
+    "count": {
+      "scene_other": "{{count}} 個場景",
+      "speakingCharacter_other": "{{count}} 位有台詞角色",
+      "location_other": "{{count}} 個地點",
+      "castMember_other": "{{count}} 位演員",
+      "taggedItem_other": "{{count}} 個已標記項目",
+      "category_other": "{{count}} 個類別",
+      "openNote_other": "{{count}} 則未解決筆記",
+      "note_other": "{{count}} 則筆記",
+      "reply_other": "{{count}} 則回覆",
+      "shootDay_other": "{{count}} 個拍攝日",
+      "emptyDay_other": "{{count}} 天沒有場景，標記為 H",
+      "storyDay_other": "{{count}} 個故事日",
+      "sceneWithoutDay_other": "{{count}} 個場景沒有故事日",
+      "changeToCheck_other": "{{count}} 項待確認變更",
+      "shot_other": "{{count}} 個鏡頭"
+    },
+    "scenes": {
+      "label": "場景報表",
+      "description": "每個場景及其地點、長度、螢幕時間與說話角色",
+      "summary": "{{scenes}} · {{length}} 頁",
+      "columns": {
+        "scene": "場景",
+        "heading": "標題",
+        "intExt": "內/外",
+        "location": "地點",
+        "time": "時間",
+        "length": "長度",
+        "estTime": "預估時間",
+        "speaking": "有台詞角色",
+        "words": "字數"
+      }
+    },
+    "characters": {
+      "label": "角色報表",
+      "description": "每位有台詞角色的台詞段數、字數與場景數",
+      "columns": {
+        "character": "角色",
+        "role": "角色定位",
+        "gender": "性別",
+        "speeches": "台詞段數",
+        "words": "字數",
+        "share": "台詞佔比",
+        "scenes": "場景",
+        "sceneNumbers": "場景編號"
+      }
+    },
+    "locations": {
+      "label": "地點報表",
+      "description": "每個地點的使用次數與頁數",
+      "columns": {
+        "location": "地點",
+        "intExt": "內/外",
+        "times": "一天中的時段",
+        "scenes": "場景",
+        "totalLength": "總長度",
+        "sceneNumbers": "場景編號"
+      }
+    },
+    "cast": {
+      "label": "演員報表",
+      "description": "角色資料，包含定位、性別、年齡、有台詞場景，以及無台詞出場的場景",
+      "columns": {
+        "character": "角色",
+        "role": "角色定位",
+        "gender": "性別",
+        "age": "年齡",
+        "speakingScenes": "有台詞場景",
+        "silentScenes": "無台詞場景",
+        "silentSceneNumbers": "無台詞出場於",
+        "description": "描述"
+      }
+    },
+    "representation": {
+      "label": "代表性分析",
+      "description": "依性別及你自己的角色欄位統計台詞與螢幕時間",
+      "notSet": "未設定",
+      "columns": {
+        "field": "欄位",
+        "value": "值",
+        "characters": "角色",
+        "screenTime": "螢幕時間",
+        "screenTimeShare": "螢幕時間佔比",
+        "names": "是誰"
+      }
+    },
+    "firstAppearances": {
+      "label": "首次出場",
+      "description": "每個角色首次出場的場景，以及首次開口的位置",
+      "speaks": "有台詞",
+      "silent": "無台詞",
+      "columns": {
+        "there": "在該場景",
+        "firstLine": "首次台詞於"
+      }
+    },
+    "schedule": {
+      "label": "拍攝日程",
+      "description": "依拍攝順序以拍攝日排列場景，含頁數八分位與演員，以及尚未排定的場景",
+      "dayN": "第 {{number}} 天",
+      "dayTotal": "當日總計",
+      "unscheduled": "未排定",
+      "summary": "天數：{{days}} · 已排定頁數：{{pages}} · 未排定：{{unscheduled}}",
+      "columns": {
+        "day": "天",
+        "date": "日期",
+        "scene": "場景",
+        "set": "佈景",
+        "time": "時間",
+        "pages": "頁數",
+        "cast": "演員"
+      },
+      "banner": "橫幅"
+    },
+    "dayOutOfDays": {
+      "label": "逐日演員表",
+      "description": "演員對照拍攝日：誰在何時開始、工作、保留及完成",
+      "summary": "{{cast}} · {{days}} · SW 開始 · W 工作 · WF 完成 · SWF 一天 · H 保留",
+      "noSchedule": "尚無拍攝日。請在 {{path}} 中規劃。",
+      "columns": {
+        "work": "工作",
+        "hold": "保留",
+        "total": "總計",
+        "start": "開始",
+        "finish": "完成"
+      }
+    },
+    "breakdown": {
+      "label": "拆解報表",
+      "description": "已標記的道具、服裝、車輛等及其場景",
+      "summary": "{{categories}} 個類別中的 {{items}} 項",
+      "columns": {
+        "category": "類別",
+        "item": "項目",
+        "scenes": "場景",
+        "sceneNumbers": "場景編號",
+        "notes": "筆記"
+      }
+    },
+    "storyDays": {
+      "label": "故事日",
+      "description": "故事逐日時的場景、出場角色與服裝，以及待確認的服裝變更",
+      "summary": "{{days}} · {{without}} · {{checks}}",
+      "noDay": "（無故事日）",
+      "changed": "在場景 {{before}} 中為 {{from}} 之後，於場景 {{scene}} 中穿著 {{to}}。",
+      "columns": {
+        "day": "故事日",
+        "costumes": "服裝（場景）",
+        "check": "待確認"
+      }
+    },
+    "shotList": {
+      "label": "鏡頭清單",
+      "description": "逐場景列出每個鏡頭：景別、角度、運鏡、鏡頭焦距、架設時間、出場角色、服裝、標記項目及分鏡圖",
+      "summary": "{{shots}} · {{scenes}}",
+      "columns": {
+        "scene": "場景",
+        "shot": "鏡頭",
+        "description": "描述",
+        "characters": "角色",
+        "tagged": "已標記",
+        "size": "景別",
+        "angle": "角度",
+        "movement": "運鏡",
+        "lens": "鏡頭焦距",
+        "setup": "架設"
+      },
+      "setupTotal": "架設 {{time}}"
+    },
+    "wordUsage": {
+      "label": "用詞統計",
+      "description": "劇本依賴的字詞：使用頻率、場景數，以及誰最常說",
+      "summary": "字詞：{{words}} · 使用次數：{{uses}}",
+      "columns": {
+        "word": "字詞",
+        "uses": "使用次數",
+        "scenes": "場景",
+        "dialogue": "台詞中",
+        "action": "動作描述中",
+        "mostBy": "說得最多的是"
+      }
+    },
+    "repeatedPhrases": {
+      "label": "重複片語",
+      "description": "劇本重複使用超過一次的三到六字片語及其位置",
+      "summary": "片語：{{phrases}}",
+      "columns": {
+        "phrase": "片語",
+        "sceneNumbers": "場景編號"
+      }
+    },
+    "notes": {
+      "label": "筆記報表",
+      "description": "每則筆記及其回覆、作者、指派對象，以及是否已解決",
+      "title": "筆記報表",
+      "summary": "{{notes}} · {{open}} 則未解決 · {{resolved}} 則已解決 · {{replies}} 則回覆",
+      "columns": {
+        "number": "#",
+        "scene": "場景",
+        "on": "對象",
+        "from": "來自",
+        "comment": "留言",
+        "status": "狀態",
+        "assignedTo": "指派給",
+        "date": "日期"
+      },
+      "general": "一般",
+      "open": "未解決",
+      "resolved": "已解決",
+      "resolvedBy": "由 {{name}} 解決",
+      "resolvedAt": "{{status}} {{date}}"
+    },
+    "openNotes": {
+      "label": "未解決筆記",
+      "description": "僅列出尚未解決的筆記及其回覆——仍待處理的事項",
+      "title": "未解決筆記",
+      "summary": "{{notes}} · {{replies}}"
+    },
+    "nothing": "沒有可報告的內容。",
+    "callSheet": {
+      "title": "場記表：{{day}}",
+      "dayOf": "第 {{number}} 天，共 {{total}} 天",
+      "crewCall": "工作人員集合時間 {{time}}",
+      "pages": "{{pages}} 頁",
+      "castNumbers": "演員",
+      "cast": "演員",
+      "scenes": "場景",
+      "locations": "地點",
+      "location": "地點",
+      "address": "地址",
+      "contact": "聯絡人",
+      "notes": "筆記",
+      "actor": "演員",
+      "phone": "電話",
+      "crew": "工作人員",
+      "role": "職務",
+      "name": "姓名",
+      "email": "電子郵件"
+    },
+    "bechdel": {
+      "label": "貝克德測試",
+      "description": "使用角色資料中的性別，找出兩位具名女性彼此交談且內容與男性無關的場景",
+      "femaleWords": "female, woman, women, girl, f, she, her, feminine",
+      "maleWords": "male, man, men, boy, m, he, him, masculine",
+      "manWords": "he, him, his, himself, man, men, boy, boys, guy, guys, husband, boyfriend, father, dad, son, brother, uncle, grandfather, mister, sir, mr",
+      "fewWomen": "不通過：具名女性少於兩位。請在其角色資料中設定性別。",
+      "noConversation": "不通過：沒有兩位具名女性彼此交談",
+      "passes": "通過 · 場景：{{scenes}}",
+      "onlyMen": "不通過：女性之間的每段對話都提及男性",
+      "columns": {
+        "women": "女性",
+        "conversations": "對話",
+        "passes": "通過",
+        "line": "開頭台詞"
+      }
+    }
+  },
+  "backup": {
+    "error": {
+      "missingFolder": "備份資料夾已不存在。",
+      "noPermission": "OpenDraft 沒有寫入備份資料夾的權限。",
+      "diskFull": "磁碟已滿。",
+      "noResponse": "備份資料夾沒有回應（網路磁碟機是否已中斷連線？）。"
+    },
+    "failed": "備份失敗——{{reason}}",
+    "paused": "自動備份已暫停——{{reason}} 請在「設定」中修正資料夾以恢復。",
+    "notInBrowser": "瀏覽器中無法使用備份。",
+    "onlyInApp": "備份僅在 OpenDraft 應用程式中可用。",
+    "noFolder": "未設定備份資料夾。",
+    "revealDesktopOnly": "僅在桌面版可在檔案管理員中顯示備份。",
+    "chooseFolderBrowser": "瀏覽器中無法選擇備份資料夾。"
+  },
+  "sprint": {
+    "finished_other": "衝刺完成——已寫下 {{count}} 個字。"
+  },
+  "recovery": {
+    "tooLarge": "此文件太大，無法防止當機遺失。請儲存至你的資料庫，讓自動儲存接手。",
+    "noRoom": "無法進行當機保護——沒有空間儲存復原副本。請將工作儲存至你的資料庫。"
+  },
+  "fallbackImport": {
+    "project_other": "{{count}} 個專案",
+    "script_other": "{{count}} 個劇本",
+    "asset_other": "{{count}} 個素材",
+    "template_other": "{{count}} 個範本",
+    "imported": "已從檔案式後備儲存空間匯入 {{counts}}",
+    "importedWithErrors": "已從後備匯入 {{counts}}。{{failed}} 個項目失敗——詳情請查看開發者工具。",
+    "nothing": "無"
+  },
+  "dictionary": {
+    "unknownLanguage": "未知語言：{{code}}",
+    "downloadFailed": "無法下載「{{label}}」——來源可能暫時無法使用，或網路已離線。",
+    "codeRequired": "語言代碼為必填。",
+    "urlsRequired": ".aff 與 .dic 網址皆為必填。",
+    "parseFailed": "下載或解析失敗。請檢查網址，以及檔案是否為有效的 Hunspell .aff/.dic。"
+  },
+  "auth": {
+    "renewFailed": "目前無法更新你的登入狀態。請稍後再試。"
+  },
+  "cloud": {
+    "notConfigured": "此應用程式未設定 OpenDraft Cloud。請開啟「設定 → 系統設定」以設定 OpenDraft 伺服器網址。",
+    "cannotReachNamed": "無法連線至 {{where}}。請確認伺服器正在執行且可連線。",
+    "cannotReach": "無法連線至 OpenDraft Cloud（{{detail}}）。",
+    "invalidResponse": "OpenDraft Cloud 傳回無效回應。伺服器可能設定錯誤。",
+    "renewUnavailable": "無法連線至 OpenDraft 伺服器以更新你的登入狀態。請稍後再試。"
+  },
+  "fonts": {
+    "tooLarge": "太大——字型必須小於 {{mb}} MB。",
+    "empty": "該檔案是空的。",
+    "tooSmall": "該檔案太小，不是字型。",
+    "notFont": "該檔案不是 TrueType 或 OpenType 字型。",
+    "installFailed": "無法安裝此字型：{{message}}",
+    "noStorage": "此瀏覽器沒有可供字型使用的本機儲存空間。",
+    "deleteFailed": "字型已從此工作階段移除，但無法從儲存空間刪除。"
+  },
+  "linkedFiles": {
+    "unsupportedExtension": "OpenDraft 可保留 .odraft、.fountain、.fdx 或 .osf 檔案中的劇本，不支援 .{{ext}}。",
+    "noExtension": "（無）",
+    "cannotWrite": "OpenDraft 無法寫入 {{folder}}",
+    "cannotWriteReason": "OpenDraft 無法寫入 {{folder}}——{{reason}}",
+    "notInFolder": "此專案未儲存至資料夾。"
+  },
+  "elements": {
+    "sceneHeading": "場景標題",
+    "action": "動作描述",
+    "character": "角色",
+    "parenthetical": "括號提示",
+    "dialogue": "台詞",
+    "transition": "轉場",
+    "shot": "鏡頭",
+    "general": "一般",
+    "dualDialogue": "雙人對話",
+    "lyrics": "歌詞",
+    "newAct": "新幕",
+    "endOfAct": "幕終"
+  },
+  "marks": {
+    "bold": "粗體",
+    "italic": "斜體",
+    "underline": "底線",
+    "strike": "刪除線",
+    "subscript": "下標",
+    "superscript": "上標",
+    "textStyle": "字型／大小",
+    "color": "文字顏色",
+    "highlight": "醒目顯示",
+    "formatOverride": "格式覆寫"
+  },
+  "relativeTime": {
+    "justNow": "剛剛",
+    "minutes_other": "{{count}} 分鐘前",
+    "hours_other": "{{count}} 小時前",
+    "days_other": "{{count}} 天前"
+  },
+  "suggestions": {
+    "insertedBy": "由 {{name}} 建議",
+    "insertedByAt": "由 {{name}} 建議 · {{when}}",
+    "someone": "某人",
+    "someoneCap": "某人",
+    "deleteBy": "{{name}} 建議刪除此內容",
+    "deleteByAt": "{{name}} 建議刪除此內容 · {{when}}",
+    "formatAdd": "{{name}} 建議新增 {{format}}",
+    "formatRemove": "{{name}} 建議移除 {{format}}",
+    "joinLabel": "⤒ 接合",
+    "joinTitle": "{{name}} 建議將此行接到上一行",
+    "wasType": "原為 {{type}}",
+    "changeTitle": "{{name}} 建議將此內容從 {{from}} 變更為 {{to}}"
+  },
+  "clipboard": {
+    "pasteDeniedIos": "無法讀取剪貼簿。iOS 會要求每次貼上都取得權限——當提示出現時點按「貼上」，或在劇本中按住並使用那裡的貼上。",
+    "pasteDenied": "無法讀取剪貼簿。請允許 OpenDraft 存取剪貼簿後再試。",
+    "selectFirst": "請先選取要複製的內容。",
+    "copyFailed": "無法複製到剪貼簿。",
+    "empty": "剪貼簿是空的。",
+    "pasteRefused": "游標目前的位置無法貼上。請在劇本中點按後再試。"
+  },
+  "import": {
+    "archiveNotOpenable": "{{format}} 檔案是壓縮封存檔，無法在此平台開啟。請從 {{app}} 匯出劇本為 .fdx、.fountain 或 .osf，再匯入該檔案。",
+    "expectedText": "{{format}} 檔案應包含文字內容。",
+    "invalidOdraft": "無效的 .odraft 檔案：{{message}}",
+    "archiveUnreadable": "無法讀取 {{format}} 檔案——它不是有效的 .{{ext}} 封存檔。檔案可能已損毀、不完整，或以不同格式儲存；請嘗試從 {{format}} 重新匯出。",
+    "zipInvalid": "此檔案不是有效的 zip 封存檔",
+    "zipSingleScript": "此 zip 內含單一劇本，而非專案。請在專案內匯入。",
+    "zipNoProject": "無效的專案封存檔：缺少 project.json",
+    "zipNoneImported": "{{count}} 個劇本皆無法匯入",
+    "pdfPassword": "此 PDF 受密碼保護。請在 PDF 檢視器中開啟，儲存一份不含密碼的副本，再匯入該檔案。",
+    "pdfUnreadable": "此檔案不是可讀取的 PDF——可能已損毀。",
+    "pdfNoText": "此 PDF 沒有可讀取的文字——可能是掃描檔。只有含可選取文字的 PDF 才能匯入。",
+    "pdfNothingRecognised": "未辨識出場景標題或台詞——該 PDF 的排版可能不是劇本格式。",
+    "rtfInvalid": "此檔案不是 Rich Text Format。",
+    "rtfNoText": "此 RTF 沒有可讀取的文字。",
+    "docxTable": "遇到並非雙人對話版面的表格——已將儲存格展平為動作描述。",
+    "docxNoDocument": "不是有效的 .docx 檔案：缺少 word/document.xml",
+    "docxNoBody": "不是有效的 .docx 檔案：缺少 <w:body>",
+    "highlandNoFountain": "不是 Highland 劇本：檔案中沒有 text.fountain{{contents}}。",
+    "highlandNotFountain": "此 Highland 文件儲存為 {{name}} 而非 Fountain，因此已按 Fountain 文字讀取；匯入後請檢查元素類型。",
+    "highlandImages": "Highland 檔案中儲存的圖片未被匯入。"
+  },
+  "export": {
+    "twoUpPageSize": "頁面尺寸無效，因此無法將頁面以一張紙兩頁排列。",
+    "sheetSize": "頁面無法放入要列印的紙張。",
+    "twoUpStructure": "無法將頁面以一張紙兩頁排列：PDF 結構不符預期。",
+    "twoUpPageStructure": "無法將頁面以一張紙兩頁排列：第 {{page}} 頁結構不符預期。",
+    "avEmpty": "此文件沒有可匯出的 AV 內容。",
+    "subtitlesEmpty": "沒有可製作字幕的台詞。",
+    "cannotWrite": "OpenDraft 無法寫入 .{{format}} 檔案。"
+  },
+  "file": {
+    "chooseDifferent": "請為「另存副本」選擇其他目的地。原始檔案未變更。",
+    "openBrowser": "瀏覽器中無法就地開啟檔案。",
+    "saveBrowser": "瀏覽器中無法就地儲存檔案。"
+  },
+  "macros": {
+    "notJson": "此檔案不是有效的 JSON。",
+    "notMacros": "此檔案不包含 OpenDraft 巨集。"
+  },
+  "avYaml": {
+    "notYaml": "該檔案不是有效的 YAML。",
+    "notYamlLine": "該檔案不是有效的 YAML（第 {{line}} 行）。",
+    "notAvDoc": "該檔案不是 OpenDraft AV 文件。",
+    "wrongFormat": "該檔案不是 OpenDraft AV 文件（預期格式：{{format}}）。",
+    "noVersion": "該檔案未註明使用的 AV 結構版本。",
+    "tooNew": "該檔案使用 AV 結構版本 {{version}}，但此版本的 OpenDraft 最高可讀取 {{max}}。請更新 OpenDraft 以開啟。",
+    "noSection": "該 AV 檔案沒有可匯入的 `av:` 區段。",
+    "noRows": "AV 區段 {{n}} 沒有列。"
+  },
+  "sides": {
+    "emptyScenes": "所選場景是空的。",
+    "noLines": "{{name}} 在此劇本中沒有台詞。",
+    "noSceneAt": "{{location}} 未設定場景。",
+    "notTagged": "劇本中沒有標記為 {{label}} 的內容。"
+  },
+  "av": {
+    "durationLabel": "鏡頭 {{shot}} 的長度",
+    "durationInvalid": "不是時間——請使用 0:05、1:30 或 1:02:03",
+    "durationTitle": "鏡頭長度",
+    "resizeTitle": "拖曳以調整大小 · 按兩下以重設"
+  },
+  "tts": {
+    "unreadable": "語音伺服器回應的內容無法讀取。",
+    "noProvider": "未設定 AI 語音供應商。",
+    "needGeminiKey": "請在「設定 → 桌面朗讀語音」中加入你的 Gemini API 金鑰。",
+    "needElevenLabsKey": "請在「設定 → 桌面朗讀語音」中加入你的 ElevenLabs API 金鑰。",
+    "needAzureKey": "請在「設定 → 桌面朗讀語音」中加入你的 Azure Speech 金鑰與區域。",
+    "noKokoroVoice": "未選擇 Kokoro 語音。",
+    "noGeminiVoice": "未選擇 Gemini 語音。",
+    "noAzureVoice": "未選擇 Azure 語音。",
+    "noElevenLabsVoice": "未選擇 ElevenLabs 語音。",
+    "noVoice": "未選擇語音。",
+    "geminiNoAudio": "Gemini 沒有為此行回傳音訊。",
+    "azureNoAudio": "Azure Speech 沒有回傳音訊。",
+    "audioNoStart": "來自 {{provider}} 的音訊無法開始播放。此瀏覽器可能不支援其格式。",
+    "audioNoPlay": "無法播放來自 {{provider}} 的音訊。",
+    "audioNoDecode": "無法解碼來自 {{provider}} 的音訊：{{message}}",
+    "kokoroStopped": "Kokoro 語音引擎已停止：{{message}}",
+    "kokoroUnknown": "未知錯誤",
+    "backgroundStopped": "朗讀無法繼續。請檢查系統語音後再試。",
+    "systemStopped": "系統語音引擎停止回應：{{message}}"
+  },
+  "breakdownSheets": {
+    "sheetTitle": "{{title}}：拆解表",
+    "location": "地點",
+    "timeOfDay": "一天中的時間",
+    "length": "長度（頁數 · 螢幕時間）",
+    "lengthValue": "{{pages}} · {{time}}",
+    "synopsis": "故事梗概",
+    "setting": "背景",
+    "cast": "演員",
+    "notSpeaking": "{{name}}（無台詞）",
+    "wearing": "{{name}}，穿著 {{costumes}}",
+    "nothingTagged": "此場景尚無標記內容。",
+    "noScenes": "劇本尚無可拆解的場景。",
+    "changeWhen": "{{costume}}（{{when}}）"
+  },
+  "shotDetails": {
+    "size": {
+      "ECU": "ECU – 大特寫",
+      "CU": "CU – 特寫",
+      "MCU": "MCU – 中近景",
+      "MS": "MS – 中景",
+      "MLS": "MLS – 中遠景",
+      "LS": "LS – 遠景／廣角鏡頭",
+      "ELS": "ELS – 大遠景",
+      "OTS": "OTS – 過肩鏡頭",
+      "POV": "POV – 主觀視角",
+      "INSERT": "插入鏡頭",
+      "TWO": "兩人鏡頭"
+    },
+    "angle": {
+      "eye": "平視角度",
+      "high": "俯角",
+      "low": "仰角",
+      "overhead": "正上方",
+      "dutch": "荷蘭角",
+      "ground": "地面高度"
+    },
+    "movement": {
+      "static": "固定",
+      "pan": "水平搖鏡",
+      "tilt": "垂直搖鏡",
+      "dolly": "軌道移動",
+      "track": "跟拍",
+      "crane": "吊臂／搖臂",
+      "handheld": "手持",
+      "steadicam": "穩定器",
+      "zoom": "變焦",
+      "drone": "無人機"
+    },
+    "minutes_other": "{{count}} 分鐘",
+    "hours_other": "{{count}} 小時",
+    "hoursMinutes": "{{hours}} 小時 {{minutes}} 分鐘"
+  }
+}

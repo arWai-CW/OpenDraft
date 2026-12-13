@@ -163,7 +163,9 @@ const AssistantSettingsForm: React.FC<PluginSettingsProps> = ({ registerSave }) 
           placeholder={settings.provider === 'gemini' ? DEFAULT_GEMINI_MODEL : 'qwen2.5'}
         />
         <div className="settings-hint">
-          {t('assistant.settings.modelHint')}
+          {settings.provider === 'gemini'
+            ? t('assistant.settings.geminiModelHint')
+            : t('assistant.settings.modelHint')}
         </div>
       </div>
       <div className="settings-row">
@@ -175,7 +177,7 @@ const AssistantSettingsForm: React.FC<PluginSettingsProps> = ({ registerSave }) 
           autoComplete="off"
           value={settings.apiKey}
           onChange={field('apiKey')}
-          placeholder={t('assistant.settings.optional')}
+          placeholder={settings.provider === 'gemini' ? 'AIza…' : t('assistant.settings.optional')}
         />
       </div>
       <div className="settings-row">

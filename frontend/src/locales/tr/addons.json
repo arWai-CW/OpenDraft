@@ -165,7 +165,8 @@
       "optional": "isteğe bağlı",
       "testing": "Sınanıyor…",
       "test": "Bağlantıyı sına",
-      "saveFailed": "Ayarlar bu cihaza kaydedilemedi: {{message}}"
+      "saveFailed": "Ayarlar bu cihaza kaydedilemedi: {{message}}",
+      "geminiModelHint": "gemini-2.5-flash gibi bir Gemini modeli seçin; varsayılan çoğu senaryo için uygundur."
     }
   },
   "readingTime": {

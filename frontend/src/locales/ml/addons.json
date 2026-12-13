@@ -165,7 +165,8 @@
       "optional": "ഓപ്ഷണൽ",
       "testing": "പരിശോധിക്കുന്നു…",
       "test": "കണക്ഷൻ പരിശോധിക്കുക",
-      "saveFailed": "ഈ ഉപകരണത്തിൽ ക്രമീകരണങ്ങൾ സേവ് ചെയ്യാനായില്ല: {{message}}"
+      "saveFailed": "ഈ ഉപകരണത്തിൽ ക്രമീകരണങ്ങൾ സേവ് ചെയ്യാനായില്ല: {{message}}",
+      "geminiModelHint": "Pick a Gemini model such as gemini-2.5-flash; the default suits most scripts."
     }
   },
   "readingTime": {

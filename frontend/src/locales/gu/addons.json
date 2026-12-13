@@ -165,7 +165,8 @@
       "optional": "વૈકલ્પિક",
       "testing": "ચકાસી રહ્યા છીએ…",
       "test": "કનેક્શન ચકાસો",
-      "saveFailed": "સેટિંગ્સ આ ડિવાઇસ પર સાચવી શકાઈ નથી: {{message}}"
+      "saveFailed": "સેટિંગ્સ આ ડિવાઇસ પર સાચવી શકાઈ નથી: {{message}}",
+      "geminiModelHint": "Pick a Gemini model such as gemini-2.5-flash; the default suits most scripts."
     }
   },
   "readingTime": {

@@ -1,0 +1,459 @@
+{
+  "status": {
+    "save": {
+      "cloudSynced": "已同步至雲端",
+      "cloudSyncing": "正在同步至雲端…",
+      "cloudPending": "已儲存於此裝置 · 等待同步",
+      "cloudConflict": "雲端衝突 · 您的副本在此裝置上",
+      "cloudProblem": "雲端同步需要處理",
+      "cloudUnavailable": "此雲端劇本尚未可離線使用。",
+      "cloudLastSync": "上次同步於 {{time}}",
+      "cloudUseVersion": "使用雲端版本",
+      "cloudUploadVersion": "上傳我的版本",
+      "cloudUseConfirm": "要用雲端版本取代裝置上的副本嗎？您的裝置副本會以新劇本的形式儲存至雲端。如果雲端劇本已被刪除，裝置副本也會被移除，因此請先使用「另存新檔 → 此裝置」以保留您的編輯。",
+      "cloudUploadConfirm": "要用您裝置上的副本取代目前的雲端版本嗎？若其他裝置已更改該版本，該版本會保留為新劇本。",
+      "cloudDeleted": "此劇本已從雲端刪除，沒有可上傳的內容。請使用「另存新檔 → 此裝置」保留您的副本。",
+      "cloudChangedDuringMerge": "您合併期間劇本已有變更，因此尚未儲存。合併結果已依最新變更重建。請檢查您的選擇後再次儲存。",
+      "cloudCopyQuotaDevice": "因雲端方案的劇本數量上限已達，您的裝置副本無法另存為獨立劇本，因此未取代任何內容。請使用「檢視並合併」將兩個版本合併，或刪除雲端的一個劇本後再試。",
+      "cloudCopyQuotaCloud": "因雲端方案的劇本數量上限已達，雲端版本無法另存為獨立劇本，因此未取代任何內容。請使用「檢視並合併」將兩個版本合併，或刪除雲端的一個劇本後再試。",
+      "cloudSignIn": "登入以儲存此雲端劇本。",
+      "cloudSignOutPending": "此裝置上仍有未同步的雲端編輯。登入同一帳號即可同步。",
+      "cloudDeleteCopies": "刪除也會移除此裝置上已下載的副本與未同步的編輯。",
+      "unsaved": "有未儲存的變更",
+      "saving": "儲存中…",
+      "saved": "已儲存",
+      "error": "儲存失敗",
+      "cloudCopyStorage": "因雲端儲存空間已滿，無法將此副本另存為獨立劇本，因此未取代任何內容。請使用「檢視並合併」將兩個版本合併，或釋出雲端儲存空間後再試。"
+    },
+    "linked": {
+      "notSaved": "尚未儲存到檔案",
+      "missing": "找不到檔案",
+      "conflict": "在 OpenDraft 之外被更改",
+      "retryHint": "點擊以重試。",
+      "everySave": "每次儲存也會寫入 {{path}}"
+    },
+    "acts_other": "{{count}} 幕",
+    "saveWritesBack": "儲存會寫回 {{name}}",
+    "actStructure": "幕結構",
+    "runtime": {
+      "title": "以 {{pacing}} 節奏預估的片長——點擊以設定類型與節奏",
+      "est": "預估 {{runtime}}"
+    },
+    "wordsTitle": "劇本字數",
+    "words_other": "{{formatted}} 個字",
+    "revision": "修訂：{{color}}",
+    "page": "第 {{label}} 頁",
+    "pageOf": "第 {{current}} / {{total}} 頁",
+    "pagesLocked": "頁面已鎖定",
+    "locked": "（已鎖定）",
+    "suggesting": {
+      "lockedTitle": "您以建議模式加入：由作者接受或拒絕您的編輯",
+      "title": "您的編輯是建議。點擊即可恢復直接編輯。",
+      "label": "建議中"
+    },
+    "zoomFitWidth": "符合寬度",
+    "zoomFitWidthTitle": "縮放使頁面填滿視窗寬度",
+    "footerControls": "頁尾控制項",
+    "showFooterControls": "顯示頁尾控制項",
+    "hideFooterControls": "隱藏頁尾控制項"
+  },
+  "resetToDefault": "重設為預設值",
+  "richText": {
+    "bold": "粗體",
+    "italic": "斜體",
+    "underline": "底線",
+    "bulletList": "項目符號清單"
+  },
+  "fontPicker": {
+    "fontFamily": "字型系列",
+    "search": "搜尋字型…",
+    "searchLabel": "搜尋字型",
+    "noMatch": "沒有符合「{{query}}」的字型。",
+    "notInstalledTitle": "此裝置上未安裝 {{name}}——目前顯示類似字型",
+    "notInstalled": "未安裝",
+    "manage": "新增或管理字型…",
+    "group": {
+      "document": "來自此文件",
+      "custom": "自訂字型",
+      "screenplay": "劇本標準",
+      "typewriter": "打字機",
+      "serif": "襯線",
+      "sansSerif": "無襯線",
+      "monospace": "等寬",
+      "display": "展示與標題",
+      "handwriting": "手寫",
+      "latinExtended": "拉丁文擴充",
+      "indic": "印度／印度系文字",
+      "arabicHebrew": "阿拉伯文與希伯來文",
+      "cjk": "中日韓",
+      "other": "其他",
+      "device": "此裝置上"
+    }
+  },
+  "languageSelector": {
+    "title": "台詞語言"
+  },
+  "toolbar": {
+    "fontSize": "字型大小",
+    "pt": "{{size}}pt",
+    "bold": "粗體（{{shortcut}}）",
+    "italic": "斜體（{{shortcut}}）",
+    "underline": "底線（{{shortcut}}）",
+    "strikethrough": "刪除線",
+    "subscript": "下標",
+    "superscript": "上標",
+    "textColor": "文字顏色",
+    "highlightColor": "醒目提示顏色",
+    "alignLeft": "靠左對齊",
+    "alignCenter": "置中對齊",
+    "alignRight": "靠右對齊",
+    "justify": "兩端對齊",
+    "findReplace": "尋找與取代（{{shortcut}}）",
+    "goToPage": "前往頁面（{{shortcut}}）",
+    "scriptNotes": "劇本註記",
+    "productionTags": "製作標籤",
+    "zoomOut": "縮小",
+    "editZoom": "點擊以編輯縮放",
+    "zoomIn": "放大",
+    "undo": "復原（{{shortcut}}）",
+    "redo": "重做（{{shortcut}}）",
+    "addAvRow": "在下方新增 AV 列（從音訊儲存格按 Tab，或 {{shortcut}}）",
+    "row": "列",
+    "deleteAvRow": "刪除此 AV 列",
+    "moreFormatting": "更多格式選項",
+    "zoom": "縮放",
+    "elementType": "元素類型",
+    "elementTypeTitlePage": "扉頁元素在「扉頁」編輯器中設定；其格式保存在範本中",
+    "titlePage": "扉頁"
+  },
+  "layout": {
+    "title": "版面配置",
+    "tabs": {
+      "panels": "面板",
+      "toolbar": "工具列與頁尾"
+    },
+    "quickSwitch": "快速切換版面",
+    "close": "關閉",
+    "done": "完成",
+    "customiseBars": "自訂工具列…",
+    "editLayouts": "編輯版面…",
+    "presets": {
+      "classic": "經典",
+      "nav-end": "導覽器在右",
+      "nav-bottom": "導覽器在下",
+      "split": "分割導覽器",
+      "custom": "自訂"
+    },
+    "presetHints": {
+      "classic": "目前的版面",
+      "nav-end": "整個導覽器在右側",
+      "nav-bottom": "導覽器在頁面下方",
+      "split": "其面板分散排列",
+      "saved": "已儲存於此裝置"
+    },
+    "docks": {
+      "left": "左側",
+      "right": "右側",
+      "bottom": "底部",
+      "hidden": "未放置"
+    },
+    "dockTitle": {
+      "left": "左側停駐區",
+      "right": "右側停駐區",
+      "bottom": "底部停駐區"
+    },
+    "panelsTab": {
+      "presetsHeading": "版面預設",
+      "savedHeading": "已儲存",
+      "saveAs": "將目前版面儲存為…",
+      "nameLabel": "此版面的名稱",
+      "save": "儲存",
+      "cancel": "取消",
+      "deleteNamed": "刪除 {{name}}",
+      "hintGroup": "拖曳群組標題可移動整個群組，例如整個導覽器。",
+      "hintPanel": "拖曳面板的分頁可只移動該面板。",
+      "writingArea": "寫作區",
+      "writingAreaHint": "劇本、索引卡、節拍板與大綱在此輪流顯示，從「檢視」選單切換。面板圍繞它排列。",
+      "dropNewGroup": "放在此處以建立新群組",
+      "dropGroup": "將群組放在此處",
+      "emptyDock": "空白。將面板或群組拖放至此。",
+      "newGroup": "+ 新增群組",
+      "notPlacedHint": "這裡的面板不會出現在「檢視 › 面板」中。將其拖到停駐區即可取回。",
+      "groupsArrange": "群組",
+      "arrangeRows": "堆疊",
+      "arrangeColumns": "並排",
+      "selected": "已選取",
+      "noSelection": "選取面板或群組以查看其選項。所有可拖曳的內容也都能在此設定，支援鍵盤或觸控螢幕。",
+      "opensIn": "開啟於",
+      "group": "群組",
+      "ownGroup": "獨立（新群組）",
+      "pullOut": "拉出群組",
+      "dontPlace": "不放置",
+      "groupName": "群組名稱",
+      "showAs": "面板顯示為",
+      "tabs": "分頁",
+      "stacked": "堆疊",
+      "panelsInGroup": "此群組中的面板",
+      "moveUp": "將 {{name}} 上移",
+      "moveDown": "將 {{name}} 下移",
+      "ungroup": "取消群組",
+      "toolbarButton": "工具列按鈕",
+      "toolbarButtonHint": "在 {{name}} 所在位置開啟它。",
+      "navigatorTag": "導覽器",
+      "addOnTag": "附加元件",
+      "reset": "重設為經典版",
+      "dragGroup": "移動 {{name}} 群組",
+      "dragPanel": "移動 {{name}}",
+      "moveGroupTo": "{{name}} 群組開啟的位置",
+      "navigatorGroupName": "導覽器",
+      "tabCount_other": "{{count}} 個分頁",
+      "footerNote": "儲存於此裝置。在手機上，面板會以工作表形式開啟。",
+      "legendNavigator": "導覽器面板",
+      "groupCount_other": "{{count}} 個群組",
+      "status": "{{preset}} · 導覽器面板：{{places}}"
+    },
+    "toolbarTab": {
+      "presetsHeading": "工具列預設",
+      "saveAs": "另存為…",
+      "nameLabel": "這些列的名稱",
+      "toolbarShows": "工具列顯示",
+      "footerShows": "頁尾顯示",
+      "preview": "即時預覽",
+      "previewHint": "此處所有內容皆可操作。將控制項拖到任一列即可加入。",
+      "onToolbar": "工具列",
+      "onFooter": "頁尾",
+      "available": "可用",
+      "availableHint": "拖曳到某列，或以按鈕加入。將控制項拖到此處即可移除。",
+      "startSide": "起始側",
+      "endSide": "末端側",
+      "dropStart": "放在起始側",
+      "dropEnd": "放在末端側",
+      "count_other": "{{count}} 個控制項",
+      "addToToolbar": "將 {{name}} 加入工具列",
+      "addToFooter": "將 {{name}} 加入頁尾",
+      "removeNamed": "移除 {{name}}",
+      "moveLeft": "將 {{name}} 移向起始處",
+      "moveRight": "將 {{name}} 移向末端處",
+      "showAs": "顯示為",
+      "defaultMode": "預設（{{mode}}）",
+      "placeOn": "放置於",
+      "notPlaced": "未放置",
+      "side": "列的側邊",
+      "start": "起始",
+      "end": "末端",
+      "zoomControl": "縮放控制",
+      "zoomButtons": "按鈕",
+      "zoomSlider": "滑桿",
+      "zoomBoth": "滑桿加按鈕",
+      "zoomHint": "從 50% 到 300%，以 10 為一級距。⌘ + 與 ⌘ − 仍然有效。",
+      "switcherStyle": "切換器樣式",
+      "menu": "選單",
+      "buttons": "按鈕",
+      "layoutsOffered": "提供的版面",
+      "editEntry": "末端加上「編輯版面…」",
+      "noHeadingHint": "不顯示標題，僅顯示下拉選單，因為其值已說明其用途。",
+      "reset": "重設為預設值",
+      "foldNote": "放不下的控制項會折疊進「…」選單，從起始側末端開始。",
+      "keepOne": "工具列至少保留一個控制項。",
+      "groups": {
+        "writing": "寫作",
+        "document": "文件",
+        "view": "檢視與版面",
+        "panels": "面板",
+        "plugins": "附加元件",
+        "status": "狀態"
+      },
+      "where": {
+        "top": "在工具列，{{side}}側",
+        "bottom": "在頁尾，{{side}}側",
+        "none": "未放置"
+      },
+      "removeFrom": {
+        "top": "從工具列移除",
+        "bottom": "從頁尾移除"
+      },
+      "centerSide": "置中",
+      "dropCenter": "放在置中處",
+      "center": "置中",
+      "footerOnly": "狀態列僅能放在頁尾。",
+      "narrowFooterNote": "在手機或窄視窗中，頁尾僅保留狀態列。其控制項、置中區與修訂顏色可從其末端的箭頭在上方開啟一列。",
+      "phoneIconsNote": "在手機上，工具列僅顯示圖示：一列沒有空間放名稱。"
+    },
+    "modes": {
+      "icon": "圖示",
+      "text": "文字",
+      "both": "圖示 + 文字",
+      "none": "無標題"
+    },
+    "toolbarPresets": {
+      "default": "預設",
+      "writing": "寫作",
+      "review": "檢閱",
+      "everything": "全部"
+    },
+    "toolbarPresetHints": {
+      "default": "兩列完全如同往常。",
+      "writing": "僅保留撰寫時使用的控制項，縮放在頁尾。",
+      "review": "檔案、檢視、註記與版面切換器。",
+      "everything": "所有內建控制項。"
+    },
+    "items": {
+      "undoRedo": {
+        "label": "復原與重做",
+        "description": "復原與重做最近的變更。"
+      },
+      "element": {
+        "label": "元素",
+        "description": "劇本元素選單。"
+      },
+      "font": {
+        "label": "字型",
+        "description": "選取文字的字體。"
+      },
+      "fontSize": {
+        "label": "字型大小",
+        "description": "選取文字的大小。"
+      },
+      "format": {
+        "label": "文字樣式",
+        "description": "粗體、斜體、底線、顏色與語言。"
+      },
+      "align": {
+        "label": "對齊",
+        "description": "靠左、置中、靠右與兩端對齊。"
+      },
+      "search": {
+        "label": "尋找與前往頁面",
+        "description": "搜尋劇本或跳至某頁。"
+      },
+      "notes": {
+        "label": "註記與標籤",
+        "description": "劇本註記與製作標籤。"
+      },
+      "document": {
+        "label": "檔案操作",
+        "description": "新建、匯入、儲存與匯出劇本。"
+      },
+      "titlePage": {
+        "label": "扉頁",
+        "description": "開啟扉頁編輯器。"
+      },
+      "production": {
+        "label": "場景編號與報表",
+        "description": "顯示場景編號，或開啟報表。"
+      },
+      "views": {
+        "label": "檢視",
+        "description": "頁面版面、全螢幕檢視、面板與工作區版面，全部集中於一個選單。"
+      },
+      "layout": {
+        "label": "版面",
+        "description": "一鍵切換工作區版面。"
+      },
+      "theme": {
+        "label": "淺色／深色",
+        "description": "在淺色與深色主題間切換。"
+      },
+      "zoom": {
+        "label": "縮放",
+        "description": "縮小、縮放比例與放大，可為滑桿或兩者兼具，並有「符合寬度」。"
+      },
+      "navigator": {
+        "label": "導覽器",
+        "description": "顯示或隱藏每個導覽器面板，無論其放置位置。"
+      },
+      "panel": {
+        "description": "開啟 {{panel}}，無論其放置位置。"
+      },
+      "plugin": {
+        "description": "附加元件的控制項。"
+      },
+      "statusTitle": {
+        "label": "劇本名稱",
+        "description": "劇本標題、其專案，以及儲存時同時寫入的檔案。"
+      },
+      "statusSave": {
+        "label": "儲存狀態",
+        "description": "已儲存、儲存中…或有未儲存的變更。"
+      },
+      "statusElement": {
+        "label": "目前元素",
+        "description": "游標所在的元素，例如動作描述或台詞。"
+      },
+      "statusActs": {
+        "label": "幕",
+        "description": "劇本有幕分隔後的幕數。"
+      },
+      "statusRuntime": {
+        "label": "片長",
+        "description": "預估的螢幕時間。點擊以設定類型與節奏。"
+      },
+      "statusWords": {
+        "label": "字數",
+        "description": "整份劇本的字數。"
+      },
+      "statusRevision": {
+        "label": "修訂顏色",
+        "description": "標記修訂時使用的修訂顏色。"
+      },
+      "statusProgress": {
+        "label": "寫作目標",
+        "description": "朝今日目標的進度，或衝刺倒數。點擊以開啟「寫作目標」。"
+      },
+      "statusPage": {
+        "label": "頁面",
+        "description": "游標所在的頁面及總頁數。"
+      }
+    },
+    "labels": {
+      "undo": "復原",
+      "redo": "重做",
+      "element": "元素",
+      "font": "字型",
+      "fontSize": "大小",
+      "bold": "粗體",
+      "italic": "斜體",
+      "underline": "底線",
+      "strikethrough": "刪除線",
+      "subscript": "下標",
+      "superscript": "上標",
+      "textColor": "文字顏色",
+      "highlight": "醒目提示",
+      "alignLeft": "靠左",
+      "alignCenter": "置中",
+      "alignRight": "靠右",
+      "justify": "兩端對齊",
+      "find": "尋找",
+      "goToPage": "前往頁面",
+      "notes": "註記",
+      "tags": "標籤",
+      "new": "新建",
+      "import": "匯入",
+      "save": "儲存",
+      "exportPdf": "匯出 PDF",
+      "titlePage": "扉頁",
+      "sceneNumbers": "場景編號",
+      "reports": "報表",
+      "light": "淺色",
+      "dark": "深色",
+      "switchToLight": "切換至淺色主題",
+      "switchToDark": "切換至深色主題",
+      "navigator": "導覽器",
+      "zoomOut": "縮小",
+      "zoomIn": "放大"
+    },
+    "views": {
+      "script": "劇本",
+      "view": "檢視"
+    },
+    "panels": {
+      "locationDb": "地點檔案"
+    },
+    "dnd": {
+      "pickedUp": "已拿起 {{name}}。使用方向鍵移動，空白鍵放下，Escape 取消。",
+      "over": "{{name}} 位於 {{target}} 上方。",
+      "dropped": "{{name}} 已放到 {{target}}。",
+      "cancelled": "移動 {{name}} 已取消。"
+    }
+  }
+}

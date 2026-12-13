@@ -11,7 +11,6 @@
 import type { OpenDraftPlugin } from '../../plugins/registry';
 import { t } from '../../i18n';
 import { SmartPaste } from './smartPasteExtension';
-import SmartPasteSettingsForm from './SmartPasteSettingsForm';
 import { forgetSettings } from './settings';
 
 const smartPaste: OpenDraftPlugin = {
@@ -25,8 +24,12 @@ const smartPaste: OpenDraftPlugin = {
   get name() { return t('addons:smartPaste.plugin.name'); },
   get description() { return t('addons:smartPaste.plugin.description'); },
   get privacy() { return t('addons:smartPaste.plugin.privacy'); },
+  // No settings form of its own: an add-on that declares settings never
+  // starts on its own (the registry leaves it "suggested" until the writer
+  // enables it), and smart paste is only useful when it is on from the
+  // start. Detection stays on; turning the add-on off is the off switch,
+  // and Mod-Shift-V always pastes without it.
   staysOnDevice: true,
-  settings: SmartPasteSettingsForm,
   onDeactivate: ({ forgetSettings: forget }) => {
     if (forget) forgetSettings();
   },

@@ -13,7 +13,7 @@
  */
 
 export type LanguageCode =
-  | 'en' | 'es' | 'fr' | 'pt' | 'ru' | 'tr' | 'ar' | 'fa'
+  | 'en' | 'es' | 'fr' | 'pt' | 'ru' | 'tr' | 'ar' | 'fa' | 'zh-TW'
   | 'hi' | 'ur' | 'mr' | 'gu' | 'te' | 'ta' | 'or' | 'pa' | 'ml' | 'kn' | 'bn';
 
 export interface LanguageInfo {
@@ -40,6 +40,7 @@ export const DEFAULT_LANGUAGE: LanguageCode = 'en';
 export const LANGUAGES: readonly LanguageInfo[] = [
   { code: 'en', nativeName: 'English', englishName: 'English', dir: 'ltr', intlLocale: 'en' },
   { code: 'ar', nativeName: 'العربية', englishName: 'Arabic', dir: 'rtl', intlLocale: 'ar-u-ca-gregory-nu-latn' },
+  { code: 'zh-TW', nativeName: '繁體中文', englishName: 'Chinese (Traditional)', dir: 'ltr', intlLocale: 'zh-TW' },
   { code: 'fr', nativeName: 'Français', englishName: 'French', dir: 'ltr', intlLocale: 'fr' },
   { code: 'fa', nativeName: 'فارسی', englishName: 'Persian', dir: 'rtl', intlLocale: 'fa-u-ca-gregory-nu-latn' },
   // Brazilian Portuguese: the app's Portuguese-speaking users are almost all in Brazil.
@@ -89,8 +90,13 @@ export function languageInfo(code: string): LanguageInfo {
  */
 export function matchLanguage(tag: string | null | undefined): LanguageCode | null {
   if (!tag || typeof tag !== 'string') return null;
-  const base = tag.trim().toLowerCase().split(/[-_]/)[0];
-  return isLanguageCode(base) ? base : null;
+  const parts = tag.trim().toLowerCase().split(/[-_]/);
+  const base = parts[0];
+  if (isLanguageCode(base)) return base;
+  // Chinese has no base "zh" text: Traditional Chinese serves the regions and
+  // scripts that write it (Taiwan, Hong Kong, Macau, the Hant script).
+  if (base === 'zh' && parts.slice(1).some((p) => ['tw', 'hk', 'mo', 'hant'].includes(p))) return 'zh-TW';
+  return null;
 }
 
 /** The first of the device's preferred languages that OpenDraft ships. */

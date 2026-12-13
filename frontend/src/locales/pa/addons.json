@@ -165,7 +165,8 @@
       "optional": "ਚੋਣਵਾਂ",
       "testing": "ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ…",
       "test": "ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ",
-      "saveFailed": "ਸੈਟਿੰਗਾਂ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਸੰਭਾਲੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ: {{message}}"
+      "saveFailed": "ਸੈਟਿੰਗਾਂ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਸੰਭਾਲੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ: {{message}}",
+      "geminiModelHint": "Pick a Gemini model such as gemini-2.5-flash; the default suits most scripts."
     }
   },
   "readingTime": {

@@ -41,6 +41,7 @@ function sameAsEnglishOk(en: string): boolean {
 }
 
 const SCRIPT: Record<string, RegExp> = {
+  'zh-TW': /\p{Script=Han}/u,
   ru: /\p{Script=Cyrillic}/u,
   ar: /\p{Script=Arabic}/u,
   fa: /\p{Script=Arabic}/u,

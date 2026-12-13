@@ -166,7 +166,8 @@
       "optional": "facultatif",
       "testing": "Test en cours…",
       "test": "Tester la connexion",
-      "saveFailed": "Impossible d’enregistrer les réglages sur cet appareil : {{message}}"
+      "saveFailed": "Impossible d’enregistrer les réglages sur cet appareil : {{message}}",
+      "geminiModelHint": "Choisissez un modèle Gemini comme gemini-2.5-flash ; la valeur par défaut convient à la plupart des scénarios."
     }
   },
   "readingTime": {

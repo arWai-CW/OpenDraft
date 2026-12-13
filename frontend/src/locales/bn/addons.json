@@ -165,7 +165,8 @@
       "optional": "ঐচ্ছিক",
       "testing": "পরীক্ষা হচ্ছে…",
       "test": "সংযোগ পরীক্ষা",
-      "saveFailed": "এই ডিভাইসে সেটিংস সংরক্ষণ করা যায়নি: {{message}}"
+      "saveFailed": "এই ডিভাইসে সেটিংস সংরক্ষণ করা যায়নি: {{message}}",
+      "geminiModelHint": "Pick a Gemini model such as gemini-2.5-flash; the default suits most scripts."
     }
   },
   "readingTime": {

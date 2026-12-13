@@ -165,7 +165,8 @@
       "optional": "optional",
       "testing": "Testing…",
       "test": "Test connection",
-      "saveFailed": "Could not save the settings on this device: {{message}}"
+      "saveFailed": "Could not save the settings on this device: {{message}}",
+      "geminiModelHint": "Pick a Gemini model such as gemini-2.5-flash; the default suits most scripts."
     }
   },
   "smartPaste": {

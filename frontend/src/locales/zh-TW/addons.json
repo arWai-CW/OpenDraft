@@ -1,0 +1,215 @@
+{
+  "dictation": {
+    "plugin": {
+      "name": "口述  ",
+      "menu": "口述…  ",
+      "description": "口述一個簡短的片語，檢視文字記錄，然後將其插入你的劇本。可選的英文語音指令會啟動新的元素。  ",
+      "privacy": "本地 Whisper 將音訊保存在此裝置上。首次使用會從 huggingface.co 下載模型資源，該網站會看到你的 IP 位址。瀏覽器語音識別可能會將錄製的聲音傳送給 Google、Apple 或 Microsoft。裝置語音識別可能會將錄製的聲音傳送給 Apple 或 Android 的語音提供者（通常是 Google）。在支援的情況下，會請求使用本地裝置識別；Android 的離線偏好設定並不保證一定使用。請在啟用口述前選擇以下引擎。偏好設定會保留在此裝置上，當附加元件關閉時可刪除。",
+      "privacyApple": "本地 Whisper 將音訊保存在此裝置上。首次使用會從 huggingface.co 下載模型資源，該網站會看到您的 IP 位址。裝置識別可能會將錄製的語音傳送給 Apple。支援時會請求使用裝置端識別。在啟用語音輸入前，請先選擇以下引擎。偏好設定保存在此裝置上，附加元件關閉後可刪除。"
+    },
+    "engine": {
+      "local": "本地 Whisper",
+      "browser": "瀏覽器語音服務",
+      "device": "裝置語音服務"
+    },
+    "privacy": {
+      "local": "音訊保存在此裝置上。首次使用會從 huggingface.co 下載模型資源，該網站會看到您的 IP 位址。",
+      "browser": "您錄製的語音可能會被傳送到瀏覽器廠商的語音伺服器（Google、Apple 或 Microsoft）。",
+      "device": "您錄製的語音可能會被傳送到 Apple 或您的 Android 語音提供商（通常是 Google）。支援時會請求使用裝置端識別；離線偏好設定並不保證一定可用。",
+      "deviceApple": "您的錄音可能會被發送到 Apple。支援時會請求在設備上進行識別。"
+    },
+    "problem": {
+      "linux": "這個 Linux 桌面版本未開放受支援的 WebKit 麥克風捕捉功能。請在支援麥克風的瀏覽器中使用 OpenDraft 以進行本地 Whisper。",
+      "noMicrophone": "此瀏覽器無法進行麥克風錄音。請使用 HTTPS 或 localhost 並啟用麥克風存取權。"
+    },
+    "permission": {
+      "macos": "麥克風存取被阻止。請在系統設定 → 隱私與安全性 → 麥克風中允許 OpenDraft，然後再試一次。",
+      "windows": "麥克風存取被阻止。請在 Windows 設定 → 隱私與安全性 → 麥克風中允許 OpenDraft 存取麥克風，然後再試一次。",
+      "browser": "麥克風或語音識別存取被阻止。請在瀏覽器設定中允許此網站使用麥克風，然後再試一次。"
+    },
+    "error": {
+      "recordingFailed": "麥克風錄音失敗。",
+      "workerFailed": "本地語音工作程序失敗。",
+      "localTimeout": "本地識別超時。請嘗試縮短錄音或檢查模型下載連接。",
+      "deviceNotFinished": "設備識別未完成。請再試一次。",
+      "deviceFailed": "設備識別失敗。",
+      "deviceTimeout": "設備識別超時。請再試一次。",
+      "browserUnavailable": "此瀏覽器無法進行語音識別。請選擇本地 Whisper。",
+      "recognition": "語音識別：{{error}}。",
+      "engineUnavailable": "此識別引擎在此處無法使用。請在設定 → 外掛程式 → 語音識別中選擇可用的引擎。",
+      "commandNotHere": "此語音指令無法在此處插入。請選擇相容的元素或移動腳本游標。",
+      "placeCursor": "插入前請將游標放在劇本文字元素中。"
+    },
+    "status": {
+      "preparing": "正在準備音訊並載入本地模型…",
+      "downloading": "正在下載模型資源：{{percent}}%",
+      "hidden": "因應用程式被隱藏，錄音已停止。",
+      "listening": "正在聆聽…",
+      "review": "插入前請先檢視文字記錄。",
+      "stopped": "錄音已停止。在插入之前請先檢查文字紀錄。",
+      "finishing": "正在完成識別…",
+      "cancelled": "已取消。",
+      "inserted": "已插入。"
+    },
+    "openEditable": "開啟可編輯的劇本以使用語音輸入。",
+    "title": "口述  ",
+    "intro": "說一個短語，檢查後再將其插入劇本游標處。",
+    "localNote": "首次使用會下載 39 MiB 的 q8 模型權重，以及分詞器和運行時資產。錄音會在 30 秒後停止；首次識別可能需要幾分鐘。",
+    "androidNote": "使用系統語音對話完成或取消錄音。",
+    "changeSettings": "在「設定 → 附加元件 → 聽寫」中更改引擎、語言或語音命令。",
+    "commandsHelp": "說出完整命令：「new scene」（新場景）、「character Sarah」（角色莎拉）、「action」（動作）、「dialogue」（對話）、「parenthetical」（插入語）、「transition」（過場）或「new paragraph」（新段落）。若要直接說出這些單詞，請加上前綴「literal」。",
+    "start": "開始錄音",
+    "stop": "停止",
+    "cancel": "取消錄音",
+    "transcript": "記錄稿",
+    "command": "命令：開始 {{type}}.",
+    "commandWithText": "指令：開始 {{type}}：{{text}}。",
+    "insert": "插入到腳本",
+    "settings": {
+      "engine": "辨識引擎",
+      "engineMayLeave": "{{name}}（語音可能會離開裝置）",
+      "language": "語言",
+      "commands": "解析英文語音指令",
+      "commandsHint": "指令為可選。插入前請檢查每個稿件。設定保存在此裝置上。",
+      "noEngine": "此平台上沒有支援的辨識引擎。",
+      "noEngineBrowser": "此瀏覽器上沒有支援的語音引擎。",
+      "saveFailed": "無法儲存語音輸入設定：{{error}}"
+    },
+    "languages": {
+      "en": "英文",
+      "pl": "波蘭文",
+      "fr": "法文",
+      "de": "德文",
+      "es": "西班牙文",
+      "it": "義大利文",
+      "pt": "葡萄牙文",
+      "ja": "日文"
+    }
+  },
+  "assistant": {
+    "plugin": {
+      "name": "AI 助手",
+      "menu": "AI 助手…",
+      "panel": "助手",
+      "description": "向 AI 模型詢問你的劇本，並在你審查其建議後插入這些建議。可與本地伺服器如 Ollama、LM Studio 或 Unsloth Studio 配合使用，也可使用如 Gemini 的託管 API。",
+      "privacy": "將你的問題、需要回答的劇本背景以及你選擇的文字發送到你選擇的 AI 伺服器。如果使用自己電腦上的本地伺服器如 Ollama、LM Studio 或 Unsloth Studio，資料不會離開你的裝置。伺服器地址、模型名稱及任何 API 金鑰僅存放在此裝置上，絕不存入劇本；金鑰以未加密形式儲存在應用程式存儲中，因此請使用專為此目的生成的金鑰。"
+    },
+    "examples": {
+      "line": "為 Ben 寫一句台詞：「大家好。」",
+      "scene": "添加一個場景：INT. 洗衣房 - 夜，並附開場動作。",
+      "say": "讓 MARGO 說「你不應該回來」（低聲說）。"
+    },
+    "preview": {
+      "element": "元素 → {{label}}",
+      "replaceWith": "替換為："
+    },
+    "couldNot": "無法執行：{{message}}",
+    "done": "完成。",
+    "discarded": "提案已捨棄。",
+    "proposalReady": "提案已準備好 - 請審核並確認。",
+    "warning": "⚠️ {{message}}",
+    "title": "AI 助手",
+    "newConversation": "新對話",
+    "empty": "請助理寫入劇本。它使用應用程式的命令，因此文字會自動格式化。",
+    "hint": "伺服器和模型可在設定 → 外掛中設置。",
+    "you": "你",
+    "assistant": "助手",
+    "writing": "正在撰寫…",
+    "proposal": "提案",
+    "blockCount_other": "{{count}} 區塊",
+    "insert": "插入",
+    "discard": "捨棄",
+    "placeholder": "例如：為Ben寫一句台詞：「大家好。」",
+    "send": "送出（Enter）",
+    "openScreenplay": "打開一個劇本以使用助理。",
+    "error": {
+      "scriptChanged": "在提案等待期間劇本已更改，因此已捨棄。請再次請求。",
+      "tooManyActions": "提案過大（最多60個動作）。請嘗試更具體的請求。",
+      "tooManyBlocks": "提案過大（最多40個區塊）。請嘗試更具體的請求。",
+      "notAllowed": "助理不允許執行 {{name}}。",
+      "nothingToInsert": "提案沒有任何可插入的內容。",
+      "readOnly": "此文件為唯讀，因此助理無法插入內容。",
+      "replaceGone": "提案原本要替換的文字不再存在。請再次詢問。",
+      "notApplied": "部分操作未被應用：{{details}}",
+      "prepareDialogue": "我無法準備對話。",
+      "prepareScene": "我無法準備場景。",
+      "notConfigured": "請先在設定 → 外掛中設置 AI 伺服器和模型。",
+      "noValidActionsNamed": "沒有有效操作：{{names}}",
+      "noValidActions": "沒有有效操作。",
+      "noValidAction": "模型未生成有效操作。請嘗試重新表述請求。",
+      "noJsonAction": "模型未返回 JSON 操作。請嘗試重新表述或使用更大的模型。",
+      "noActionReceived": "未收到任何操作。",
+      "stepLimit": "未達到最終答案即達到步驟上限。",
+      "unreachableDesktop": "無法連接到 {{base}}。桌面應用程式僅允許對 localhost 或 127.0.0.1 的純 http 連接，因此本地網路上的伺服器會被其安全策略阻擋。請在此電腦上運行伺服器，或在瀏覽器中使用 OpenDraft。",
+      "unreachable": "無法連接到 {{base}}。請檢查伺服器是否正在運行，並且應用程式的來源是否被允許（對 Ollama：OLLAMA_ORIGINS=*；對 Unsloth Studio：伺服器必須監聽 {{base}}）。",
+      "model": "模型錯誤：{{message}}",
+      "apiKeyRequired": "伺服器需要 API 密鑰。從 Unsloth Studio（或您的伺服器）複製，並將其貼到助手設定中的「API key」欄位。"
+    },
+    "settings": {
+      "addressMissing": "輸入伺服器地址，例如：http://localhost:11434",
+      "addressProtocol": "地址必須以 http:// 或 https:// 開頭",
+      "modelMissing": "輸入要使用的模型名稱。",
+      "reached": "已連接到伺服器。模型：{{models}}",
+      "noModels": "已連接到伺服器，但伺服器顯示沒有模型。請先加載一個模型。",
+      "serverType": "伺服器類型",
+      "ollama": "Ollama（自有 API）",
+      "openai": "OpenAI 兼容（Unsloth Studio、LM Studio、llama.cpp…）",
+      "gemini": "Gemini（Google AI）",
+      "addressExamples": "Ollama: http://localhost:11434 · Unsloth Studio: http://localhost:8080/v1 · LM Studio: http://localhost:1234/v1",
+      "serverAddress": "伺服器地址",
+      "desktopNote": "在桌面應用中，伺服器必須運行於此電腦（localhost 或 127.0.0.1）；本地網路的伺服器將被應用的安全策略阻擋。",
+      "model": "模型",
+      "modelHint": "為了獲得可靠結果，請使用 7B 或以上的指令模型；小型模型經常會錯判一行或遺漏動作。",
+      "apiKey": "API 金鑰（僅在您的伺服器需要時）",
+      "optional": "可選",
+      "testing": "測試中…",
+      "test": "測試連線",
+      "saveFailed": "無法在此設備上保存設定：{{message}}",
+      "geminiModelHint": "選擇 Gemini 模型，例如 gemini-2.5-flash；預設值適合大多數劇本。"
+    }
+  },
+  "smartPaste": {
+    "plugin": {
+      "name": "智慧貼上",
+      "description": "貼上看起來像劇本的純文字——場景標題、對話區塊、Fountain 標記——會插入真實的劇本元素，而不是一個動作文字區塊。",
+      "privacy": "不會發出任何網路請求。一切都在這個設備上進行。"
+    },
+    "settings": {
+      "autoDetect": "偵測貼上純文字中的劇本結構",
+      "hint": "開啟後，貼上的文字如果看起來像劇本——場景標題、對話區塊、轉場或 Fountain 標記——會自動格式化為劇本元素，即使是帶有標記的單行文字也會如此。以 Fountain 格式貼上 (⌘⇧V / Ctrl+Shift+V) 總是可用。"
+    }
+  },
+  "readingTime": {
+    "plugin": {
+      "name": "閱讀時間",
+      "menu": "閱讀時間…",
+      "description": "估算朗讀劇本所需的時間——用於桌面朗讀、播客和以音訊優先撰寫。",
+      "privacy": "不會發出任何網路請求。該估算由此設備根據劇本文字計算。"
+    },
+    "status": {
+      "label": "大聲朗讀 {{time}}",
+      "title": "預估朗讀時間 — 點擊查看明細"
+    },
+    "panel": {
+      "empty": "暫無可朗讀的內容。",
+      "total": "朗讀",
+      "breakdown": "明細",
+      "dialogue": "對話",
+      "action": "動作",
+      "other": "其他",
+      "preamble": "第一場景之前",
+      "scenes": "場景",
+      "sceneFallback": "場景 {{index}}",
+      "rates": "{{cjk}} 字元/分鐘 · {{wpm}} 詞/分鐘",
+      "settingsHint": "在系統設定 → 外掛 → 朗讀時間中更改速率。"
+    },
+    "settings": {
+      "cjkCharsPerMinute": "每分鐘字元數（無空格腳本）",
+      "cjkCharsPerMinuteHint": "對中文、日文、韓文及其他無空格書寫的文字 — 普通話朗讀約 200–240 字元/分鐘。",
+      "wordsPerMinute": "每分鐘單詞數",
+      "wordsPerMinuteHint": "對以空格分隔的文字如英文 — 朗讀速度約 150–200 單詞/分鐘。",
+      "invalid": "速率必須為正數。",
+      "saveFailed": "無法保存設置：{{error}}"
+    }
+  }
+}

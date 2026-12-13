@@ -165,7 +165,8 @@
       "optional": "اختیاری",
       "testing": "آزمائش ہو رہی ہے…",
       "test": "کنکشن آزمائیں",
-      "saveFailed": "اس ڈیوائس پر ترتیبات محفوظ نہیں ہو سکیں: {{message}}"
+      "saveFailed": "اس ڈیوائس پر ترتیبات محفوظ نہیں ہو سکیں: {{message}}",
+      "geminiModelHint": "Pick a Gemini model such as gemini-2.5-flash; the default suits most scripts."
     }
   },
   "readingTime": {

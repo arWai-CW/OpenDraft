@@ -25,6 +25,7 @@
 <string>ta</string>
 <string>te</string>
 <string>ur</string>
+        <string>zh-TW</string>
     </array>
     <key>NSMicrophoneUsageDescription</key>
     <string>Record your voice when you start screenplay dictation.</string>

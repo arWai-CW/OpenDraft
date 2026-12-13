@@ -165,7 +165,8 @@
       "optional": "விருப்பத்துக்குரியது",
       "testing": "சோதிக்கிறது…",
       "test": "இணைப்பைச் சோதி",
-      "saveFailed": "இந்தச் சாதனத்தில் அமைப்புகளைச் சேமிக்க முடியவில்லை: {{message}}"
+      "saveFailed": "இந்தச் சாதனத்தில் அமைப்புகளைச் சேமிக்க முடியவில்லை: {{message}}",
+      "geminiModelHint": "Pick a Gemini model such as gemini-2.5-flash; the default suits most scripts."
     }
   },
   "readingTime": {

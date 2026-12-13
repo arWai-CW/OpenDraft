@@ -39,6 +39,7 @@ describe('language matching', () => {
   it.each([
     ['es', 'es'], ['es-419', 'es'], ['ES-mx', 'es'], ['pt-PT', 'pt'], ['pt_BR', 'pt'],
     ['fa-AF', 'fa'], ['ar-EG', 'ar'], ['ru-RU', 'ru'], ['tr-TR', 'tr'], ['fr-CA', 'fr'], ['en-IN', 'en'], ['hi-IN', 'hi'], ['ur-PK', 'ur'], ['bn-BD', 'bn'], ['ta-LK', 'ta'], ['pa-Guru-IN', 'pa'],
+    ['zh-TW', 'zh-TW'], ['zh-Hant', 'zh-TW'], ['zh-HK', 'zh-TW'], ['zh-MO', 'zh-TW'],
   ])('%s → %s', (tag, code) => {
     expect(matchLanguage(tag)).toBe(code);
   });

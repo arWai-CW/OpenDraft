@@ -367,14 +367,16 @@
     "addons:smartPaste.plugin.description",
     "addons:smartPaste.plugin.privacy",
     "addons:smartPaste.settings.autoDetect",
-    "addons:smartPaste.settings.hint"
+    "addons:smartPaste.settings.hint",
+    "addons:assistant.settings.geminiModelHint"
   ],
   "ur": [
     "addons:smartPaste.plugin.name",
     "addons:smartPaste.plugin.description",
     "addons:smartPaste.plugin.privacy",
     "addons:smartPaste.settings.autoDetect",
-    "addons:smartPaste.settings.hint"
+    "addons:smartPaste.settings.hint",
+    "addons:assistant.settings.geminiModelHint"
   ],
   "mr": [
     "addons:assistant.settings.addressExamples",
@@ -411,7 +413,8 @@
     "addons:smartPaste.plugin.description",
     "addons:smartPaste.plugin.privacy",
     "addons:smartPaste.settings.autoDetect",
-    "addons:smartPaste.settings.hint"
+    "addons:smartPaste.settings.hint",
+    "addons:assistant.settings.geminiModelHint"
   ],
   "gu": [
     "addons:assistant.settings.addressExamples",
@@ -447,7 +450,8 @@
     "addons:smartPaste.plugin.description",
     "addons:smartPaste.plugin.privacy",
     "addons:smartPaste.settings.autoDetect",
-    "addons:smartPaste.settings.hint"
+    "addons:smartPaste.settings.hint",
+    "addons:assistant.settings.geminiModelHint"
   ],
   "te": [
     "addons:readingTime.settings.invalid",
@@ -460,14 +464,16 @@
     "addons:smartPaste.plugin.description",
     "addons:smartPaste.plugin.privacy",
     "addons:smartPaste.settings.autoDetect",
-    "addons:smartPaste.settings.hint"
+    "addons:smartPaste.settings.hint",
+    "addons:assistant.settings.geminiModelHint"
   ],
   "ta": [
     "addons:smartPaste.plugin.name",
     "addons:smartPaste.plugin.description",
     "addons:smartPaste.plugin.privacy",
     "addons:smartPaste.settings.autoDetect",
-    "addons:smartPaste.settings.hint"
+    "addons:smartPaste.settings.hint",
+    "addons:assistant.settings.geminiModelHint"
   ],
   "pa": [
     "addons:assistant.settings.addressExamples",
@@ -506,7 +512,8 @@
     "addons:smartPaste.plugin.description",
     "addons:smartPaste.plugin.privacy",
     "addons:smartPaste.settings.autoDetect",
-    "addons:smartPaste.settings.hint"
+    "addons:smartPaste.settings.hint",
+    "addons:assistant.settings.geminiModelHint"
   ],
   "ml": [
     "addons:assistant.settings.addressExamples",
@@ -543,7 +550,8 @@
     "addons:smartPaste.plugin.description",
     "addons:smartPaste.plugin.privacy",
     "addons:smartPaste.settings.autoDetect",
-    "addons:smartPaste.settings.hint"
+    "addons:smartPaste.settings.hint",
+    "addons:assistant.settings.geminiModelHint"
   ],
   "kn": [
     "addons:assistant.settings.addressExamples",
@@ -580,14 +588,16 @@
     "addons:smartPaste.plugin.description",
     "addons:smartPaste.plugin.privacy",
     "addons:smartPaste.settings.autoDetect",
-    "addons:smartPaste.settings.hint"
+    "addons:smartPaste.settings.hint",
+    "addons:assistant.settings.geminiModelHint"
   ],
   "bn": [
     "addons:smartPaste.plugin.name",
     "addons:smartPaste.plugin.description",
     "addons:smartPaste.plugin.privacy",
     "addons:smartPaste.settings.autoDetect",
-    "addons:smartPaste.settings.hint"
+    "addons:smartPaste.settings.hint",
+    "addons:assistant.settings.geminiModelHint"
   ],
   "or": [
     "addons:readingTime.panel.action",
@@ -619,7 +629,8 @@
     "addons:smartPaste.plugin.description",
     "addons:smartPaste.plugin.privacy",
     "addons:smartPaste.settings.autoDetect",
-    "addons:smartPaste.settings.hint"
+    "addons:smartPaste.settings.hint",
+    "addons:assistant.settings.geminiModelHint"
   ],
   "ar": [
     "addons:smartPaste.plugin.name",
@@ -641,5 +652,16 @@
     "addons:smartPaste.plugin.privacy",
     "addons:smartPaste.settings.autoDetect",
     "addons:smartPaste.settings.hint"
+  ],
+  "zh-TW": [
+    "editor:scribble.enter",
+    "settings:dictionaryConfig.affPlaceholder",
+    "settings:dictionaryConfig.dicPlaceholder",
+    "settings:auth.emailPlaceholder",
+    "collab:login.emailPlaceholder",
+    "messages:reports.bechdel.femaleWords",
+    "messages:reports.bechdel.maleWords",
+    "messages:reports.bechdel.manWords",
+    "addons:assistant.settings.addressExamples"
   ]
 }

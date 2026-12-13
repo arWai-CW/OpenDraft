@@ -166,7 +166,8 @@
       "optional": "opcional",
       "testing": "Testando…",
       "test": "Testar conexão",
-      "saveFailed": "Não foi possível salvar as configurações neste dispositivo: {{message}}"
+      "saveFailed": "Não foi possível salvar as configurações neste dispositivo: {{message}}",
+      "geminiModelHint": "Escolha um modelo do Gemini como gemini-2.5-flash; o padrão serve para a maioria dos roteiros."
     }
   },
   "readingTime": {

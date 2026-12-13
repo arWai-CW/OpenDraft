@@ -169,7 +169,8 @@
       "optional": "اختياري",
       "testing": "جارٍ الاختبار…",
       "test": "اختبار الاتصال",
-      "saveFailed": "تعذّر حفظ الإعدادات على هذا الجهاز: {{message}}"
+      "saveFailed": "تعذّر حفظ الإعدادات على هذا الجهاز: {{message}}",
+      "geminiModelHint": "اختر نموذج Gemini مثل gemini-2.5-flash؛ الإعداد الافتراضي يناسب معظم السيناريوهات."
     }
   },
   "readingTime": {

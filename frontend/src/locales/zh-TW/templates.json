@@ -1,0 +1,288 @@
+{
+  "system": {
+    "industryStandard": {
+      "name": "電影劇本",
+      "description": "業界標準的長片電影劇本格式（Final Draft 相容）。"
+    },
+    "oneHourDrama": {
+      "name": "一小時電視劇",
+      "description": "單機位一小時電視劇劇本。外觀與電影劇本相同，具備電視劇的幕次結構（冷開場、第一至第五幕）。",
+      "tagline": "一小時單機位電視劇（《絕命毒師》、《怪奇物語》）"
+    },
+    "multicamSitcom": {
+      "name": "多鏡頭情境喜劇",
+      "description": "多機位電視劇本（現場觀眾情境喜劇）：台詞雙倍行距、舞台指示全大寫加底線、場景人物表、每場景一頁。",
+      "tagline": "現場觀眾情境喜劇（《生活大爆炸》、《摩登家庭》）"
+    },
+    "stagePlay": {
+      "name": "舞台劇",
+      "description": "劇場劇本：角色名置中、斜體括號舞台指示、ACT/SCENE 結構。",
+      "tagline": "劇場劇本（幕、場、角色名置中）"
+    },
+    "radioPlay": {
+      "name": "廣播劇",
+      "description": "有聲劇：編號場景、音效／音樂提示、旁白。無攝影機或視覺元素。",
+      "tagline": "廣播劇／有聲劇（BBC、播客小說）"
+    },
+    "podcast": {
+      "name": "播客",
+      "description": "有劇本的播客與有聲小說：每句台詞都編號供錄音使用，音效與音樂提示各自獨立編號。",
+      "tagline": "有劇本的播客／有聲小說，台詞編號供錄音使用"
+    },
+    "comic": {
+      "name": "漫畫",
+      "description": "漫畫與圖像小說完整劇本：頁數與格數自動編號，每頁的說明文字與對話框逐一以 1、2、3 標號。",
+      "tagline": "漫畫／圖像小說完整劇本，頁數與格數已編號"
+    },
+    "avScript": {
+      "name": "AV 劇本（雙欄）",
+      "description": "雙欄「音訊 | 影片」劇本——廣告、企業影片、紀錄片。每列將一個影片鏡頭與其音訊配對。",
+      "tagline": "雙欄廣告／企業／紀錄片劇本"
+    },
+    "manuscript": {
+      "name": "手稿",
+      "description": "以標準手稿格式撰寫的小說或其他書籍：每章從新頁開始、段落雙倍行距且首行縮排，以及場景分隔。",
+      "tagline": "小說／散文手稿，雙倍行距，逐章排版"
+    }
+  },
+  "group": {
+    "tv": "電視",
+    "stage": "舞台",
+    "audio": "音訊",
+    "comics": "漫畫",
+    "av": "AV",
+    "prose": "散文"
+  },
+  "picker": {
+    "title": "選擇劇本格式",
+    "empty": "尚未啟用任何格式。請開啟「格式 → 劇本格式偏好」至少選擇一種。"
+  },
+  "format": {
+    "defaultBadge": "預設",
+    "makeDefault": "設為預設",
+    "isDefault": "預設 ✓",
+    "defaultTooltipClear": "「新劇本」選擇器將開啟此格式。點擊以清除。",
+    "defaultTooltipSet": "讓「新劇本」選擇器開啟此格式"
+  },
+  "conflict": {
+    "disabled": {
+      "title": "已停用的元素類型",
+      "desc": "這些元素類型在範本中已停用，但存在於您的文件中。請為每個元素選擇替代類型。"
+    },
+    "elementCount_other": "{{label}} 元素",
+    "replaceWith": "取代為：",
+    "formatting": {
+      "title": "格式衝突",
+      "desc": "這些元素具有與範本鎖定規則衝突的行內格式。勾選以移除衝突的標記。",
+      "detail_other": "{{count}} 個元素含 {{marks}}"
+    }
+  },
+  "prefs": {
+    "title": "劇本格式偏好",
+    "titleFirstRun": "歡迎使用——請選擇您的劇本格式",
+    "hintFirstRun": "選擇您常用的格式。建立新劇本時，OpenDraft 只會提供這些選項。您可以稍後在「格式」選單中更改。",
+    "hint": "選擇要在「新劇本」選擇器中顯示的格式。將其中一種設為預設後，選擇器會直接開啟它，隨時可以接受輸入——其他格式仍只需點擊一下即可使用。若只選擇一種格式，新劇本將直接使用它而不再提示。",
+    "yourTemplates": "您的範本",
+    "noneYet": "尚無範本。請到「格式 ▸ 格式範本…」建立，建立後會顯示在這裡。",
+    "saveContinue": "儲存並繼續"
+  },
+  "editor": {
+    "title": "編輯範本",
+    "namePlaceholder": "範本名稱",
+    "description": "描述",
+    "descriptionPlaceholder": "選填描述",
+    "mode": "模式",
+    "modeEnforce": "強制",
+    "modeOverride": "覆寫",
+    "modeEnforceHint": "格式已鎖定——使用者無法變更元素層級的樣式。",
+    "modeOverrideHint": "格式設定預設值——使用者可依個別情況覆寫。",
+    "elements": "元素",
+    "addElementTitle": "新增自訂元素（例如：音效、歌詞、插入）",
+    "addElement": "新增",
+    "customBadge": "自訂",
+    "removeElement": "移除元素",
+    "av": {
+      "inserts": "插入一個雙欄「音訊／影片」本文——左側為影片、右側為音訊，每個鏡頭佔一列。",
+      "noFormatting": "它本身沒有格式。請改為設定放入其欄位中元素的樣式，並在每個元素上使用 <em>AV 欄位</em> 來指定由哪一欄提供。",
+      "untick": "在清單中取消勾選即可將其排除在元素選單之外；「格式」選單本身的 AV 指令不受影響。",
+      "inColumns": "AV 欄位",
+      "baseTitle": "四種 AV 段落類型在每份文件的兩個欄位中都會提供——只有其格式是範本的選擇。",
+      "columnTitle": "在雙欄 AV 本文中由哪一欄提供此元素。",
+      "notOffered": "不提供",
+      "video": "影片欄",
+      "audio": "音訊欄",
+      "both": "兩個欄位"
+    },
+    "label": "標籤",
+    "labelPlaceholder": "元素名稱",
+    "fontFamily": "字型系列",
+    "fontSize": "字型大小",
+    "textStyle": "文字樣式",
+    "bold": "粗體",
+    "italic": "斜體",
+    "underline": "底線",
+    "strikethrough": "刪除線",
+    "textTransform": "文字轉換",
+    "uppercase": "全大寫",
+    "lowercase": "全小寫",
+    "alignment": "對齊",
+    "textColor": "文字顏色",
+    "inherit": "繼承",
+    "backgroundColor": "背景顏色",
+    "transparent": "透明",
+    "spaceBefore": "前置間距（行）",
+    "leftIndent": "左縮排（英吋）",
+    "rightIndent": "右縮排（英吋）",
+    "firstLineIndent": "首行縮排（英吋）",
+    "nextOnEnter": "Enter 後的下一個元素",
+    "nextOnTab": "Tab 後的下一個元素",
+    "placeholderText": "佔位文字",
+    "placeholderHint": "元素為空時顯示",
+    "newPage": "從新頁開始",
+    "newPageOn": "每個「{{label}}」都從新頁頂部開始，無論在螢幕上或 PDF／Word 匯出中皆然。",
+    "newPageOff": "此元素與頁面其餘內容連續排列。",
+    "numbering": {
+      "enable": "為此元素編號",
+      "prefix": "前綴",
+      "startAt": "從此編號起",
+      "style": "樣式",
+      "stylePlain": "純數字（3）",
+      "styleScene": "含場景編號（12.3）",
+      "styleWords": "文字形式（THREE）",
+      "show": "顯示編號",
+      "inMargin": "在頁邊",
+      "inline": "在行首",
+      "countWith": "與其他元素合併計數",
+      "ownCount": "獨立計數",
+      "restartAt": "在此處重新開始編號",
+      "hintOff": "為每個「{{label}}」在頁邊編號，無論在螢幕上或 PDF、Word、Final Draft 匯出中皆然。",
+      "orJoiner": " 或 ",
+      "summaryWhole": "{{sample}} … 依全劇本連續編號。",
+      "summaryWholeShared": "{{sample}} … 依全劇本連續編號，與所有「{{owner}}」合併計數。",
+      "summaryReset": "{{sample}} … 每遇到 {{resets}} 就重新開始編號。",
+      "summaryResetShared": "{{sample}} … 每遇到 {{resets}} 就重新開始編號，與所有「{{owner}}」合併計數。",
+      "summaryScene": "沒有場景編號可顯示時使用純數字。",
+      "summaryInline": "顯示在行首，即使尚未輸入任何內容也會顯示。"
+    },
+    "allowOverride": "允許覆寫格式",
+    "overrideOn": "使用者可為此元素類型覆寫格式。",
+    "overrideOff": "所有格式皆已鎖定——使用者無法變更此元素的任何樣式。",
+    "preview": "預覽",
+    "sampleText": "範例文字…",
+    "selectElement": "從清單中選擇元素以編輯其格式。",
+    "lineSpacing": "行距",
+    "lineSpacingHint": "拉開每個元素的行距。範本已加寬行距的元素（如雙倍行距的台詞）會以相同幅度加寬。頁數為目前開啟劇本的頁數。"
+  },
+  "select": {
+    "title": "劇本格式／範本",
+    "hint": "選擇劇本格式（電影劇本、情境喜劇、電視劇、舞台劇、廣播劇）或您自己的格式範本。格式會重新排版您的劇本，但絕不會改寫其文字。空白劇本還會取得該格式的起始大綱；已有內容的劇本則會在套用前讓您預覽將變更的內容。選取劇本目前使用的格式時，「重新套用」會修正違反其規則的行，若格式使用幕次且劇本尚無幕分隔，還會提供幕分隔。",
+    "unreadable": "已儲存的格式無法被此版本讀取。儲存時會保留其原始資料。請更新 OpenDraft 以使用它；選擇其他格式將取代已儲存的定義。",
+    "thisDocument": "此文件",
+    "currentBadge": "目前",
+    "modeEnforce": "強制",
+    "modeOverride": "覆寫",
+    "duplicate": "製作副本",
+    "duplicated": "範本已複製",
+    "confirmDelete": "刪除範本「{{name}}」？",
+    "deleted": "範本已刪除",
+    "libraryNewer": "函式庫版本較新。目前使用的是本機函式庫版本。「編輯目前格式」將從該版本開始；套用此已儲存的副本會建立一份獨立的文件格式。",
+    "savedNewer": "已儲存的副本較新。目前使用的是本機函式庫版本。「編輯目前格式」將從該版本開始；套用此已儲存的副本會建立一份獨立的文件格式。",
+    "libraryInUse": "目前使用的是本機函式庫版本。「編輯目前格式」將從該版本開始；套用此已儲存的副本會建立一份獨立的文件格式。",
+    "savedWithScript": "已隨此劇本儲存。編輯此格式會建立一份獨立的文件格式，您的其他範本不受影響。",
+    "editCurrent": "編輯目前格式",
+    "editDocument": "編輯文件格式",
+    "copied": "格式已複製到您的範本",
+    "copyFailed": "無法將格式儲存到您的範本。",
+    "saveToMine": "儲存到我的範本",
+    "scriptFormats": "劇本格式",
+    "userDefined": "自訂",
+    "noCustom": "尚無自訂範本。",
+    "create": "+ 建立範本",
+    "invalidSettings": "範本設定無效。範本未儲存。",
+    "invalidDocumentSaved": "文件格式無效。範本未儲存。",
+    "invalidDocumentApplied": "文件格式無效。格式未套用。",
+    "saved": "範本已儲存",
+    "noLongerDefault": "不再是新劇本的預設格式",
+    "nowDefault": "新劇本將從「{{name}}」開始",
+    "reapply": "重新套用",
+    "reapplyTip": "再次將此格式套用到劇本：違反其規則的行會被修正，若格式使用幕次且劇本尚無幕分隔，還會提供幕分隔。",
+    "alreadyMatches": "此劇本已遵循「{{name}}」。"
+  },
+  "change": {
+    "title": "將格式變更為「{{name}}」？",
+    "intro": "從 <strong>{{from}}</strong> 切換到 <strong>{{to}}</strong> 會重新排版您的劇本。您的文字維持不變。",
+    "whatChanges": "此劇本將變更的內容",
+    "noVisible": "您的頁面外觀不會改變：對此劇本中的所有內容，此格式使用與 {{from}} 相同的版面。",
+    "noVisibleActs": "您的頁面外觀不會改變：對此劇本中的所有內容，此格式使用與 {{from}} 相同的版面。它新增的是幕次結構；請見下方的幕分隔。",
+    "elementWithCount": "{{label}}（{{count}}）",
+    "field": {
+      "leftIndent": "左縮排 {{from}} → {{to}}",
+      "rightIndent": "右縮排 {{from}} → {{to}}",
+      "firstLineIndent": "首行縮排 {{from}} → {{to}}",
+      "textAlign": "對齊 {{from}} → {{to}}",
+      "marginTop": "前置空行 {{from}} → {{to}}",
+      "lineHeight": "行距 {{from}} → {{to}}",
+      "textTransform": "大小寫 {{from}} → {{to}}",
+      "bold": "粗體 {{from}} → {{to}}",
+      "italic": "斜體 {{from}} → {{to}}",
+      "underline": "底線 {{from}} → {{to}}",
+      "strikethrough": "刪除線 {{from}} → {{to}}",
+      "fontFamily": "字型 {{from}} → {{to}}",
+      "fontSize": "大小 {{from}} → {{to}}",
+      "numbering": "編號 {{from}} → {{to}}"
+    },
+    "align": {
+      "left": "靠左",
+      "center": "置中",
+      "right": "靠右",
+      "justify": "兩端對齊"
+    },
+    "case": {
+      "uppercase": "全大寫",
+      "lowercase": "全小寫",
+      "none": "照原樣輸入"
+    },
+    "value": {
+      "on": "開啟",
+      "off": "關閉",
+      "default": "預設"
+    },
+    "lineSpacing": "劇本行距 {{from}}× → {{to}}×",
+    "breakAdded": "每個 {{label}} 從新頁開始（此劇本中有 {{count}} 個）",
+    "breakAddedNone": "每個 {{label}} 將從新頁開始（此劇本中尚無）",
+    "breakRemoved": "{{label}} 不再從新頁開始（此劇本中有 {{count}} 個）",
+    "pageTime": "片長預估：每頁 {{from}} 秒 → {{to}} 秒",
+    "modeEnforce": "格式將依範本規則鎖定",
+    "modeOverride": "格式可逐行變更",
+    "fixConflicts": "在此次變更中一併修正這些衝突",
+    "undoNote": "您可以從隨後出現的訊息中復原此次變更。",
+    "confirm": "變更格式",
+    "done": "格式已變更為「{{name}}」。",
+    "doneWithActs": "格式已變更為「{{name}}」，並已加入幕分隔。",
+    "undo": "復原",
+    "undone": "格式已改回「{{name}}」。",
+    "undoneFormatOnly": "格式已改回「{{name}}」。因為劇本之後有過編輯，文字已保留；請使用「復原」移除幕分隔。",
+    "reapplyTitle": "重新套用「{{name}}」？",
+    "reapplyIntro": "這會讓劇本重新符合「{{name}}」。您的文字維持不變。",
+    "reapplied": "已重新套用「{{name}}」。",
+    "reappliedWithActs": "已重新套用「{{name}}」，並已加入幕分隔。",
+    "reapplyUndone": "已復原重新套用。",
+    "reapplyUndoneEdited": "劇本之後有過編輯，因此保持原狀。請改用「編輯」選單中的「復原」。",
+    "undoStale": "目前開啟的是另一份劇本，或格式已再次變更，因此沒有復原任何內容。"
+  },
+  "acts": {
+    "title": "幕分隔",
+    "descOffered": "「{{name}}」是以幕次撰寫的，但您的劇本沒有幕分隔。OpenDraft 可以在場景分隔處加入 {{newAct}} 與 {{endOfAct}} 標記。您的場景與文字不會變更。",
+    "addToggle": "加入幕分隔",
+    "noScenes": "此劇本沒有場景標題，因此將成為單一幕。",
+    "nameLabel": "第 {{n}} 幕的名稱",
+    "startOfScript": "劇本開頭",
+    "startsAtLabel": "{{name}} 開始的場景",
+    "sceneOption": "{{n}}. {{heading}} — 第 {{page}} 頁",
+    "removeLabel": "移除 {{name}}",
+    "add": "新增幕",
+    "problemUnnamed": "每一幕都需要名稱。",
+    "problemOrder": "每一幕必須從比前一幕更晚的場景開始。",
+    "noRoom": "每一幕都已縮減至單一場景，沒有剩餘場景可用來開始另一幕。"
+  }
+}

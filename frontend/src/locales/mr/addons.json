@@ -165,7 +165,8 @@
       "optional": "पर्यायी",
       "testing": "चाचणी सुरू आहे…",
       "test": "कनेक्शन तपासा",
-      "saveFailed": "सेटिंग्ज या डिव्हाइसवर सेव्ह करता आल्या नाहीत: {{message}}"
+      "saveFailed": "सेटिंग्ज या डिव्हाइसवर सेव्ह करता आल्या नाहीत: {{message}}",
+      "geminiModelHint": "Pick a Gemini model such as gemini-2.5-flash; the default suits most scripts."
     }
   },
   "readingTime": {

@@ -84,7 +84,9 @@ export function describeNetworkError(settings: AiSettings, err: unknown): string
   const base = normalizeBaseUrl(settings.baseUrl);
   const message = err instanceof Error ? err.message : String(err);
   if (/failed to fetch|networkerror|load failed/i.test(message)) {
-    if (isTauri() && !isLocalHost(base)) {
+    // The desktop localhost-only rule guards plain-http LAN servers; Gemini
+    // is https to Google's own endpoint, so that message would mislead.
+    if (isTauri() && settings.provider !== 'gemini' && !isLocalHost(base)) {
       return t('addons:assistant.error.unreachableDesktop', { base });
     }
     return t('addons:assistant.error.unreachable', { base });
