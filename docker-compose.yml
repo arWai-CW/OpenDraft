@@ -1,0 +1,28 @@
+# OpenDraft — single-container web deployment.
+#
+# Builds the repo's Dockerfile: Vite frontend bundled into the Python
+# backend, served by uvicorn on port 8080. No collab server, no reverse
+# proxy — fine for personal/LAN use. For the full production stack
+# (Caddy + collab + TLS) see deploy/docker-compose.yml.
+#
+#   docker compose up -d --build
+#   open http://localhost:8090
+#
+# Host port is configurable: OPENDRAFT_PORT=9000 docker compose up -d
+# (8090 avoids clashes with common dev servers on 8080.)
+
+services:
+  opendraft:
+    build: .
+    image: opendraft:local
+    restart: unless-stopped
+    ports:
+      - "${OPENDRAFT_PORT:-8090}:8080"
+    environment:
+      OPENDRAFT_DATA_DIR: /app/data
+      PORT: "8080"
+    volumes:
+      - opendraft-data:/app/data
+
+volumes:
+  opendraft-data:
