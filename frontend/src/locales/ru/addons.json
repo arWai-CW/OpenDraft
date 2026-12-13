@@ -207,12 +207,21 @@
   "smartPaste": {
     "plugin": {
       "name": "Smart Paste",
-      "description": "Pasting plain text that looks like a screenplay — scene headings, dialogue blocks, Fountain markup — inserts real screenplay elements instead of one block of action text.",
-      "privacy": "Makes no network requests. Everything happens on this device."
+      "description": "При вставке простого текста, который выглядит как сценарий, автоматически вставляются настоящие элементы сценария. Команда «Форматировать с помощью ИИ» также преобразует текст со свободной структурой, например журналы чатов и голосовые сценарии, с помощью настроенной вами модели ИИ.",
+      "privacy": "Функция обнаружения вставки не отправляет сетевые запросы и ничего не сохраняет. Функция «Форматировать с помощью ИИ» отправляет выбранный или скопированный текст в модель, настроенную в параметрах «Ассистента на базе ИИ»."
     },
     "settings": {
       "autoDetect": "Detect screenplay structure in pasted plain text",
       "hint": "When on, pasted text that looks like a screenplay — scene headings, dialogue blocks, transitions, or Fountain markup — is formatted into screenplay elements automatically, even single lines that carry markup. Paste as Fountain (⌘⇧V / Ctrl+Shift+V) always works either way."
+    },
+    "aiFormat": {
+      "label": "Форматирование с помощью ИИ…",
+      "empty": "Нечего форматировать — сначала скопируйте или выделите текст.",
+      "needsApiKey": "Для форматирования с помощью ИИ требуется ключ API Gemini. Установите его в разделе «Настройки > Дополнения > Помощник на базе ИИ».",
+      "working": "Форматирование с помощью ИИ…",
+      "done": "Отформатировано с помощью ИИ и вставлено.",
+      "failed": "Форматирование не удалось: {{message}}",
+      "badReply": "модель не предоставила элементы сценария"
     }
   }
 }

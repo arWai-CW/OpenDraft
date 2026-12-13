@@ -172,12 +172,21 @@
   "smartPaste": {
     "plugin": {
       "name": "Smart Paste",
-      "description": "Pasting plain text that looks like a screenplay — scene headings, dialogue blocks, Fountain markup — inserts real screenplay elements instead of one block of action text.",
-      "privacy": "Makes no network requests. Everything happens on this device."
+      "description": "Pasting plain text that looks like a screenplay inserts real screenplay elements automatically. The Format with AI command also converts loosely-structured text — chat logs, voice scripts — through your configured AI model.",
+      "privacy": "Paste detection makes no network requests and stores nothing. Format with AI sends the selected or copied text to the model configured in AI Assistant settings."
     },
     "settings": {
       "autoDetect": "Detect screenplay structure in pasted plain text",
       "hint": "When on, pasted text that looks like a screenplay — scene headings, dialogue blocks, transitions, or Fountain markup — is formatted into screenplay elements automatically, even single lines that carry markup. Paste as Fountain (⌘⇧V / Ctrl+Shift+V) always works either way."
+    },
+    "aiFormat": {
+      "label": "Format with AI…",
+      "empty": "Nothing to format — copy the text or select it first.",
+      "needsApiKey": "AI formatting needs a Gemini API key. Set one in Settings → Add-ons → AI Assistant.",
+      "working": "Formatting with AI…",
+      "done": "Formatted with AI and inserted.",
+      "failed": "AI formatting failed: {{message}}",
+      "badReply": "the model did not return screenplay elements"
     }
   },
   "readingTime": {

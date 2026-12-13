@@ -205,12 +205,21 @@
   "smartPaste": {
     "plugin": {
       "name": "Smart Paste",
-      "description": "Pasting plain text that looks like a screenplay — scene headings, dialogue blocks, Fountain markup — inserts real screenplay elements instead of one block of action text.",
-      "privacy": "Makes no network requests. Everything happens on this device."
+      "description": "Senaryo gibi görünen düz metin yapıştırıldığında gerçek senaryo öğeleri eklenir. «YZ ile Biçimlendir» komutu ayrıca sohbet kayıtları ve sesli senaryo gibi serbest yapılı metinleri yapılandırılmış YZ modelinizle dönüştürür.",
+      "privacy": "Yapıştırma algılama ağ isteği yapmaz ve hiçbir şey saklamaz. «YZ ile Biçimlendir», seçili veya kopyalanan metni YZ Asistanı ayarlarında yapılandırılan modele gönderir."
     },
     "settings": {
       "autoDetect": "Detect screenplay structure in pasted plain text",
       "hint": "When on, pasted text that looks like a screenplay — scene headings, dialogue blocks, transitions, or Fountain markup — is formatted into screenplay elements automatically, even single lines that carry markup. Paste as Fountain (⌘⇧V / Ctrl+Shift+V) always works either way."
+    },
+    "aiFormat": {
+      "label": "YZ ile Biçimlendir…",
+      "empty": "Biçimlendirilecek bir şey yok — önce metni kopyalayın veya seçin.",
+      "needsApiKey": "YZ biçimlendirme bir Gemini API anahtarı gerektirir. Ayarlar → Eklentiler → YZ Asistanı bölümünden ayarlayın.",
+      "working": "YZ ile biçimlendiriliyor…",
+      "done": "YZ ile biçimlendirildi ve eklendi.",
+      "failed": "YZ biçimlendirme başarısız: {{message}}",
+      "badReply": "model senaryo öğesi döndürmedi"
     }
   }
 }

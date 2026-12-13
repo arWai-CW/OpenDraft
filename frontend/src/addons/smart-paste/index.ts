@@ -1,25 +1,29 @@
 /**
- * Smart Paste: an opt-in add-on, on by default because nothing it handles
- * leaves the device. Pasting plain text that is plainly a screenplay fragment
- * — scene headings, cue/dialogue pairs, Fountain markup — inserts real
- * screenplay elements instead of one block of Action, without the writer
- * having to know about Mod-Shift-V.
+ * Smart Paste: an opt-in add-on, on by default because its detection makes
+ * no network requests. Pasting plain text that is plainly a screenplay
+ * fragment — scene headings, cue/dialogue pairs, Fountain markup — inserts
+ * real screenplay elements instead of one block of Action, without the
+ * writer having to know about Mod-Shift-V. The Edit-menu "Format with AI"
+ * command is the one part that leaves the device: it sends the selected or
+ * copied text to the model configured in AI Assistant settings.
  *
- * Everything the app sees of it is declared here: one editor extension, one
- * settings checkbox. Turning the add-on off removes both.
+ * Everything the app sees of it is declared here: one editor extension and
+ * one menu item. Turning the add-on off removes both.
  */
 import type { OpenDraftPlugin } from '../../plugins/registry';
 import { t } from '../../i18n';
 import { SmartPaste } from './smartPasteExtension';
+import { aiFormatPaste } from './aiFormat';
 import { forgetSettings } from './settings';
 
 const smartPaste: OpenDraftPlugin = {
   id: 'smart-paste',
   version: '1.0.0',
   optIn: true,
-  // On by default: it makes no network requests and stores no keys, so the
-  // writer's consent is the default the registry may apply. The checkbox in
-  // its settings turns the detection itself off without disabling the add-on.
+  // On by default: paste detection stores nothing and the only network path
+  // is the explicit AI Format menu command, which uses the model the writer
+  // already configured for AI Assistant. The privacy line says so.
+  // Mod-Shift-V always pastes without it.
   defaultEnabled: true,
   get name() { return t('addons:smartPaste.plugin.name'); },
   get description() { return t('addons:smartPaste.plugin.description'); },
@@ -34,6 +38,17 @@ const smartPaste: OpenDraftPlugin = {
     if (forget) forgetSettings();
   },
   editorExtensions: [SmartPaste],
+  menuItems: [
+    {
+      id: 'smart-paste-ai-format',
+      section: 'Edit',
+      get label() { return t('addons:smartPaste.aiFormat.label'); },
+      disabled: (ctx) => !ctx.editor,
+      action: (ctx) => {
+        if (ctx.editor) void aiFormatPaste(ctx.editor);
+      },
+    },
+  ],
 };
 
 export default smartPaste;

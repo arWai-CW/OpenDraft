@@ -209,12 +209,21 @@
   "smartPaste": {
     "plugin": {
       "name": "Smart Paste",
-      "description": "Pasting plain text that looks like a screenplay — scene headings, dialogue blocks, Fountain markup — inserts real screenplay elements instead of one block of action text.",
-      "privacy": "Makes no network requests. Everything happens on this device."
+      "description": "عند لصق نص عادي يشبه السيناريو، تُدرج عناصر سيناريو حقيقية. كما يحوّل أمر «تنسيق بالذكاء الاصطناعي» النصوص غير المنظمة — مثل سجلات الدردشة والنصوص الصوتية — عبر نموذج الذكاء الاصطناعي المُهيأ.",
+      "privacy": "لا يرسل اكتشاف اللصق أي طلبات شبكة ولا يخزّن شيئًا. أما «تنسيق بالذكاء الاصطناعي» فيرسل النص المحدد أو المنسوخ إلى النموذج المُهيأ في إعدادات مساعد الذكاء الاصطناعي."
     },
     "settings": {
       "autoDetect": "Detect screenplay structure in pasted plain text",
       "hint": "When on, pasted text that looks like a screenplay — scene headings, dialogue blocks, transitions, or Fountain markup — is formatted into screenplay elements automatically, even single lines that carry markup. Paste as Fountain (⌘⇧V / Ctrl+Shift+V) always works either way."
+    },
+    "aiFormat": {
+      "label": "تنسيق بالذكاء الاصطناعي…",
+      "empty": "لا يوجد نص للتنسيق — انسخ النص أو حدّده أولاً.",
+      "needsApiKey": "يحتاج التنسيق بالذكاء الاصطناعي إلى مفتاح Gemini API. عيّنه في الإعدادات ← الإضافات ← مساعد الذكاء الاصطناعي.",
+      "working": "جارٍ التنسيق بالذكاء الاصطناعي…",
+      "done": "تم التنسيق بالذكاء الاصطناعي والإدراج.",
+      "failed": "فشل التنسيق بالذكاء الاصطناعي: {{message}}",
+      "badReply": "لم يُرجع النموذج عناصر سيناريو"
     }
   }
 }

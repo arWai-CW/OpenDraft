@@ -206,12 +206,21 @@
   "smartPaste": {
     "plugin": {
       "name": "Smart Paste",
-      "description": "Pasting plain text that looks like a screenplay — scene headings, dialogue blocks, Fountain markup — inserts real screenplay elements instead of one block of action text.",
-      "privacy": "Makes no network requests. Everything happens on this device."
+      "description": "Al pegar texto sin formato que parece un guion, inserta elementos de guion reales. El comando «Formatear con IA» también convierte texto de estructura libre — chats, guiones de voz — mediante el modelo de IA configurado.",
+      "privacy": "La detección al pegar no hace solicitudes de red ni guarda nada. «Formatear con IA» envía el texto seleccionado o copiado al modelo configurado en los ajustes de Asistente de IA."
     },
     "settings": {
       "autoDetect": "Detect screenplay structure in pasted plain text",
       "hint": "When on, pasted text that looks like a screenplay — scene headings, dialogue blocks, transitions, or Fountain markup — is formatted into screenplay elements automatically, even single lines that carry markup. Paste as Fountain (⌘⇧V / Ctrl+Shift+V) always works either way."
+    },
+    "aiFormat": {
+      "label": "Formatear con IA…",
+      "empty": "No hay nada que formatear: copia el texto o selecciónalo primero.",
+      "needsApiKey": "El formato con IA necesita una clave de API de Gemini. Configúrala en Ajustes → Complementos → Asistente de IA.",
+      "working": "Formateando con IA…",
+      "done": "Formateado con IA e insertado.",
+      "failed": "Error al formatear con IA: {{message}}",
+      "badReply": "el modelo no devolvió elementos de guion"
     }
   }
 }
