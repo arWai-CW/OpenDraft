@@ -166,5 +166,16 @@
       "test": "Test connection",
       "saveFailed": "Could not save the settings on this device: {{message}}"
     }
+  },
+  "smartPaste": {
+    "plugin": {
+      "name": "Smart Paste",
+      "description": "Pasting plain text that looks like a screenplay — scene headings, dialogue blocks, Fountain markup — inserts real screenplay elements instead of one block of action text.",
+      "privacy": "Makes no network requests. Everything happens on this device."
+    },
+    "settings": {
+      "autoDetect": "Detect screenplay structure in pasted plain text",
+      "hint": "When on, pasting text that is clearly a screenplay fragment — scene headings, dialogue blocks, or Fountain markup — formats it into screenplay elements automatically. Paste as Fountain (⌘⇧V / Ctrl+Shift+V) always works either way."
+    }
   }
 }

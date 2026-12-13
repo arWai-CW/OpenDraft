@@ -11,6 +11,10 @@
  *   It sends the tools natively when the server accepts them (Unsloth Studio
  *   does). Servers that reject `tools` are retried without them, and the model
  *   answers with `{"tool":"script.insertDialogue","args":{...}}` instead.
+ * - **Gemini** (`/v1beta/models/{model}:generateContent`) is Google's API. It
+ *   takes `functionDeclarations` rather than `tools` and answers with
+ *   `functionCall` parts; the same JSON fallback covers a model that refuses
+ *   them. The API key goes in `x-goog-api-key`, never in the URL.
  *
  * Nothing here knows about the editor or React. It sends messages, returns a
  * normalized reply, and turns a model's JSON into tool calls.
@@ -19,7 +23,7 @@ import type { ToolDefinition } from './commands/types';
 import { isTauri } from '../../services/platform';
 import { t } from '../../i18n';
 
-export type AiProviderKind = 'ollama' | 'openai';
+export type AiProviderKind = 'ollama' | 'openai' | 'gemini';
 
 export interface AiSettings {
   provider: AiProviderKind;
@@ -53,6 +57,8 @@ export interface AiReply {
 export const DEFAULT_OLLAMA_URL = 'http://localhost:11434';
 export const DEFAULT_UNSLOTH_URL = 'http://localhost:8080/v1';
 export const DEFAULT_OPENAI_URL = 'http://localhost:1234/v1';
+export const DEFAULT_GEMINI_URL = 'https://generativelanguage.googleapis.com';
+export const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
 
 export function normalizeBaseUrl(raw: string): string {
   return raw.trim().replace(/\/+$/, '');
@@ -233,6 +239,234 @@ async function callOpenAICompatible(
   };
 }
 
+/** One Gemini `contents` entry: a role and its parts. */
+export interface GeminiTurn {
+  role: 'user' | 'model';
+  parts: Record<string, unknown>[];
+}
+
+/** What `generateContent` takes: an optional system instruction and the turns. */
+export interface GeminiConversation {
+  systemInstruction?: { parts: { text: string }[] };
+  contents: GeminiTurn[];
+}
+
+/** Tool calls stored on an assistant message, in either stored shape. */
+function storedToolCalls(raw: unknown): AiToolCall[] {
+  if (!Array.isArray(raw)) return [];
+  const calls: AiToolCall[] = [];
+  for (const entry of raw) {
+    const record = asRecord(entry);
+    const fn = asRecord(record.function);
+    const name = typeof record.name === 'string'
+      ? record.name
+      : typeof fn.name === 'string' ? fn.name : '';
+    if (!name) continue;
+    calls.push({ name, args: parseArguments(record.args ?? fn.arguments) });
+  }
+  return calls;
+}
+
+/**
+ * The chat history as Gemini `contents`. System messages become the
+ * `systemInstruction`; assistant tool calls become `functionCall` parts and
+ * tool results become `functionResponse` parts.
+ *
+ * Gemini refuses a `functionCall` turn that the next turn does not answer with
+ * `functionResponse` parts. The panel stages calls for the writer rather than
+ * running them inside the loop, so stored calls are answered as not run.
+ * Exported for tests.
+ */
+export function geminiContents(messages: AiChatMessage[]): GeminiConversation {
+  const system: string[] = [];
+  const contents: GeminiTurn[] = [];
+
+  const pushPart = (role: 'user' | 'model', part: Record<string, unknown>) => {
+    const last = contents[contents.length - 1];
+    if (last && last.role === role) last.parts.push(part);
+    else contents.push({ role, parts: [part] });
+  };
+
+  for (const message of messages) {
+    if (message.role === 'system') {
+      if (message.content.trim()) system.push(message.content);
+      continue;
+    }
+    if (message.role === 'user') {
+      if (message.content) pushPart('user', { text: message.content });
+      continue;
+    }
+    if (message.role === 'assistant') {
+      const parts: Record<string, unknown>[] = [];
+      if (message.content) parts.push({ text: message.content });
+      for (const call of storedToolCalls(message.tool_calls)) {
+        parts.push({ functionCall: { name: call.name, args: call.args } });
+      }
+      if (parts.length === 0) continue;
+      const last = contents[contents.length - 1];
+      if (last && last.role === 'model') last.parts.push(...parts);
+      else contents.push({ role: 'model', parts });
+      continue;
+    }
+    // role === 'tool': a function result goes back as a user turn.
+    if (message.content) {
+      let result: unknown = message.content;
+      try {
+        result = JSON.parse(message.content);
+      } catch {
+        // Not JSON: send the text as the result.
+      }
+      pushPart('user', {
+        functionResponse: {
+          name: message.tool_name || 'tool',
+          response: { result },
+        },
+      });
+    }
+  }
+
+  for (let i = 0; i < contents.length; i++) {
+    const turn = contents[i];
+    if (turn.role !== 'model') continue;
+    const calls = turn.parts
+      .map((part) => asRecord(part.functionCall))
+      .filter((call) => typeof call.name === 'string' && call.name !== '');
+    if (calls.length === 0) continue;
+    const responses = calls.map((call) => ({
+      functionResponse: {
+        name: call.name,
+        response: { result: 'The call was not executed.' },
+      },
+    }));
+    const next = contents[i + 1];
+    if (next && next.role === 'user') next.parts.unshift(...responses);
+    else contents.splice(i + 1, 0, { role: 'user', parts: responses });
+  }
+
+  return {
+    ...(system.length > 0
+      ? { systemInstruction: { parts: [{ text: system.join('\n\n') }] } }
+      : {}),
+    contents,
+  };
+}
+
+/** Schema keys the Gemini API accepts; anything else is dropped. */
+const GEMINI_SCHEMA_KEYS = new Set([
+  'type', 'format', 'description', 'nullable', 'enum',
+  'items', 'properties', 'required',
+  'minItems', 'maxItems', 'minLength', 'maxLength', 'pattern', 'example', 'anyOf',
+]);
+
+function geminiSchema(schema: unknown): unknown {
+  if (Array.isArray(schema)) return schema.map(geminiSchema);
+  const record = asRecord(schema);
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(record)) {
+    if (!GEMINI_SCHEMA_KEYS.has(key)) continue;
+    if (key === 'properties' && value && typeof value === 'object' && !Array.isArray(value)) {
+      out[key] = Object.fromEntries(
+        Object.entries(value as Record<string, unknown>)
+          .map(([name, nested]) => [name, geminiSchema(nested)]),
+      );
+    } else if (key === 'items' || key === 'anyOf') {
+      out[key] = geminiSchema(value);
+    } else {
+      out[key] = value;
+    }
+  }
+  return out;
+}
+
+/** OpenAI-style tool definitions as Gemini functionDeclarations. Exported for tests. */
+export function geminiFunctionDeclarations(tools: ToolDefinition[]): Record<string, unknown>[] {
+  const declarations: Record<string, unknown>[] = [];
+  for (const tool of tools) {
+    const fn = asRecord(asRecord(tool).function);
+    const name = typeof fn.name === 'string' ? fn.name : '';
+    if (!name) continue;
+    const declaration: Record<string, unknown> = { name };
+    if (typeof fn.description === 'string' && fn.description) {
+      declaration.description = fn.description;
+    }
+    const parameters = geminiSchema(fn.parameters);
+    if (parameters && typeof parameters === 'object'
+      && !Array.isArray(parameters) && Object.keys(parameters).length > 0) {
+      declaration.parameters = parameters;
+    }
+    declarations.push(declaration);
+  }
+  return declarations;
+}
+
+/** Function-call parts of a Gemini reply as normalized tool calls. Exported for tests. */
+export function geminiToolCalls(parts: unknown): AiToolCall[] {
+  if (!Array.isArray(parts)) return [];
+  const calls: AiToolCall[] = [];
+  for (const part of parts) {
+    const call = asRecord(asRecord(part).functionCall);
+    const name = typeof call.name === 'string' ? call.name : '';
+    if (!name) continue;
+    calls.push({ name, args: asRecord(call.args) });
+  }
+  return calls;
+}
+
+async function callGemini(
+  settings: AiSettings,
+  messages: AiChatMessage[],
+  tools: ToolDefinition[],
+): Promise<AiReply> {
+  const apiKey = settings.apiKey.trim();
+  if (!apiKey) throw new Error(t('addons:assistant.error.apiKeyRequired'));
+  const conversation = geminiContents(messages);
+  const declarations = geminiFunctionDeclarations(tools);
+  const body: Record<string, unknown> = {
+    contents: conversation.contents,
+    generationConfig: {
+      // Low temperature: in this mode the reply is a JSON action, not prose.
+      temperature: 0.1,
+      maxOutputTokens: 1200,
+    },
+  };
+  if (conversation.systemInstruction) body.systemInstruction = conversation.systemInstruction;
+  if (declarations.length > 0) body.tools = [{ functionDeclarations: declarations }];
+
+  const model = settings.model.trim().replace(/^models\//, '');
+  const url = `${normalizeBaseUrl(settings.baseUrl)}/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  const post = () => fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+    body: JSON.stringify(body),
+  });
+  let response = await post();
+  // A model that rejects function declarations answers 400; retry without
+  // them, and the system prompt's JSON fallback takes over.
+  if (!response.ok && declarations.length > 0 && (response.status === 400 || response.status === 404)) {
+    delete body.tools;
+    response = await post();
+  }
+  if (!response.ok) throw await httpError(response);
+  const data = asRecord(await response.json());
+  const candidates = Array.isArray(data.candidates) ? data.candidates : [];
+  const content = asRecord(asRecord(candidates[0]).content);
+  const parts = Array.isArray(content.parts) ? content.parts : [];
+  const text = parts
+    .map((part) => asRecord(part).text)
+    .filter((value): value is string => typeof value === 'string')
+    .join('');
+  const toolCalls = geminiToolCalls(parts);
+  return {
+    content: text,
+    toolCalls,
+    assistantMessage: {
+      role: 'assistant',
+      content: text,
+      ...(toolCalls.length > 0 ? { tool_calls: toolCalls } : {}),
+    },
+  };
+}
+
 /** Send the conversation and return the model's reply, normalized. */
 export async function callModel(
   settings: AiSettings,
@@ -244,17 +478,46 @@ export async function callModel(
   try {
     return settings.provider === 'ollama'
       ? await callOllama(settings, messages, tools)
-      : await callOpenAICompatible(settings, messages, tools);
+      : settings.provider === 'gemini'
+        ? await callGemini(settings, messages, tools)
+        : await callOpenAICompatible(settings, messages, tools);
   } catch (err) {
     if (err instanceof Error && /^HTTP /.test(err.message)) throw err;
     throw new Error(describeNetworkError(settings, err));
   }
 }
 
+async function listGeminiModels(settings: AiSettings, base: string): Promise<string[]> {
+  const apiKey = settings.apiKey.trim();
+  if (!apiKey) throw new Error(t('addons:assistant.error.apiKeyRequired'));
+  const names: string[] = [];
+  let pageToken = '';
+  // Gemini paginates with nextPageToken; follow it, capped so the settings
+  // test stays quick.
+  for (let page = 0; page < 10; page++) {
+    const url = new URL(`${base}/v1beta/models`);
+    url.searchParams.set('pageSize', '100');
+    if (pageToken) url.searchParams.set('pageToken', pageToken);
+    const response = await fetch(url.toString(), {
+      headers: { 'x-goog-api-key': apiKey },
+    });
+    if (!response.ok) throw await httpError(response);
+    const data = asRecord(await response.json());
+    for (const entry of Array.isArray(data.models) ? data.models : []) {
+      const name = asRecord(entry).name;
+      if (typeof name === 'string') names.push(name.replace(/^models\//, ''));
+    }
+    pageToken = typeof data.nextPageToken === 'string' ? data.nextPageToken : '';
+    if (!pageToken) break;
+  }
+  return names;
+}
+
 /** Models the configured server offers, for the panel's model picker. */
 export async function listModels(settings: AiSettings): Promise<string[]> {
   const base = normalizeBaseUrl(settings.baseUrl);
   if (!base) return [];
+  if (settings.provider === 'gemini') return listGeminiModels(settings, base);
   const url = settings.provider === 'ollama' ? `${base}/api/tags` : `${base}/models`;
   const headers: Record<string, string> = {};
   if (settings.apiKey.trim()) headers.Authorization = `Bearer ${settings.apiKey.trim()}`;

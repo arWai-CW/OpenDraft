@@ -10,7 +10,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { t as translate } from '../../i18n';
 import type { PluginSettingsProps } from '../../plugins/registry';
-import { listModels, DEFAULT_UNSLOTH_URL } from './client';
+import { listModels, DEFAULT_UNSLOTH_URL, DEFAULT_GEMINI_URL, DEFAULT_GEMINI_MODEL } from './client';
 import {
   DEFAULT_COMPATIBLE_URL,
   loadSettings,
@@ -105,7 +105,8 @@ const AssistantSettingsForm: React.FC<PluginSettingsProps> = ({ registerSave }) 
           className="settings-input"
           value={settings.provider}
           onChange={(e) => {
-            const provider = e.target.value === 'openai' ? 'openai' : 'ollama';
+            const value = e.target.value;
+            const provider = value === 'openai' || value === 'gemini' ? value : 'ollama';
             setError('');
             setTestResult('');
             setSettings((s) => ({
@@ -113,16 +114,29 @@ const AssistantSettingsForm: React.FC<PluginSettingsProps> = ({ registerSave }) 
               provider,
               baseUrl: provider === 'ollama'
                 ? 'http://localhost:11434'
-                : (s.provider === 'ollama' ? DEFAULT_UNSLOTH_URL : s.baseUrl) || DEFAULT_COMPATIBLE_URL,
+                : provider === 'gemini'
+                  ? DEFAULT_GEMINI_URL
+                  : (s.provider === 'ollama' ? DEFAULT_UNSLOTH_URL : s.baseUrl) || DEFAULT_COMPATIBLE_URL,
+              // A model name only means something to the provider it came
+              // from: Gemini gets its default, and leaving Gemini clears the
+              // field rather than keep a name no other server knows.
+              model: provider === 'gemini'
+                ? DEFAULT_GEMINI_MODEL
+                : s.provider === 'gemini'
+                  ? ''
+                  : s.model,
             }));
           }}
         >
           <option value="ollama">{t('assistant.settings.ollama')}</option>
           <option value="openai">{t('assistant.settings.openai')}</option>
+          <option value="gemini">{t('assistant.settings.gemini')}</option>
         </select>
-        <div className="settings-hint">
-          {t('assistant.settings.addressExamples')}
-        </div>
+        {settings.provider !== 'gemini' && (
+          <div className="settings-hint">
+            {t('assistant.settings.addressExamples')}
+          </div>
+        )}
       </div>
       <div className="settings-row">
         <label htmlFor="ai-base-url">{t('assistant.settings.serverAddress')}</label>
@@ -131,11 +145,13 @@ const AssistantSettingsForm: React.FC<PluginSettingsProps> = ({ registerSave }) 
           className="settings-input"
           value={settings.baseUrl}
           onChange={field('baseUrl')}
-          placeholder="http://localhost:11434"
+          placeholder={settings.provider === 'gemini' ? DEFAULT_GEMINI_URL : 'http://localhost:11434'}
         />
-        <div className="settings-hint">
-          {t('assistant.settings.desktopNote')}
-        </div>
+        {settings.provider !== 'gemini' && (
+          <div className="settings-hint">
+            {t('assistant.settings.desktopNote')}
+          </div>
+        )}
       </div>
       <div className="settings-row">
         <label htmlFor="ai-model">{t('assistant.settings.model')}</label>
@@ -144,7 +160,7 @@ const AssistantSettingsForm: React.FC<PluginSettingsProps> = ({ registerSave }) 
           className="settings-input"
           value={settings.model}
           onChange={field('model')}
-          placeholder="qwen2.5"
+          placeholder={settings.provider === 'gemini' ? DEFAULT_GEMINI_MODEL : 'qwen2.5'}
         />
         <div className="settings-hint">
           {t('assistant.settings.modelHint')}

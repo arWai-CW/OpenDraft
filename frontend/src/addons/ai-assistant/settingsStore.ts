@@ -12,7 +12,7 @@ import { DEFAULT_OLLAMA_URL, DEFAULT_OPENAI_URL } from './client';
 const STORAGE_KEY = 'opendraft:addon:ai-assistant';
 
 export interface AssistantSettings {
-  /** Ollama's own API, or an OpenAI-compatible server (Unsloth, LM Studio…). */
+  /** Ollama's own API, an OpenAI-compatible server, or Google's Gemini API. */
   provider: AiProviderKind;
   /** e.g. http://localhost:11434 or http://localhost:8080/v1 */
   baseUrl: string;
@@ -36,8 +36,12 @@ export function loadSettings(): AssistantSettings {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return { ...DEFAULT_SETTINGS };
     const saved = JSON.parse(raw) as Partial<AssistantSettings>;
+    // Unknown or legacy values fall back to Ollama.
+    const provider: AiProviderKind = saved.provider === 'openai' || saved.provider === 'gemini'
+      ? saved.provider
+      : 'ollama';
     return {
-      provider: saved.provider === 'openai' ? 'openai' : 'ollama',
+      provider,
       baseUrl: typeof saved.baseUrl === 'string' && saved.baseUrl.trim()
         ? saved.baseUrl.trim()
         : DEFAULT_SETTINGS.baseUrl,
