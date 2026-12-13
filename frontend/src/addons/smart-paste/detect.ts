@@ -5,21 +5,23 @@
  * writer who does not know about it — or who is pasting out of a PDF, a chat,
  * or another writing app — gets one undifferentiated block of Action and has
  * to retype every element by hand. This scores the text for screenplay
- * structure; only a confident answer re-routes the paste through the Fountain
- * parser automatically.
+ * structure; when a signal is found the paste is re-routed through the
+ * Fountain parser automatically (the add-on's settings can still switch the
+ * detection off entirely).
  *
- * The test is deliberately conservative. A false positive steals the writer's
- * formatting: prose that happens to open with "INT." (a novel about a film
- * set, a forum post) would arrive chopped into elements. A false negative
- * costs nothing — the paste lands exactly as it does today, and Mod-Shift-V
- * is still there. So a single line is never treated as a screenplay, however
- * it is marked up, and prose-like text needs at least two independent
- * structural signals.
+ * Signals, weakest to strongest:
  *
- * CJK dialogue has no case, so the cue heuristic below only fires on latin
- * uppercase. Chinese-language scripts still match through scene headings
- * (INT./EXT./场 headings in Fountain markup) and the forcing characters,
- * which are caseless.
+ * - `forced-marker` — Fountain's forcing characters (`!`, `@`, `>`, `~`, `#`,
+ *   `=` or a leading `.`) or an unforced `TO:` transition. The writer
+ *   literally marked the markup up.
+ * - `title-page` — `Title:` / `Credit:` / `Author:` keys.
+ * - `scene-heading` — `INT.` / `EXT.` / `EST.` / `INT./EXT.` / `I/E.`.
+ * - `cue-pairs` — latin all-caps lines (character cues) followed by
+ *   non-caps lines (dialogue), or `>centered<` text.
+ *
+ * CJK dialogue has no case, so cue detection only fires on latin uppercase.
+ * Chinese-language scripts still match through scene headings and forcing
+ * characters, which are caseless.
  */
 
 /** Fountain's forcing characters at the start of a line — explicit markup. */
@@ -37,18 +39,12 @@ const CENTERED = /^>.+<\s*$/m;
 /** Title-page key: `Title:` / `Author:` / `Credit:` etc. at the start of a line. */
 const TITLE_PAGE_KEY = /^(?:Title|Credit|Authors?|Source|Draft date|Date|Contact|Copyright|Notes|WGA Registration)\s*:/im;
 
-function lineAt(text: string, match: RegExpMatchArray): { index: number; line: string } | null {
-  const index = match.index ?? -1;
-  if (index < 0) return null;
-  const end = text.indexOf('\n', index);
-  return { index, line: text.slice(index, end < 0 ? undefined : end) };
-}
-
 /**
- * Count cue/dialogue pairs: an all-caps line immediately followed by a
- * non-empty line that is not itself all-caps. One pair proves nothing — chat
- * messages look like that ("MOM" / "dinner!") — so callers want two or more,
- * or a pair beside a heading.
+ * Count cue/dialogue pairs: an all-caps latin line immediately followed by a
+ * non-empty line that is not itself all-caps. One pair is enough here —
+ * under aggressive mode a false positive costs a visual retype the writer can
+ * undo, and a chat transcript pasted into a script is more likely screenplay
+ * than not. Explicit forcing markers and headings still stand on their own.
  */
 function countCuePairs(text: string): number {
   const lines = text.split('\n');
@@ -56,7 +52,8 @@ function countCuePairs(text: string): number {
   for (let i = 0; i < lines.length - 1; i++) {
     const line = lines[i].trimEnd();
     const next = lines[i + 1].trim();
-    if (!next || !/^[A-Z0-9 .'()\-]{2,}$/.test(line)) continue;
+    if (!next) continue;
+    if (!/^[A-Z0-9 .'()\-]{2,}$/.test(line)) continue;
     if (!/[A-Z]/.test(line) || /[a-z]/.test(line)) continue; // the cue is latin uppercase
     if (/[A-Z]/.test(next) && !/[a-z]/.test(next)) continue; // two caps lines in a row: not dialogue
     pairs++;
@@ -69,13 +66,10 @@ export type PasteDetection =
   | { kind: 'plain' };
 
 /**
- * Score `text` for screenplay structure. `screenplay` means confident enough
- * to re-route the paste through the Fountain parser without being asked.
+ * Score `text` for screenplay structure. `screenplay` means the paste is
+ * re-routed through the Fountain parser.
  */
 export function detectScreenplayText(text: string): PasteDetection {
-  // A single line never auto-formats: the false-positive cost (text torn out
-  // of its element) outweighs the saving, and Mod-Shift-V covers it.
-  if (!text.includes('\n')) return { kind: 'plain' };
   if (text.trim() === '') return { kind: 'plain' };
 
   const signals: string[] = [];
@@ -83,28 +77,18 @@ export function detectScreenplayText(text: string): PasteDetection {
   if (FORCED_MARKER.test(text)) signals.push('forced-marker');
   if (CENTERED.test(text)) signals.push('centered');
   if (TITLE_PAGE_KEY.test(text)) signals.push('title-page');
-
-  const headingMatch = SCENE_HEADING.exec(text);
-  const headings = headingMatch ? (text.match(new RegExp(SCENE_HEADING.source, 'gim')) ?? []).length : 0;
-  if (headings > 0) signals.push(headings > 1 ? 'scene-headings' : 'scene-heading');
-
   if (TRANSITION.test(text)) signals.push('transition');
+  if (SCENE_HEADING.test(text)) signals.push('scene-heading');
 
   const pairs = countCuePairs(text);
   if (pairs >= 2) signals.push('cue-pairs');
   else if (pairs === 1) signals.push('cue-pair');
 
-  // Forced markup is the writer stating the format outright; one marker is enough.
-  if (signals.includes('forced-marker')) return { kind: 'screenplay', signals };
-  // So is a transition: `CUT TO:` never closes ordinary prose, and Fountain
-  // treats an unforced caps line ending in TO: as markup in its own right.
-  if (signals.includes('transition')) return { kind: 'screenplay', signals };
-  // Everything else needs two independent signals, so ordinary prose that
-  // happens to contain one all-caps line or one "INT." mention stays prose.
-  const structural = signals.filter((s) => s !== 'cue-pair');
-  if (structural.length >= 2) return { kind: 'screenplay', signals };
-  // One strong signal plus one cue pair is still two signals.
-  if (structural.length >= 1 && pairs >= 1) return { kind: 'screenplay', signals };
+  // Any single structural signal re-routes the paste. A lone cue pair is the
+  // weakest signal, so it still requires the text to span more than one line
+  // — which it does whenever a pair exists — and stays out only when nothing
+  // else is present.
+  if (signals.length > 0) return { kind: 'screenplay', signals };
 
   return { kind: 'plain' };
 }
@@ -112,6 +96,5 @@ export function detectScreenplayText(text: string): PasteDetection {
 /** Exported for tests: the scene-heading match, used in debugging detection misses. */
 export function firstSceneHeading(text: string): string | null {
   const match = SCENE_HEADING.exec(text);
-  if (!match) return null;
-  return lineAt(text, match)?.line ?? null;
+  return match ? match[0].trim() : null;
 }

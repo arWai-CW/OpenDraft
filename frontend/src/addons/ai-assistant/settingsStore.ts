@@ -7,7 +7,7 @@
  */
 import { t } from '../../i18n';
 import type { AiProviderKind } from './client';
-import { DEFAULT_OLLAMA_URL, DEFAULT_OPENAI_URL } from './client';
+import { DEFAULT_GEMINI_MODEL, DEFAULT_OLLAMA_URL, DEFAULT_OPENAI_URL } from './client';
 
 const STORAGE_KEY = 'opendraft:addon:ai-assistant';
 
@@ -47,7 +47,9 @@ export function loadSettings(): AssistantSettings {
         : DEFAULT_SETTINGS.baseUrl,
       model: typeof saved.model === 'string' && saved.model.trim()
         ? saved.model.trim()
-        : DEFAULT_SETTINGS.model,
+        : provider === 'gemini'
+          ? DEFAULT_GEMINI_MODEL
+          : DEFAULT_SETTINGS.model,
       apiKey: typeof saved.apiKey === 'string' ? saved.apiKey : '',
     };
   } catch (err) {

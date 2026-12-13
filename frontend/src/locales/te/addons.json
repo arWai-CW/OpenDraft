@@ -155,6 +155,7 @@
       "serverType": "సర్వర్ రకం",
       "ollama": "Ollama (దాని సొంత API)",
       "openai": "OpenAI-అనుకూలం (Unsloth Studio, LM Studio, llama.cpp…)",
+      "gemini": "Gemini",
       "addressExamples": "ఉదా. Ollama: http://localhost:11434 · Unsloth Studio: http://localhost:8080/v1 · LM Studio: http://localhost:1234/v1",
       "serverAddress": "సర్వర్ చిరునామా",
       "desktopNote": "డెస్క్‌టాప్ యాప్‌లో సర్వర్ ఈ కంప్యూటర్‌లోనే (localhost లేదా 127.0.0.1) నడవాలి; మీ లోకల్ నెట్‌వర్క్‌లోని సర్వర్ యాప్ భద్రతా విధానం వల్ల నిరోధించబడుతుంది.",
@@ -165,6 +166,50 @@
       "testing": "పరీక్షిస్తోంది…",
       "test": "కనెక్షన్‌ను పరీక్షించు",
       "saveFailed": "ఈ డివైస్‌లో సెట్టింగ్స్‌ను సేవ్ చేయలేకపోయాం: {{message}}"
+    }
+  },
+  "readingTime": {
+    "plugin": {
+      "name": "చదివే సమయం",
+      "menu": "చదివే సమయం…",
+      "description": "బిగ్గరగా చదివే సమయాన్ని అంచనా వేస్తుంది — టేబుల్ రీడ్స్, పాడ్‌కాస్ట్‌లు మరియు ఆడియో-ఫస్ట్ డ్రాఫ్టింగ్ కోసం.",
+      "privacy": "అంచనా ఈ డివైస్‌లోనే ఉంటుంది."
+    },
+    "status": {
+      "label": "బిగ్గరగా చదివే సమయం {{time}}",
+      "title": "చదివే సమయం అంచనా — వివరాల కోసం క్లిక్ చేయండి"
+    },
+    "panel": {
+      "empty": "ఇంకా లేదు",
+      "total": "బిగ్గరగా చదివే సమయం",
+      "breakdown": "వివరాలు",
+      "dialogue": "సంభాషణ",
+      "action": "చర్యలు",
+      "other": "ఇతర",
+      "preamble": "మొదటి సీన్‌కు ముందు",
+      "scenes": "సీన్‌లు",
+      "sceneFallback": "సీన్ {{index}}",
+      "rates": "{{cjk}} అక్షరాలు/నిమిషం · {{wpm}} పదాలు/నిమిషం",
+      "settingsHint": "రేట్లు మార్చడానికి: సెట్టింగ్‌లు → యాడ్-ఆన్‌లు → చదివే సమయం"
+    },
+    "settings": {
+      "cjkCharsPerMinute": "నిమిషానికి అక్షరాలు",
+      "cjkCharsPerMinuteHint": "ఖాళీలు లేని లిపులు: 200–240",
+      "wordsPerMinute": "నిమిషానికి పదాలు",
+      "wordsPerMinuteHint": "ఖాళీలు ఉన్న పాఠ: 150–200",
+      "invalid": "Rates must be positive numbers.",
+      "saveFailed": "Could not save the settings: {{error}}"
+    }
+  },
+  "smartPaste": {
+    "plugin": {
+      "name": "Smart Paste",
+      "description": "Pasting plain text that looks like a screenplay — scene headings, dialogue blocks, Fountain markup — inserts real screenplay elements instead of one block of action text.",
+      "privacy": "Makes no network requests. Everything happens on this device."
+    },
+    "settings": {
+      "autoDetect": "Detect screenplay structure in pasted plain text",
+      "hint": "When on, pasted text that looks like a screenplay — scene headings, dialogue blocks, transitions, or Fountain markup — is formatted into screenplay elements automatically, even single lines that carry markup. Paste as Fountain (⌘⇧V / Ctrl+Shift+V) always works either way."
     }
   }
 }

@@ -156,6 +156,7 @@
       "serverType": "Tipo de servidor",
       "ollama": "Ollama (API propia)",
       "openai": "Compatible con OpenAI (Unsloth Studio, LM Studio, llama.cpp…)",
+      "gemini": "Gemini",
       "addressExamples": "Ollama: http://localhost:11434 · Unsloth Studio: http://localhost:8080/v1 · LM Studio: http://localhost:1234/v1",
       "serverAddress": "Dirección del servidor",
       "desktopNote": "En la aplicación de escritorio el servidor debe ejecutarse en este equipo (localhost o 127.0.0.1); la política de seguridad de la aplicación bloquea un servidor de tu red local.",
@@ -166,6 +167,50 @@
       "testing": "Probando…",
       "test": "Probar conexión",
       "saveFailed": "No se pudieron guardar los ajustes en este dispositivo: {{message}}"
+    }
+  },
+  "readingTime": {
+    "plugin": {
+      "name": "Tiempo de lectura",
+      "menu": "Tiempo de lectura…",
+      "description": "Calcula cuánto tarda el guion en leerse en voz alta, para lecturas de mesa, pódcasts y borradores pensados para audio.",
+      "privacy": "No realiza peticiones de red. El cálculo se hace en este dispositivo a partir del texto del guion."
+    },
+    "status": {
+      "label": "Lectura en voz alta {{time}}",
+      "title": "Tiempo estimado de lectura en voz alta — haz clic para ver el desglose"
+    },
+    "panel": {
+      "empty": "Todavía no hay nada que leer en voz alta.",
+      "total": "Lectura en voz alta",
+      "breakdown": "Desglose",
+      "dialogue": "Diálogo",
+      "action": "Acción",
+      "other": "Otros",
+      "preamble": "Antes de la primera escena",
+      "scenes": "Escenas",
+      "sceneFallback": "Escena {{index}}",
+      "rates": "{{cjk}} caracteres/min · {{wpm}} palabras/min",
+      "settingsHint": "Cambia las velocidades en Ajustes del sistema → Complementos → Tiempo de lectura."
+    },
+    "settings": {
+      "cjkCharsPerMinute": "Caracteres por minuto (escrituras sin espacios)",
+      "cjkCharsPerMinuteHint": "Para chino, japonés, coreano y otras escrituras sin espacios entre palabras: unos 200–240 para el mandarín hablado.",
+      "wordsPerMinute": "Palabras por minuto",
+      "wordsPerMinuteHint": "Para texto con espacios como el inglés: unos 150–200 a un ritmo de lectura en voz alta.",
+      "invalid": "Las velocidades deben ser números positivos.",
+      "saveFailed": "No se pudieron guardar los ajustes: {{error}}"
+    }
+  },
+  "smartPaste": {
+    "plugin": {
+      "name": "Smart Paste",
+      "description": "Pasting plain text that looks like a screenplay — scene headings, dialogue blocks, Fountain markup — inserts real screenplay elements instead of one block of action text.",
+      "privacy": "Makes no network requests. Everything happens on this device."
+    },
+    "settings": {
+      "autoDetect": "Detect screenplay structure in pasted plain text",
+      "hint": "When on, pasted text that looks like a screenplay — scene headings, dialogue blocks, transitions, or Fountain markup — is formatted into screenplay elements automatically, even single lines that carry markup. Paste as Fountain (⌘⇧V / Ctrl+Shift+V) always works either way."
     }
   }
 }

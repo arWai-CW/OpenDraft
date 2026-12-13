@@ -91,7 +91,7 @@
       "name": "AI Assistant",
       "menu": "AI Assistant…",
       "panel": "Assistant",
-      "description": "Ask an AI model about your script and insert its suggestions after you review them. Works with a local server such as Ollama, LM Studio or Unsloth Studio.",
+      "description": "Ask an AI model about your script and insert its suggestions after you review them. Works with a local server such as Ollama, LM Studio or Unsloth Studio, or a hosted API such as Gemini.",
       "privacy": "Sends your question, the script context it needs to answer, and the text you select to the AI server you choose. With a local server such as Ollama, LM Studio or Unsloth Studio on your own computer, nothing leaves your device. The server address, model name and any API key are stored on this device only, never in scripts; the key is kept in the app storage unencrypted, so use a key made for this purpose."
     },
     "examples": {
@@ -155,6 +155,7 @@
       "serverType": "Server type",
       "ollama": "Ollama (its own API)",
       "openai": "OpenAI-compatible (Unsloth Studio, LM Studio, llama.cpp…)",
+      "gemini": "Gemini (Google AI)",
       "addressExamples": "Ollama: http://localhost:11434 · Unsloth Studio: http://localhost:8080/v1 · LM Studio: http://localhost:1234/v1",
       "serverAddress": "Server address",
       "desktopNote": "In the desktop app the server must run on this computer (localhost or 127.0.0.1); a server on your local network is blocked by the app’s security policy.",
@@ -175,7 +176,40 @@
     },
     "settings": {
       "autoDetect": "Detect screenplay structure in pasted plain text",
-      "hint": "When on, pasting text that is clearly a screenplay fragment — scene headings, dialogue blocks, or Fountain markup — formats it into screenplay elements automatically. Paste as Fountain (⌘⇧V / Ctrl+Shift+V) always works either way."
+      "hint": "When on, pasted text that looks like a screenplay — scene headings, dialogue blocks, transitions, or Fountain markup — is formatted into screenplay elements automatically, even single lines that carry markup. Paste as Fountain (⌘⇧V / Ctrl+Shift+V) always works either way."
+    }
+  },
+  "readingTime": {
+    "plugin": {
+      "name": "Reading Time",
+      "menu": "Reading Time…",
+      "description": "Estimate how long the script takes to read aloud — for table reads, podcasts and audio-first drafting.",
+      "privacy": "Makes no network requests. The estimate is computed on this device from the script's text."
+    },
+    "status": {
+      "label": "Read aloud {{time}}",
+      "title": "Estimated read-aloud time — click for the breakdown"
+    },
+    "panel": {
+      "empty": "Nothing to read aloud yet.",
+      "total": "Read aloud",
+      "breakdown": "Breakdown",
+      "dialogue": "Dialogue",
+      "action": "Action",
+      "other": "Other",
+      "preamble": "Before the first scene",
+      "scenes": "Scenes",
+      "sceneFallback": "Scene {{index}}",
+      "rates": "{{cjk}} characters/min · {{wpm}} words/min",
+      "settingsHint": "Change the rates in System Settings → Add-ons → Reading Time."
+    },
+    "settings": {
+      "cjkCharsPerMinute": "Characters per minute (no-space scripts)",
+      "cjkCharsPerMinuteHint": "For Chinese, Japanese, Korean and other scripts written without word spaces — about 200–240 for Mandarin speech.",
+      "wordsPerMinute": "Words per minute",
+      "wordsPerMinuteHint": "For space-separated text such as English — about 150–200 for a read-aloud pace.",
+      "invalid": "Rates must be positive numbers.",
+      "saveFailed": "Could not save the settings: {{error}}"
     }
   }
 }

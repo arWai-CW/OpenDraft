@@ -155,6 +155,7 @@
       "serverType": "نوع سرور",
       "ollama": "Ollama (API مخصوص خودش)",
       "openai": "سازگار با OpenAI (Unsloth Studio، LM Studio، llama.cpp…)",
+      "gemini": "Gemini",
       "addressExamples": "مثال‌ها — Ollama: http://localhost:11434 · Unsloth Studio: http://localhost:8080/v1 · LM Studio: http://localhost:1234/v1",
       "serverAddress": "نشانی سرور",
       "desktopNote": "در برنامهٔ دسکتاپ، سرور باید روی همین رایانه اجرا شود (localhost یا 127.0.0.1)؛ سرور روی شبکهٔ محلی شما با سیاست امنیتی برنامه مسدود است.",
@@ -165,6 +166,50 @@
       "testing": "در حال آزمایش…",
       "test": "آزمایش اتصال",
       "saveFailed": "ذخیرهٔ تنظیمات روی این دستگاه ممکن نشد: {{message}}"
+    }
+  },
+  "readingTime": {
+    "plugin": {
+      "name": "مدت خواندن صوتی",
+      "menu": "مدت خواندن صوتی…",
+      "description": "برآورد می‌کند خواندن سناریو با صدا چقدر طول می‌کشد — برای خوانش‌های سفره‌ای، پادکست و پیش‌نویس‌های صوتی.",
+      "privacy": "هیچ درخواست شبکه‌ای انجام نمی‌دهد. برآورد روی همین دستگاه از روی متن سناریو محاسبه می‌شود."
+    },
+    "status": {
+      "label": "خواندن صوتی {{time}}",
+      "title": "زمان تقریبی خواندن صوتی — برای جزئیات کلیک کنید"
+    },
+    "panel": {
+      "empty": "هنوز چیزی برای خواندن صوتی نیست.",
+      "total": "خواندن صوتی",
+      "breakdown": "جزئیات",
+      "dialogue": "گفت‌وگو",
+      "action": "رویداد",
+      "other": "سایر",
+      "preamble": "پیش از نخستین صحنه",
+      "scenes": "صحنه‌ها",
+      "sceneFallback": "صحنه {{index}}",
+      "rates": "{{cjk}} نویسه/دقیقه · {{wpm}} واژه/دقیقه",
+      "settingsHint": "سرعت‌ها را در تنظیمات سیستم ← افزونه‌ها ← مدت خواندن صوتی تغییر دهید."
+    },
+    "settings": {
+      "cjkCharsPerMinute": "نویسه در دقیقه (خطوط نوشتاری بدون فاصله)",
+      "cjkCharsPerMinuteHint": "برای چینی، ژاپنی، کره‌ای و دیگر خطوط نوشتاری بدون فاصله میان واژه‌ها — حدود 200–240 برای گفتار ماندارین.",
+      "wordsPerMinute": "واژه در دقیقه",
+      "wordsPerMinuteHint": "برای متن‌های با فاصله مانند انگلیسی — حدود 150–200 با آهنگ خواندن صوتی.",
+      "invalid": "سرعت‌ها باید عدد مثبت باشند.",
+      "saveFailed": "ذخیره تنظیمات ممکن نشد: {{error}}"
+    }
+  },
+  "smartPaste": {
+    "plugin": {
+      "name": "Smart Paste",
+      "description": "Pasting plain text that looks like a screenplay — scene headings, dialogue blocks, Fountain markup — inserts real screenplay elements instead of one block of action text.",
+      "privacy": "Makes no network requests. Everything happens on this device."
+    },
+    "settings": {
+      "autoDetect": "Detect screenplay structure in pasted plain text",
+      "hint": "When on, pasted text that looks like a screenplay — scene headings, dialogue blocks, transitions, or Fountain markup — is formatted into screenplay elements automatically, even single lines that carry markup. Paste as Fountain (⌘⇧V / Ctrl+Shift+V) always works either way."
     }
   }
 }

@@ -155,6 +155,7 @@
       "serverType": "Sunucu türü",
       "ollama": "Ollama (kendi API'si)",
       "openai": "OpenAI uyumlu (Unsloth Studio, LM Studio, llama.cpp…)",
+      "gemini": "Gemini",
       "addressExamples": "Ollama: http://localhost:11434 · Unsloth Studio: http://localhost:8080/v1 · LM Studio: http://localhost:1234/v1",
       "serverAddress": "Sunucu adresi",
       "desktopNote": "Masaüstü uygulamasında sunucu bu bilgisayarda (localhost veya 127.0.0.1) çalışmalıdır; yerel ağınızdaki bir sunucu uygulamanın güvenlik ilkesi tarafından engellenir.",
@@ -165,6 +166,50 @@
       "testing": "Sınanıyor…",
       "test": "Bağlantıyı sına",
       "saveFailed": "Ayarlar bu cihaza kaydedilemedi: {{message}}"
+    }
+  },
+  "readingTime": {
+    "plugin": {
+      "name": "Sesli okuma süresi",
+      "menu": "Sesli okuma süresi…",
+      "description": "Senaryonun sesli okunmasının ne kadar sürdüğünü tahmin eder — masa okumaları, podcast'ler ve sese dayalı taslaklar için.",
+      "privacy": "Ağ isteği yapmaz. Tahmin, senaryonun metninden bu cihazda hesaplanır."
+    },
+    "status": {
+      "label": "Sesli okuma {{time}}",
+      "title": "Tahmini sesli okuma süresi — ayrıntı için tıklayın"
+    },
+    "panel": {
+      "empty": "Henüz sesli okunacak bir şey yok.",
+      "total": "Sesli okuma",
+      "breakdown": "Ayrıntı",
+      "dialogue": "Diyalog",
+      "action": "Eylem",
+      "other": "Diğer",
+      "preamble": "İlk sahneden önce",
+      "scenes": "Sahneler",
+      "sceneFallback": "Sahne {{index}}",
+      "rates": "{{cjk}} karakter/dk · {{wpm}} kelime/dk",
+      "settingsHint": "Hızları Sistem ayarları → Eklentiler → Sesli okuma süresi bölümünden değiştirin."
+    },
+    "settings": {
+      "cjkCharsPerMinute": "Dakikada karakter (boşluksuz yazılar)",
+      "cjkCharsPerMinuteHint": "Çince, Japonca, Korece ve kelimeler arasında boşluk olmayan diğer yazılar için — Mandarin konuşması için yaklaşık 200–240.",
+      "wordsPerMinute": "Dakikada kelime",
+      "wordsPerMinuteHint": "İngilizce gibi boşluklu metinler için — sesli okuma temposunda yaklaşık 150–200.",
+      "invalid": "Hızlar pozitif sayılar olmalıdır.",
+      "saveFailed": "Ayarlar kaydedilemedi: {{error}}"
+    }
+  },
+  "smartPaste": {
+    "plugin": {
+      "name": "Smart Paste",
+      "description": "Pasting plain text that looks like a screenplay — scene headings, dialogue blocks, Fountain markup — inserts real screenplay elements instead of one block of action text.",
+      "privacy": "Makes no network requests. Everything happens on this device."
+    },
+    "settings": {
+      "autoDetect": "Detect screenplay structure in pasted plain text",
+      "hint": "When on, pasted text that looks like a screenplay — scene headings, dialogue blocks, transitions, or Fountain markup — is formatted into screenplay elements automatically, even single lines that carry markup. Paste as Fountain (⌘⇧V / Ctrl+Shift+V) always works either way."
     }
   }
 }

@@ -155,6 +155,7 @@
       "serverType": "சர்வர் வகை",
       "ollama": "Ollama (அதன் சொந்த API)",
       "openai": "OpenAI-இணக்கமானது (Unsloth Studio, LM Studio, llama.cpp…)",
+      "gemini": "Gemini",
       "addressExamples": "எ.கா. Ollama: http://localhost:11434 · Unsloth Studio: http://localhost:8080/v1 · LM Studio: http://localhost:1234/v1",
       "serverAddress": "சர்வர் முகவரி",
       "desktopNote": "டெஸ்க்டாப் ஆப்பில் சர்வர் இந்தக் கணினியில் (localhost அல்லது 127.0.0.1) இயங்க வேண்டும்; உங்கள் உள்ளூர் நெட்வொர்க்கில் உள்ள சர்வர் ஆப்பின் பாதுகாப்புக் கொள்கையால் தடுக்கப்படுகிறது.",
@@ -165,6 +166,50 @@
       "testing": "சோதிக்கிறது…",
       "test": "இணைப்பைச் சோதி",
       "saveFailed": "இந்தச் சாதனத்தில் அமைப்புகளைச் சேமிக்க முடியவில்லை: {{message}}"
+    }
+  },
+  "readingTime": {
+    "plugin": {
+      "name": "வாசிப்பு நேரம்",
+      "menu": "வாசிப்பு நேரம்…",
+      "description": "திரைக்கதையைச் சத்தமாக வாசிக்க எவ்வளவு நேரம் ஆகும் என்பதன் மதிப்பீடு — மேசை வாசிப்புகள், பாட்காஸ்ட்கள் மற்றும் ஆடியோ சார்ந்த வரைவுகளுக்கு.",
+      "privacy": "பிணையக் கோரிக்கைகள் எதுவும் செய்யாது. மதிப்பீடு இந்தச் சாதனத்திலேயே திரைக்கதையின் உரையிலிருந்து கணக்கிடப்படுகிறது."
+    },
+    "status": {
+      "label": "சத்தமாக வாசிப்பு {{time}}",
+      "title": "சத்தமாக வாசிக்க மதிப்பிடப்பட்ட நேரம் — விவரத்திற்கு கிளிக் செய்யவும்"
+    },
+    "panel": {
+      "empty": "சத்தமாக வாசிக்க இன்னும் எதுவும் இல்லை.",
+      "total": "சத்தமாக வாசிப்பு",
+      "breakdown": "விவரம்",
+      "dialogue": "உரையாடல்",
+      "action": "செயல்",
+      "other": "மற்றவை",
+      "preamble": "முதல் காட்சிக்கு முன்",
+      "scenes": "காட்சிகள்",
+      "sceneFallback": "காட்சி {{index}}",
+      "rates": "{{cjk}} எழுத்துகள்/நிமிடம் · {{wpm}} சொற்கள்/நிமிடம்",
+      "settingsHint": "கணினி அமைப்புகள் → துணைநிரல்கள் → வாசிப்பு நேரம்-இல் வேகங்களை மாற்றவும்."
+    },
+    "settings": {
+      "cjkCharsPerMinute": "நிமிடத்திற்கான எழுத்துகள் (இடைவெளியற்ற எழுத்துமுறைகளுக்கு)",
+      "cjkCharsPerMinuteHint": "சீனம், ஜப்பானியம், கொரியன் மற்றும் சொற்களுக்கு இடையே இடைவெளி இல்லாத பிற எழுத்துமுறைகளுக்கு — மண்டரின் பேச்சுக்கு சுமார் 200–240.",
+      "wordsPerMinute": "நிமிடத்திற்கான சொற்கள்",
+      "wordsPerMinuteHint": "ஆங்கிலம் போன்ற இடைவெளியுள்ள உரைகளுக்கு — சத்தமாக வாசிக்கும் வேகத்தில் சுமார் 150–200.",
+      "invalid": "வேகங்கள் நேர்ம எண்களாக இருக்க வேண்டும்.",
+      "saveFailed": "அமைப்புகளைச் சேமிக்க முடியவில்லை: {{error}}"
+    }
+  },
+  "smartPaste": {
+    "plugin": {
+      "name": "Smart Paste",
+      "description": "Pasting plain text that looks like a screenplay — scene headings, dialogue blocks, Fountain markup — inserts real screenplay elements instead of one block of action text.",
+      "privacy": "Makes no network requests. Everything happens on this device."
+    },
+    "settings": {
+      "autoDetect": "Detect screenplay structure in pasted plain text",
+      "hint": "When on, pasted text that looks like a screenplay — scene headings, dialogue blocks, transitions, or Fountain markup — is formatted into screenplay elements automatically, even single lines that carry markup. Paste as Fountain (⌘⇧V / Ctrl+Shift+V) always works either way."
     }
   }
 }

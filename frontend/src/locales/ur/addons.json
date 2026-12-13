@@ -155,6 +155,7 @@
       "serverType": "سرور کی قسم",
       "ollama": "Ollama (اپنا API)",
       "openai": "OpenAI سے ہم آہنگ (Unsloth Studio، LM Studio، llama.cpp…)",
+      "gemini": "Gemini",
       "addressExamples": "مثالیں — Ollama: http://localhost:11434 · Unsloth Studio: http://localhost:8080/v1 · LM Studio: http://localhost:1234/v1",
       "serverAddress": "سرور کا پتا",
       "desktopNote": "ڈیسک ٹاپ ایپ میں سرور اسی کمپیوٹر پر چلنا چاہیے (localhost یا 127.0.0.1)؛ آپ کے مقامی نیٹ ورک کا سرور ایپ کی سکیورٹی پالیسی سے بند ہے۔",
@@ -165,6 +166,50 @@
       "testing": "آزمائش ہو رہی ہے…",
       "test": "کنکشن آزمائیں",
       "saveFailed": "اس ڈیوائس پر ترتیبات محفوظ نہیں ہو سکیں: {{message}}"
+    }
+  },
+  "readingTime": {
+    "plugin": {
+      "name": "پڑھنے کا وقت",
+      "menu": "پڑھنے کا وقت…",
+      "description": "اسکرین پلے کو بلند آواز سے پڑھنے میں لگنے والا وقت کا اندازہ لگاتا ہے — ٹیبل ریڈز، پوڈکاسٹس اور آڈیو پر مبنی مسودوں کے لیے۔",
+      "privacy": "کوئی نیٹ ورک درخواست نہیں کرتا۔ تخمینہ اسی ڈیوائس پر اسکرین پلے کے متن سے شمار کیا جاتا ہے۔"
+    },
+    "status": {
+      "label": "بلند آواز سے پڑھیں {{time}}",
+      "title": "بلند آواز سے پڑھنے کا تخمینی وقت — تفصیل کے لیے کلک کریں"
+    },
+    "panel": {
+      "empty": "ابھی بلند آواز سے پڑھنے کے لیے کچھ نہیں۔",
+      "total": "بلند آواز سے پڑھنا",
+      "breakdown": "تفصیل",
+      "dialogue": "گفتگو",
+      "action": "ایکشن",
+      "other": "دیگر",
+      "preamble": "پہلے منظر سے پہلے",
+      "scenes": "مناظر",
+      "sceneFallback": "منظر {{index}}",
+      "rates": "{{cjk}} حروف/منٹ · {{wpm}} الفاظ/منٹ",
+      "settingsHint": "شرحیں بدلنے کے لیے: سسٹم کی ترتیبات → ایڈ آنز → پڑھنے کا وقت"
+    },
+    "settings": {
+      "cjkCharsPerMinute": "فی منٹ حروف (بغیر فاصلوں والی تحریریں)",
+      "cjkCharsPerMinuteHint": "چینی، جاپانی، کوریائی اور دیگر بغیر فاصلوں والی تحریریں — مینڈرن کے لیے تقریباً 200–240۔",
+      "wordsPerMinute": "فی منٹ الفاظ",
+      "wordsPerMinuteHint": "انگریزی جیسی فاصلہ بند تحریروں کے لیے — بلند آواز سے پڑھنے کی رفتار کے لیے تقریباً 150–200۔",
+      "invalid": "شرحیں مثبت نمبر ہونی چاہئیں۔",
+      "saveFailed": "ترتیبات محفوظ نہیں ہو سکیں: {{error}}"
+    }
+  },
+  "smartPaste": {
+    "plugin": {
+      "name": "Smart Paste",
+      "description": "Pasting plain text that looks like a screenplay — scene headings, dialogue blocks, Fountain markup — inserts real screenplay elements instead of one block of action text.",
+      "privacy": "Makes no network requests. Everything happens on this device."
+    },
+    "settings": {
+      "autoDetect": "Detect screenplay structure in pasted plain text",
+      "hint": "When on, pasted text that looks like a screenplay — scene headings, dialogue blocks, transitions, or Fountain markup — is formatted into screenplay elements automatically, even single lines that carry markup. Paste as Fountain (⌘⇧V / Ctrl+Shift+V) always works either way."
     }
   }
 }

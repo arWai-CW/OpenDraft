@@ -28,12 +28,14 @@ import { pluginRegistry, type OpenDraftPlugin } from '../plugins/registry';
 import aiAssistant from './ai-assistant';
 import dictation from './dictation';
 import smartPaste from './smart-paste';
+import readingTime from './reading-time';
 
 /** Every add-on that ships with the core. */
 export const CORE_ADDONS: readonly OpenDraftPlugin[] = [
   aiAssistant,
   dictation,
   smartPaste,
+  readingTime,
 ];
 
 /** Why an add-on cannot be registered, or null when it can. */

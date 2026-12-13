@@ -155,6 +155,7 @@
       "serverType": "सर्वर का प्रकार",
       "ollama": "Ollama (अपना API)",
       "openai": "OpenAI-संगत (Unsloth Studio, LM Studio, llama.cpp…)",
+      "gemini": "Gemini",
       "addressExamples": "जैसे Ollama: http://localhost:11434 · Unsloth Studio: http://localhost:8080/v1 · LM Studio: http://localhost:1234/v1",
       "serverAddress": "सर्वर का पता",
       "desktopNote": "डेस्कटॉप ऐप में सर्वर इसी कंप्यूटर (localhost या 127.0.0.1) पर चलना चाहिए; आपके लोकल नेटवर्क का सर्वर ऐप की सुरक्षा नीति से रोक दिया जाता है।",
@@ -165,6 +166,50 @@
       "testing": "जाँच हो रही है…",
       "test": "कनेक्शन जाँचें",
       "saveFailed": "सेटिंग्स इस डिवाइस पर सेव नहीं हो सकीं: {{message}}"
+    }
+  },
+  "readingTime": {
+    "plugin": {
+      "name": "रीडिंग टाइम",
+      "menu": "रीडिंग टाइम…",
+      "description": "स्क्रिप्ट को ज़ुबानी पढ़ने में कितना समय लगेगा, इसका अनुमान लगाता है — टेबल रीड, पॉडकास्ट और ऑडियो-फ़र्स्ट ड्राफ़्टिंग के लिए।",
+      "privacy": "कोई नेटवर्क अनुरोध नहीं करता। अनुमान स्क्रिप्ट के टेक्स्ट से इसी डिवाइस पर गणना होता है।"
+    },
+    "status": {
+      "label": "सस्वर वाचन {{time}}",
+      "title": "सस्वर वाचन का अनुमानित समय — विवरण के लिए क्लिक करें"
+    },
+    "panel": {
+      "empty": "अभी ज़ुबानी पढ़ने के लिए कुछ नहीं है।",
+      "total": "सस्वर वाचन",
+      "breakdown": "विवरण",
+      "dialogue": "संवाद",
+      "action": "एक्शन",
+      "other": "अन्य",
+      "preamble": "पहले सीन से पहले",
+      "scenes": "सीन",
+      "sceneFallback": "सीन {{index}}",
+      "rates": "{{cjk}} अक्षर/मिनट · {{wpm}} शब्द/मिनट",
+      "settingsHint": "सिस्टम सेटिंग्स → ऐड-ऑन → रीडिंग टाइम में गति बदलें।"
+    },
+    "settings": {
+      "cjkCharsPerMinute": "प्रति मिनट अक्षर (बिना-स्पेस लिपियों के लिए)",
+      "cjkCharsPerMinuteHint": "चीनी, जापानी, कोरियाई और अन्य बिना-शब्द-अंतराल लिपियों के लिए — मंदारिन बोली के लिए लगभग 200–240।",
+      "wordsPerMinute": "प्रति मिनट शब्द",
+      "wordsPerMinuteHint": "अंग्रेज़ी जैसे रिक्त-स्थान वाले टेक्स्ट के लिए — ज़ुबानी पढ़ने की गति से लगभग 150–200।",
+      "invalid": "गति धनात्मक संख्याएँ होनी चाहिए।",
+      "saveFailed": "सेटिंग्स सहेजी नहीं जा सकीं: {{error}}"
+    }
+  },
+  "smartPaste": {
+    "plugin": {
+      "name": "Smart Paste",
+      "description": "Pasting plain text that looks like a screenplay — scene headings, dialogue blocks, Fountain markup — inserts real screenplay elements instead of one block of action text.",
+      "privacy": "Makes no network requests. Everything happens on this device."
+    },
+    "settings": {
+      "autoDetect": "Detect screenplay structure in pasted plain text",
+      "hint": "When on, pasted text that looks like a screenplay — scene headings, dialogue blocks, transitions, or Fountain markup — is formatted into screenplay elements automatically, even single lines that carry markup. Paste as Fountain (⌘⇧V / Ctrl+Shift+V) always works either way."
     }
   }
 }

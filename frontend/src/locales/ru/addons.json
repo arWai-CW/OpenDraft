@@ -157,6 +157,7 @@
       "serverType": "Тип сервера",
       "ollama": "Ollama (собственный API)",
       "openai": "Совместимый с OpenAI (Unsloth Studio, LM Studio, llama.cpp…)",
+      "gemini": "Gemini",
       "addressExamples": "Примеры — Ollama: http://localhost:11434 · Unsloth Studio: http://localhost:8080/v1 · LM Studio: http://localhost:1234/v1",
       "serverAddress": "Адрес сервера",
       "desktopNote": "В настольном приложении сервер должен работать на этом компьютере (localhost или 127.0.0.1); сервер в вашей локальной сети блокируется политикой безопасности приложения.",
@@ -167,6 +168,50 @@
       "testing": "Проверка…",
       "test": "Проверить соединение",
       "saveFailed": "Не удалось сохранить настройки на этом устройстве: {{message}}"
+    }
+  },
+  "readingTime": {
+    "plugin": {
+      "name": "Время чтения вслух",
+      "menu": "Время чтения вслух…",
+      "description": "Оценивает, сколько времени занимает чтение сценария вслух, — для читок за столом, подкастов и черновиков, рассчитанных на аудио.",
+      "privacy": "Не выполняет сетевых запросов. Оценка вычисляется на этом устройстве по тексту сценария."
+    },
+    "status": {
+      "label": "Чтение вслух {{time}}",
+      "title": "Примерное время чтения вслух — нажмите для подробностей"
+    },
+    "panel": {
+      "empty": "Пока нечего читать вслух.",
+      "total": "Чтение вслух",
+      "breakdown": "Подробности",
+      "dialogue": "Диалог",
+      "action": "Действие",
+      "other": "Прочее",
+      "preamble": "До первой сцены",
+      "scenes": "Сцены",
+      "sceneFallback": "Сцена {{index}}",
+      "rates": "{{cjk}} знаков/мин · {{wpm}} слов/мин",
+      "settingsHint": "Измените скорости в Системные настройки → Дополнения → Время чтения вслух."
+    },
+    "settings": {
+      "cjkCharsPerMinute": "Знаков в минуту (письменность без пробелов)",
+      "cjkCharsPerMinuteHint": "Для китайского, японского, корейского и других письменностей без пробелов между словами — около 200–240 для разговорного мандаринского.",
+      "wordsPerMinute": "Слов в минуту",
+      "wordsPerMinuteHint": "Для текста с пробелами, например английского, — около 150–200 в темпе чтения вслух.",
+      "invalid": "Скорости должны быть положительными числами.",
+      "saveFailed": "Не удалось сохранить настройки: {{error}}"
+    }
+  },
+  "smartPaste": {
+    "plugin": {
+      "name": "Smart Paste",
+      "description": "Pasting plain text that looks like a screenplay — scene headings, dialogue blocks, Fountain markup — inserts real screenplay elements instead of one block of action text.",
+      "privacy": "Makes no network requests. Everything happens on this device."
+    },
+    "settings": {
+      "autoDetect": "Detect screenplay structure in pasted plain text",
+      "hint": "When on, pasted text that looks like a screenplay — scene headings, dialogue blocks, transitions, or Fountain markup — is formatted into screenplay elements automatically, even single lines that carry markup. Paste as Fountain (⌘⇧V / Ctrl+Shift+V) always works either way."
     }
   }
 }

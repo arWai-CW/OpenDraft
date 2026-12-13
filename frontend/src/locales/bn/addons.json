@@ -155,6 +155,7 @@
       "serverType": "সার্ভারের ধরন",
       "ollama": "Ollama (নিজস্ব API)",
       "openai": "OpenAI-সামঞ্জস্যপূর্ণ (Unsloth Studio, LM Studio, llama.cpp…)",
+      "gemini": "Gemini",
       "addressExamples": "যেমন — Ollama: http://localhost:11434 · Unsloth Studio: http://localhost:8080/v1 · LM Studio: http://localhost:1234/v1",
       "serverAddress": "সার্ভারের ঠিকানা",
       "desktopNote": "ডেস্কটপ অ্যাপে সার্ভার এই কম্পিউটারে (localhost বা 127.0.0.1) চালাতে হবে; লোকাল নেটওয়ার্কের সার্ভার অ্যাপের নিরাপত্তা নীতিতে আটকে যায়।",
@@ -165,6 +166,50 @@
       "testing": "পরীক্ষা হচ্ছে…",
       "test": "সংযোগ পরীক্ষা",
       "saveFailed": "এই ডিভাইসে সেটিংস সংরক্ষণ করা যায়নি: {{message}}"
+    }
+  },
+  "readingTime": {
+    "plugin": {
+      "name": "পাঠের সময়",
+      "menu": "পাঠের সময়…",
+      "description": "স্ক্রিপ্টটি উচ্চস্বরে পড়তে কতক্ষণ লাগবে তা অনুমান করে — টেবিল রিড, পডকাস্ট ও অডিও-ফার্স্ট খসড়ার জন্য।",
+      "privacy": "কোনো নেটওয়ার্ক অনুরোধ করে না। অনুমানটি এই ডিভাইসেই স্ক্রিপ্টের পাঠ্য থেকে হিসাব হয়।"
+    },
+    "status": {
+      "label": "উচ্চস্বরে পড়া {{time}}",
+      "title": "উচ্চস্বরে পড়ার আনুমানিক সময় — বিস্তারিত দেখতে ক্লিক করুন"
+    },
+    "panel": {
+      "empty": "এখনও উচ্চস্বরে পড়ার মতো কিছু নেই।",
+      "total": "উচ্চস্বরে পড়া",
+      "breakdown": "বিস্তারিত",
+      "dialogue": "সংলাপ",
+      "action": "অ্যাকশন",
+      "other": "অন্যান্য",
+      "preamble": "প্রথম দৃশ্যের আগে",
+      "scenes": "দৃশ্য",
+      "sceneFallback": "দৃশ্য {{index}}",
+      "rates": "{{cjk}} অক্ষর/মিনিট · {{wpm}} শব্দ/মিনিট",
+      "settingsHint": "সিস্টেম সেটিংস → অ্যাড-অন → পাঠের সময়-এ গতি বদলান।"
+    },
+    "settings": {
+      "cjkCharsPerMinute": "প্রতি মিনিটে অক্ষর (শূন্যস্থানবিহীন লিপির জন্য)",
+      "cjkCharsPerMinuteHint": "চীনা, জাপানি, কোরীয় ও অন্যান্য শব্দ-বিচ্ছিন্নতা-বিহীন লিপির জন্য — ম্যান্ডারিন কথনের জন্য প্রায় 200–240।",
+      "wordsPerMinute": "প্রতি মিনিটে শব্দ",
+      "wordsPerMinuteHint": "ইংরেজির মতো শূন্যস্থানযুক্ত পাঠ্যের জন্য — উচ্চস্বরে পড়ার গতিতে প্রায় 150–200।",
+      "invalid": "গতিগুলো ধনাত্মক সংখ্যা হতে হবে।",
+      "saveFailed": "সেটিংস সংরক্ষণ করা যায়নি: {{error}}"
+    }
+  },
+  "smartPaste": {
+    "plugin": {
+      "name": "Smart Paste",
+      "description": "Pasting plain text that looks like a screenplay — scene headings, dialogue blocks, Fountain markup — inserts real screenplay elements instead of one block of action text.",
+      "privacy": "Makes no network requests. Everything happens on this device."
+    },
+    "settings": {
+      "autoDetect": "Detect screenplay structure in pasted plain text",
+      "hint": "When on, pasted text that looks like a screenplay — scene headings, dialogue blocks, transitions, or Fountain markup — is formatted into screenplay elements automatically, even single lines that carry markup. Paste as Fountain (⌘⇧V / Ctrl+Shift+V) always works either way."
     }
   }
 }

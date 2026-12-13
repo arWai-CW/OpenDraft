@@ -155,6 +155,7 @@
       "serverType": "ਸਰਵਰ ਦੀ ਕਿਸਮ",
       "ollama": "Ollama (ਆਪਣੀ API)",
       "openai": "OpenAI-ਅਨੁਕੂਲ (Unsloth Studio, LM Studio, llama.cpp…)",
+      "gemini": "Gemini",
       "addressExamples": "Ollama: http://localhost:11434 · Unsloth Studio: http://localhost:8080/v1 · LM Studio: http://localhost:1234/v1",
       "serverAddress": "ਸਰਵਰ ਦਾ ਪਤਾ",
       "desktopNote": "ਡੈਸਕਟਾਪ ਐਪ ਵਿੱਚ ਸਰਵਰ ਇਸੇ ਕੰਪਿਊਟਰ (localhost ਜਾਂ 127.0.0.1) 'ਤੇ ਚੱਲਣਾ ਚਾਹੀਦਾ ਹੈ; ਤੁਹਾਡੇ ਲੋਕਲ ਨੈੱਟਵਰਕ ਦਾ ਸਰਵਰ ਐਪ ਦੀ ਸੁਰੱਖਿਆ ਨੀਤੀ ਵੱਲੋਂ ਬਲਾਕ ਹੈ।",
@@ -165,6 +166,50 @@
       "testing": "ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ…",
       "test": "ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ",
       "saveFailed": "ਸੈਟਿੰਗਾਂ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਸੰਭਾਲੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ: {{message}}"
+    }
+  },
+  "readingTime": {
+    "plugin": {
+      "name": "Reading Time",
+      "menu": "Reading Time…",
+      "description": "Estimate how long the script takes to read aloud — for table reads, podcasts and audio-first drafting.",
+      "privacy": "Makes no network requests. The estimate is computed on this device from the script's text."
+    },
+    "status": {
+      "label": "Read aloud {{time}}",
+      "title": "Estimated read-aloud time — click for the breakdown"
+    },
+    "panel": {
+      "empty": "Nothing to read aloud yet.",
+      "total": "Read aloud",
+      "breakdown": "Breakdown",
+      "dialogue": "Dialogue",
+      "action": "Action",
+      "other": "Other",
+      "preamble": "Before the first scene",
+      "scenes": "Scenes",
+      "sceneFallback": "Scene {{index}}",
+      "rates": "{{cjk}} characters/min · {{wpm}} words/min",
+      "settingsHint": "Change the rates in System Settings → Add-ons → Reading Time."
+    },
+    "settings": {
+      "cjkCharsPerMinute": "Characters per minute (no-space scripts)",
+      "cjkCharsPerMinuteHint": "For Chinese, Japanese, Korean and other scripts written without word spaces — about 200–240 for Mandarin speech.",
+      "wordsPerMinute": "Words per minute",
+      "wordsPerMinuteHint": "For space-separated text such as English — about 150–200 for a read-aloud pace.",
+      "invalid": "Rates must be positive numbers.",
+      "saveFailed": "Could not save the settings: {{error}}"
+    }
+  },
+  "smartPaste": {
+    "plugin": {
+      "name": "Smart Paste",
+      "description": "Pasting plain text that looks like a screenplay — scene headings, dialogue blocks, Fountain markup — inserts real screenplay elements instead of one block of action text.",
+      "privacy": "Makes no network requests. Everything happens on this device."
+    },
+    "settings": {
+      "autoDetect": "Detect screenplay structure in pasted plain text",
+      "hint": "When on, pasted text that looks like a screenplay — scene headings, dialogue blocks, transitions, or Fountain markup — is formatted into screenplay elements automatically, even single lines that carry markup. Paste as Fountain (⌘⇧V / Ctrl+Shift+V) always works either way."
     }
   }
 }

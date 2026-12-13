@@ -159,6 +159,7 @@
       "serverType": "نوع الخادم",
       "ollama": "Ollama (واجهته البرمجية الخاصة)",
       "openai": "متوافق مع OpenAI (Unsloth Studio وLM Studio وllama.cpp…)",
+      "gemini": "Gemini",
       "addressExamples": "أمثلة — Ollama: http://localhost:11434 · Unsloth Studio: http://localhost:8080/v1 · LM Studio: http://localhost:1234/v1",
       "serverAddress": "عنوان الخادم",
       "desktopNote": "في تطبيق سطح المكتب يجب أن يعمل الخادم على هذا الحاسوب (localhost أو 127.0.0.1)؛ وتحجب السياسة الأمنية للتطبيق الخادم على شبكتك المحلية.",
@@ -169,6 +170,50 @@
       "testing": "جارٍ الاختبار…",
       "test": "اختبار الاتصال",
       "saveFailed": "تعذّر حفظ الإعدادات على هذا الجهاز: {{message}}"
+    }
+  },
+  "readingTime": {
+    "plugin": {
+      "name": "مدة القراءة الصوتية",
+      "menu": "مدة القراءة الصوتية…",
+      "description": "تقدّر المدة التي يستغرقها سرد النص بصوت عالٍ — لقراءات الطاولة والبودكاست والمسودات الموجهة للصوت.",
+      "privacy": "لا يجري أي طلبات عبر الشبكة. تُحسب التقديرات على هذا الجهاز من نص السيناريو."
+    },
+    "status": {
+      "label": "قراءة صوتية {{time}}",
+      "title": "المدة التقديرية للقراءة الصوتية — انقر لعرض التفصيل"
+    },
+    "panel": {
+      "empty": "لا يوجد شيء للقراءة الصوتية بعد.",
+      "total": "قراءة صوتية",
+      "breakdown": "التفصيل",
+      "dialogue": "حوار",
+      "action": "وصف",
+      "other": "أخرى",
+      "preamble": "قبل المشهد الأول",
+      "scenes": "المشاهد",
+      "sceneFallback": "المشهد {{index}}",
+      "rates": "{{cjk}} حرف/دقيقة · {{wpm}} كلمة/دقيقة",
+      "settingsHint": "غيّر السرعات في إعدادات النظام ← الإضافات ← مدة القراءة الصوتية."
+    },
+    "settings": {
+      "cjkCharsPerMinute": "الأحرف في الدقيقة (أنظمة كتابة بلا فراغات)",
+      "cjkCharsPerMinuteHint": "للصينية واليابانية والكورية وأنظمة الكتابة الأخرى التي لا تفصل الكلمات بفراغات — نحو 200–240 للصينية الماندرين المنطوقة.",
+      "wordsPerMinute": "الكلمات في الدقيقة",
+      "wordsPerMinuteHint": "للنصوص المفصولة بفراغات مثل الإنجليزية — نحو 150–200 بوتيرة قراءة صوتية.",
+      "invalid": "يجب أن تكون السرعات أرقامًا موجبة.",
+      "saveFailed": "تعذّر حفظ الإعدادات: {{error}}"
+    }
+  },
+  "smartPaste": {
+    "plugin": {
+      "name": "Smart Paste",
+      "description": "Pasting plain text that looks like a screenplay — scene headings, dialogue blocks, Fountain markup — inserts real screenplay elements instead of one block of action text.",
+      "privacy": "Makes no network requests. Everything happens on this device."
+    },
+    "settings": {
+      "autoDetect": "Detect screenplay structure in pasted plain text",
+      "hint": "When on, pasted text that looks like a screenplay — scene headings, dialogue blocks, transitions, or Fountain markup — is formatted into screenplay elements automatically, even single lines that carry markup. Paste as Fountain (⌘⇧V / Ctrl+Shift+V) always works either way."
     }
   }
 }

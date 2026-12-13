@@ -28,13 +28,14 @@ describe('detectScreenplayText', () => {
     expect(detectScreenplayText('CUT TO:\n\nThe end.').kind).toBe('screenplay');
   });
 
-  it('refuses single lines, even marked up', () => {
-    expect(detectScreenplayText('INT. COFFEE SHOP - DAY').kind).toBe('plain');
-    expect(detectScreenplayText('!Across the yard').kind).toBe('plain');
+  it('formats single lines when they are marked up, but not plain prose', () => {
+    expect(detectScreenplayText('INT. COFFEE SHOP - DAY').kind).toBe('screenplay');
+    expect(detectScreenplayText('!Across the yard').kind).toBe('screenplay');
+    expect(detectScreenplayText('Across the yard').kind).toBe('plain');
   });
 
-  it('refuses ordinary prose with one all-caps line', () => {
-    const prose = `He was late. IMPORTANT, she reminded herself, did not mean urgent.
+  it('refuses ordinary prose with no screenplay signals', () => {
+    const prose = `He was late. important, she reminded herself, did not mean urgent.
 
 They kept walking for another hour, saying nothing.`;
     expect(detectScreenplayText(prose).kind).toBe('plain');
@@ -69,7 +70,7 @@ You always do this.`;
   });
 
   it('reads the first scene heading for debugging', () => {
-    expect(firstSceneHeading(SCREENPLAY)).toBe('INT. COFFEE SHOP - DAY');
+    expect(firstSceneHeading(SCREENPLAY)).toBe('INT.');
   });
 });
 

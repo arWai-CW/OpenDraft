@@ -156,6 +156,7 @@
       "serverType": "Type de serveur",
       "ollama": "Ollama (son propre API)",
       "openai": "Compatible OpenAI (Unsloth Studio, LM Studio, llama.cpp…)",
+      "gemini": "Gemini",
       "addressExamples": "Ollama : http://localhost:11434 · Unsloth Studio : http://localhost:8080/v1 · LM Studio : http://localhost:1234/v1",
       "serverAddress": "Adresse du serveur",
       "desktopNote": "Dans l’application de bureau, le serveur doit s’exécuter sur cet ordinateur (localhost ou 127.0.0.1) ; un serveur de votre réseau local est bloqué par la politique de sécurité de l’application.",
@@ -166,6 +167,50 @@
       "testing": "Test en cours…",
       "test": "Tester la connexion",
       "saveFailed": "Impossible d’enregistrer les réglages sur cet appareil : {{message}}"
+    }
+  },
+  "readingTime": {
+    "plugin": {
+      "name": "Temps de lecture",
+      "menu": "Temps de lecture…",
+      "description": "Estime la durée de lecture à voix haute du scénario — pour les lectures de table, les podcasts et les brouillons pensés pour l’audio.",
+      "privacy": "N’effectue aucune requête réseau. L’estimation est calculée sur cet appareil à partir du texte du scénario."
+    },
+    "status": {
+      "label": "Lecture à voix haute {{time}}",
+      "title": "Durée de lecture à voix haute estimée — cliquez pour le détail"
+    },
+    "panel": {
+      "empty": "Rien à lire à voix haute pour le moment.",
+      "total": "Lecture à voix haute",
+      "breakdown": "Détail",
+      "dialogue": "Dialogue",
+      "action": "Action",
+      "other": "Autre",
+      "preamble": "Avant la première scène",
+      "scenes": "Scènes",
+      "sceneFallback": "Scène {{index}}",
+      "rates": "{{cjk}} caractères/min · {{wpm}} mots/min",
+      "settingsHint": "Modifiez les vitesses dans Réglages système → Modules complémentaires → Temps de lecture."
+    },
+    "settings": {
+      "cjkCharsPerMinute": "Caractères par minute (écritures sans espaces)",
+      "cjkCharsPerMinuteHint": "Pour le chinois, le japonais, le coréen et les autres écritures sans espaces entre les mots — environ 200–240 pour le mandarin parlé.",
+      "wordsPerMinute": "Mots par minute",
+      "wordsPerMinuteHint": "Pour le texte à espaces comme l’anglais — environ 150–200 à un rythme de lecture à voix haute.",
+      "invalid": "Les vitesses doivent être des nombres positifs.",
+      "saveFailed": "Impossible d’enregistrer les réglages : {{error}}"
+    }
+  },
+  "smartPaste": {
+    "plugin": {
+      "name": "Smart Paste",
+      "description": "Pasting plain text that looks like a screenplay — scene headings, dialogue blocks, Fountain markup — inserts real screenplay elements instead of one block of action text.",
+      "privacy": "Makes no network requests. Everything happens on this device."
+    },
+    "settings": {
+      "autoDetect": "Detect screenplay structure in pasted plain text",
+      "hint": "When on, pasted text that looks like a screenplay — scene headings, dialogue blocks, transitions, or Fountain markup — is formatted into screenplay elements automatically, even single lines that carry markup. Paste as Fountain (⌘⇧V / Ctrl+Shift+V) always works either way."
     }
   }
 }

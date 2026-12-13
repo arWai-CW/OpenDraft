@@ -1,0 +1,80 @@
+.reading-time-panel {
+  padding: 12px 16px;
+  font-size: 13px;
+  overflow-y: auto;
+  height: 100%;
+}
+
+.reading-time-empty {
+  padding: 12px 16px;
+  opacity: 0.7;
+}
+
+.reading-time-total {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.reading-time-total-label {
+  font-weight: 600;
+}
+
+.reading-time-total-value {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.reading-time-heading {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.6;
+  margin: 16px 0 6px;
+}
+
+.reading-time-categories,
+.reading-time-scenes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.reading-time-categories li {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+}
+
+.reading-time-scenes li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+}
+
+.reading-time-scene-heading {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reading-time-scene-time {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+.reading-time-rates {
+  margin-top: 16px;
+  opacity: 0.7;
+  font-size: 12px;
+}
+
+.reading-time-hint {
+  margin-top: 4px;
+  opacity: 0.55;
+  font-size: 12px;
+}

@@ -1,7 +1,7 @@
 /**
  * The small language-model client the assistant panel uses.
  *
- * Two dialects, one message shape:
+ * Three dialects, one message shape:
  *
  * - **Ollama** (`/api/chat`) takes native tools. Models that support tool calls
  *   return them in `message.tool_calls`; the assistant and tool messages are
@@ -35,7 +35,7 @@ export interface AiSettings {
 export interface AiChatMessage {
   role: 'system' | 'user' | 'assistant' | 'tool';
   content: string;
-  /** Present on an Ollama assistant message that called tools. */
+  /** Present on an assistant message that called tools, in the normalized shape. */
   tool_calls?: unknown;
   /** Present on an Ollama tool result. */
   tool_name?: string;
@@ -50,7 +50,7 @@ export interface AiToolCall {
 export interface AiReply {
   content: string;
   toolCalls: AiToolCall[];
-  /** The assistant message to append to the conversation (Ollama needs it). */
+  /** The assistant message to append to the conversation when the provider replays it. */
   assistantMessage: AiChatMessage;
 }
 
@@ -407,7 +407,7 @@ export function geminiToolCalls(parts: unknown): AiToolCall[] {
     const call = asRecord(asRecord(part).functionCall);
     const name = typeof call.name === 'string' ? call.name : '';
     if (!name) continue;
-    calls.push({ name, args: asRecord(call.args) });
+    calls.push({ name, args: parseArguments(call.args) });
   }
   return calls;
 }
