@@ -163,7 +163,13 @@ def _dialogue_text(node: dict) -> str:
 
 def _parses_as_character(line: str) -> bool:
     cleaned = re.sub(r"\(.*\)", "", line).strip()
-    return len(cleaned) > 0 and cleaned == cleaned.upper() and re.search(r"[A-Z]", cleaned) is not None
+    if not cleaned or cleaned != cleaned.upper():
+        return False
+    # Letters of any script count — a CJK name (小明) is caseless and never
+    # produces an uppercase letter, but it is still a name, and unlike an
+    # all-caps English shout it cannot be confused with Action: caseless
+    # scripts have no uppercase shape to collide with.
+    return any(char.isalpha() for char in cleaned)
 
 
 def _action_text(text: str) -> str:
@@ -205,11 +211,11 @@ def _general_text(text: str) -> str:
 def _character_line(node: dict, suffix: str = "") -> str:
     """A cue Fountain re-recognises: `@`-forced when the name is not a natural
     cue (no letters, or shaped like a transition)."""
-    cue = _line_text(node)
+    cue = _line_text(node).upper()
     if not cue:
         return cue
     needs_force = (
-        not re.search(r"[A-Za-z]", re.sub(r"\(.*\)", "", cue).strip())
+        not _parses_as_character(cue)
         or _TRANSITION_RE.match(cue) is not None
     )
     if needs_force and not cue.startswith("@"):

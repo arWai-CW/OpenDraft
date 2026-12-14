@@ -221,3 +221,17 @@ def test_unicode_titles_keep_their_characters(account_root):
 def test_disabled_mirror_writes_nothing(account_root, monkeypatch):
     monkeypatch.setattr(fountain_mirror, "FOUNTAIN_MIRROR", False)
     assert fountain_mirror.write_mirror(account_root, "p", "x", "T", script_content()) is None
+
+
+def test_cjk_character_names_are_not_forced():
+    # 小明 is a name, caseless like all CJK — forcing @ onto it would come
+    # back in the import as part of the name.
+    out = render_fountain(doc(block("character", "小明"), block("dialogue", "我們走吧。")))
+    lines = out.splitlines()
+    assert "小明" in lines
+    assert "@小明" not in out
+
+
+def test_digits_only_character_is_forced():
+    out = render_fountain(doc(block("character", "5"), block("dialogue", "What?")))
+    assert "@5" in out

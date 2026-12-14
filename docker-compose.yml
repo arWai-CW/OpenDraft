@@ -1,28 +1,60 @@
-# OpenDraft — single-container web deployment.
+# OpenDraft — single-container web deployment, with accounts.
 #
-# Builds the repo's Dockerfile: Vite frontend bundled into the Python
-# backend, served by uvicorn on port 8080. No collab server, no reverse
-# proxy — fine for personal/LAN use. For the full production stack
-# (Caddy + collab + TLS) see deploy/docker-compose.yml.
+# Builds the combined image (Dockerfile.combined): the FastAPI backend serving
+# the built frontend on 8080, plus the collab server on 8081 — the identity
+# provider, so sign-in and cloud saving work without a second container or a
+# second hostname. Run ./deploy-local.sh once and it writes .env for you.
 #
-#   docker compose up -d --build
+#   ./deploy-local.sh        # first run writes .env, then build + start
 #   open http://localhost:8090
 #
-# Host port is configurable: OPENDRAFT_PORT=9000 docker compose up -d
-# (8090 avoids clashes with common dev servers on 8080.)
+# Data — projects, script JSON, git history, the account database and a
+# Fountain copy of every script — lives in ./data next to this file, a plain
+# folder on the host you can browse, copy and back up directly:
+#
+#   data/backend/projects/users/<account>/…   the documents (git-versioned)
+#   data/backend/mirrors/<account>/<project>/…  a readable .fountain per script
+#   data/collab/collab.sqlite3                  accounts
+#
+# Going public (e.g. a Cloudflare Tunnel to http://localhost:8090): the login
+# page is already there — only accounts can reach any file API, and with
+# ALLOW_REGISTRATION=false strangers cannot create one. Sign in with the
+# seeded owner account. Live-collaboration links will not work over the
+# tunnel as-is (the collab WebSocket is not exposed); everything else does.
+#
+# Host port: OPENDRAFT_PORT=9000 ./deploy-local.sh
 
 services:
   opendraft:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile.combined
     image: opendraft:local
     restart: unless-stopped
     ports:
       - "${OPENDRAFT_PORT:-8090}:8080"
     environment:
-      OPENDRAFT_DATA_DIR: /app/data
-      PORT: "8080"
+      # JWT_SECRET signs the login tokens; both processes need the same value.
+      # deploy-local.sh generates one into .env — never commit a real one.
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env — run ./deploy-local.sh once}
+      BACKEND_URL: http://localhost:8080/api
+      # Registration is closed by default on this personal deployment: the
+      # owner account is seeded below, and nobody else can create one. Set
+      # true in .env to let people sign up.
+      ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-false}
+      # First-boot owner account. Idempotent — once the account exists these
+      # are ignored (change the password in the app instead).
+      SEED_DEMO_USER: "true"
+      SEED_DEMO_USER_EMAIL: ${OWNER_EMAIL:?Set OWNER_EMAIL in .env}
+      SEED_DEMO_USER_PASSWORD: ${OWNER_PASSWORD:?Set OWNER_PASSWORD in .env}
+      SEED_DEMO_USER_NAME: ${OWNER_NAME:-Owner}
+      # Optional SMTP for verification and password-reset emails. Without it
+      # accounts are auto-verified; password reset is unavailable.
+      APP_URL: ${APP_URL:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-}
     volumes:
-      - opendraft-data:/app/data
-
-volumes:
-  opendraft-data:
+      - ./data:/app/data

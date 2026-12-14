@@ -90,3 +90,6 @@ Videos/
 
 # Per-server Caddy routes (deploy/site.d/README.md); examples stay tracked
 deploy/site.d/*.caddy
+
+# Self-hosted server data (deploy-local.sh)
+/data/

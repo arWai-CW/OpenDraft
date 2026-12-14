@@ -284,6 +284,15 @@ Installs dependencies, builds the app, and opens it at **http://localhost:8000**
 
 Requires Python 3.12+, Node.js 18+, and Git. See [docs/INSTALLATION.md](docs/INSTALLATION.md) for details.
 
+**With Docker instead** — one container, accounts included, files in a plain folder you can read and back up directly:
+
+```bash
+./deploy-local.sh
+# open http://localhost:8090
+```
+
+Safe to expose on the internet (sign-in required, sign-up closed by default). See [docs/SELF_HOSTING.md](docs/SELF_HOSTING.md) — including how to reach it from anywhere through a Cloudflare Tunnel.
+
 > **Note:** This is for developers who want to self-host or contribute. If you just want to use OpenDraft, [download the desktop app](#download) or [try the demo](https://open-draft.com).
 
 </details>
