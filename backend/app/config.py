@@ -109,6 +109,21 @@ def project_dir(project_id: str) -> Path:
 # Demo mode — when True, the server shows a warning banner to users
 DEMO_MODE = os.environ.get("DEMO_MODE", "").lower() in ("1", "true", "yes")
 
+# ── Fountain mirrors ──
+# Every script save also writes a plain-text Fountain copy next to the data,
+# so a self-hoster who bind-mounts the data directory can read and grab their
+# screenplays directly from the host filesystem. Mirrors are derived artifacts
+# — the JSON document stays the source of truth; a mirror is never read back.
+# On by default; FOUNTAIN_MIRROR=0 turns it off. FOUNTAIN_MIRROR_DIR moves the
+# mirror root elsewhere (default: <data>/mirrors).
+FOUNTAIN_MIRROR = os.environ.get("FOUNTAIN_MIRROR", "1").lower() not in ("0", "false", "no")
+_mirror_dir_env = os.environ.get("FOUNTAIN_MIRROR_DIR") or ""
+FOUNTAIN_MIRROR_DIR = (
+    Path(_mirror_dir_env)
+    if _mirror_dir_env
+    else PROJECTS_DIR_BASE.parent / "mirrors"
+)
+
 # ── Auth / collab integration ──
 # Collab server is the identity provider. Backend validates collab-issued JWTs
 # locally using the shared HS256 secret, and (when co-located) reads the user

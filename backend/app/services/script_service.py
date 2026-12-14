@@ -13,6 +13,7 @@ from filelock import FileLock
 
 from app.config import get_projects_dir, project_dir, resolve_project_id
 from app.services import trash_service
+from app.services import fountain_mirror
 
 logger = logging.getLogger(__name__)
 
@@ -88,7 +89,10 @@ def create_script(
     scripts_path = _scripts_dir(project_id)
 
     script_id = str(uuid.uuid4())
-    return _create_script(scripts_path, script_id, title, content, format)
+    result = _create_script(scripts_path, script_id, title, content, format)
+    if content:
+        fountain_mirror.write_mirror(get_projects_dir(), project_id, script_id, title, content)
+    return result
 
 
 def ensure_device_script(
@@ -99,7 +103,10 @@ def ensure_device_script(
         scripts_path = _scripts_dir(project_id)
         if (scripts_path / f"{script_id}.meta.json").exists():
             return get_script(project_id, script_id)
-        return _create_script(scripts_path, script_id, title, content, format)
+        result = _create_script(scripts_path, script_id, title, content, format)
+        if content:
+            fountain_mirror.write_mirror(get_projects_dir(), project_id, script_id, title, content)
+        return result
 
 
 def _create_script(
@@ -292,6 +299,9 @@ def update_script(
         if expected_content_revision is not None:
             result["content_revision"] = _revision(current_content)
             result["offline_applied"] = True
+        fountain_mirror.write_mirror(
+            get_projects_dir(), project_id, script_id, meta.get("title", "Untitled"), current_content,
+        )
         return result
 
 
@@ -340,6 +350,9 @@ def duplicate_script(project_id: str, script_id: str) -> dict:
         json.dumps(content, indent=2), encoding="utf-8"
     )
 
+    if content:
+        fountain_mirror.write_mirror(get_projects_dir(), project_id, new_id, meta["title"], content)
+
     return {"meta": meta, "content": content}
 
 
@@ -363,6 +376,8 @@ def delete_script(project_id: str, script_id: str) -> dict:
 
         if not meta_file.exists():
             raise FileNotFoundError(f"Script '{script_id}' not found")
+
+        fountain_mirror.remove_mirror(get_projects_dir(), script_id)
 
         if trash_service.enabled():
             return trash_service.trash_script(project_id, script_id, scripts_path)

@@ -10,6 +10,7 @@ from filelock import FileLock
 
 from app.config import get_projects_dir, project_dir as resolved_project_dir
 from app.services import trash_service
+from app.services import fountain_mirror
 
 
 def _slugify(name: str) -> str:
@@ -162,6 +163,7 @@ def delete_project(project_id: str) -> dict:
     project_dir = get_projects_dir() / project_id
     if not project_dir.exists():
         raise FileNotFoundError(f"Project '{project_id}' not found")
+    fountain_mirror.remove_project_mirrors(get_projects_dir(), project_id)
     if trash_service.enabled():
         return trash_service.trash_project(project_id)
     try:
