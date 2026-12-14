@@ -372,9 +372,11 @@ const CollabLoginDialog: React.FC<CollabLoginDialogProps> = ({ onClose, onSucces
                   <span>
                     <Trans ns="collab" i18nKey="login.noAccount" values={{ email: noAccountEmail }} components={{ strong: <strong /> }} />
                   </span>
-                  <button type="button" className="settings-auth-notice-action" onClick={() => goToCreateAccount(noAccountEmail)}>
-                    {t('login.createAccount')}
-                  </button>
+                  {serverConfig?.registrationOpen !== false && (
+                    <button type="button" className="settings-auth-notice-action" onClick={() => goToCreateAccount(noAccountEmail)}>
+                      {t('login.createAccount')}
+                    </button>
+                  )}
                 </div>
               ) : sessionEndedEmail ? (
                 <div className="settings-auth-notice" role="status">
@@ -393,6 +395,10 @@ const CollabLoginDialog: React.FC<CollabLoginDialogProps> = ({ onClose, onSucces
                   >
                     {t('login.forgotPassword')}
                   </button>
+                </div>
+              ) : !knownUser && serverConfig?.registrationOpen === false ? (
+                <div className="settings-auth-notice">
+                  <span>{t('login.registrationClosedNotice')}</span>
                 </div>
               ) : !knownUser && (
                 <div className="settings-auth-notice">

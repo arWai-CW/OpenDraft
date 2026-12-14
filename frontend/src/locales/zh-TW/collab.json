@@ -110,7 +110,8 @@
       "notLoaded": "Google 未載入",
       "noCredential": "無憑證",
       "cancelled": "Google 登入已取消"
-    }
+    },
+    "registrationClosedNotice": "此伺服器不開放註冊新帳號。請使用擁有者提供給您的帳號登入。"
   },
   "join": {
     "title": "加入協作會議",

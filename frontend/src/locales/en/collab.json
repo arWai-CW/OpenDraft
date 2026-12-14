@@ -110,7 +110,8 @@
       "notLoaded": "Google not loaded",
       "noCredential": "No credential",
       "cancelled": "Google sign-in cancelled"
-    }
+    },
+    "registrationClosedNotice": "This server does not take new accounts. Sign in with the account its owner gave you."
   },
   "join": {
     "title": "Join Collaboration Session",
