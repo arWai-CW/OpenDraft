@@ -26,6 +26,7 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { ApiError, api } from '../services/api';
+import { serverLabel } from '../config';
 import { cloudApi } from '../services/cloudApi';
 import { offlineCloud } from '../services/offlineCloud';
 import { projectApi } from '../services/projectApi';
@@ -300,7 +301,7 @@ const SortableScriptRow: React.FC<SortableScriptRowProps> = ({
     t('list.created', { date: formatDate(script.created_at) }),
     t('list.modified', { date: formatDate(script.updated_at) }),
     formatSize(script.size_bytes),
-    source === 'cloud' ? t('list.storedCloud') : t('list.storedLocal'),
+    source === 'cloud' ? t('list.storedCloud', { server: serverLabel() }) : t('list.storedLocal'),
   ].join('\n');
 
   return (
@@ -549,7 +550,7 @@ const ScriptCard: React.FC<ScriptCardProps> = ({
         title={[
           t('list.created', { date: formatDate(script.created_at) }),
           t('list.modified', { date: formatDate(script.updated_at) }),
-          source === 'cloud' ? t('list.storedCloud') : t('list.storedLocal'),
+          source === 'cloud' ? t('list.storedCloud', { server: serverLabel() }) : t('list.storedLocal'),
         ].join('\n')}
       >
         {routeProject && <SyncItemPill projectId={routeProject} items={[`script:${script.id}`, `title:${script.id}`]} />}

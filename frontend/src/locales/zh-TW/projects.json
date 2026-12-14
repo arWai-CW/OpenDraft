@@ -246,7 +246,7 @@
     "screenplays_other": "{{count}} 劇本",
     "savedTo": "已儲存至 {{folder}}",
     "folderBadge": "資料夾",
-    "storedCloud": "儲存於 OpenDraft Cloud",
+    "storedCloud": "儲存於{{server}}",
     "storedLocal": "儲存於此裝置",
     "cloudBadge": "雲端",
     "localBadge": "本機",
@@ -270,6 +270,7 @@
     "title": "專案",
     "onThisDevice": "在此裝置上",
     "serverTitle": "此應用程式所連線的伺服器",
+    "selfHostedServer": "此伺服器",
     "sort": {
       "custom": "自訂排序",
       "created": "建立時間",
@@ -321,7 +322,8 @@
     "newProjectItem": "新專案…",
     "open": "開啟",
     "color": "顏色",
-    "pinnedMark": "已固定"
+    "pinnedMark": "已固定",
+    "thisServer": "此伺服器"
   },
   "view": {
     "file": {

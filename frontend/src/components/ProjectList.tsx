@@ -25,7 +25,7 @@ import { offlineCloud } from '../services/offlineCloud';
 import { forgetLastSessionFor } from '../services/lastSession';
 import { activeCloudCounterparts } from '../services/deviceProjectSync';
 import { isWeb, isDesktopTauri } from '../services/platform';
-import { getApiBase } from '../config';
+import { getApiBase, isSaasApi, serverLabel } from '../config';
 import { useProjectStore } from '../stores/projectStore';
 import { useSettingsStore } from '../stores/settingsStore';
 import type { ProjectInfo } from '../services/api';
@@ -145,7 +145,7 @@ const SortableCard: React.FC<SortableCardProps> = ({
   const detailsTitle = [
     t('list.created', { date: formatDate(project.created_at) }),
     t('list.modified', { date: formatDate(project.updated_at) }),
-    source === 'cloud' ? t('list.storedCloud') : t('list.storedLocal'),
+    source === 'cloud' ? t('list.storedCloud', { server: serverLabel() }) : t('list.storedLocal'),
   ].join('\n');
 
   return (
@@ -645,8 +645,12 @@ const ProjectList: React.FC = () => {
           <h1 className="project-list-title">{t('list.title')}</h1>
           {WEB_ONLY_CLOUD ? (
             <span className="project-list-subtitle">
-              {'OpenDraft Cloud' /* i18n-ignore: product name */}
-              {getApiBase() && (
+              {isSaasApi() ? (
+                'OpenDraft Cloud' /* i18n-ignore: product name */
+              ) : (
+                <span title={getApiBase() || undefined}>{t('list.selfHostedServer')}</span>
+              )}
+              {isSaasApi() && getApiBase() && (
                 <>
                   {' · '}
                   <span title={t('list.serverTitle')}>{getApiBase()}</span>

@@ -255,7 +255,7 @@
     "screenplays_other": "{{count}} screenplays",
     "savedTo": "Saved to {{folder}}",
     "folderBadge": "Folder",
-    "storedCloud": "Stored on OpenDraft Cloud",
+    "storedCloud": "Stored on {{server}}",
     "storedLocal": "Stored on this device",
     "cloudBadge": "Cloud",
     "localBadge": "Local",
@@ -280,6 +280,7 @@
     "title": "Projects",
     "onThisDevice": "On this device",
     "serverTitle": "Server this app is talking to",
+    "selfHostedServer": "This server",
     "sort": {
       "custom": "Custom Order",
       "created": "Created",
@@ -331,7 +332,8 @@
     "newProjectItem": "New Project…",
     "open": "Open",
     "color": "Color",
-    "pinnedMark": "Pinned"
+    "pinnedMark": "Pinned",
+    "thisServer": "this server"
   },
   "view": {
     "file": {

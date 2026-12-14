@@ -64,6 +64,8 @@ function isLoopbackUrl(raw: string): boolean {
   }
 }
 
+import { t as tr } from './i18n';
+
 function computeApiBase(): string {
   const stored = loadStoredCloudApi();
   if (stored) return normalizeApiBase(stored);
@@ -95,6 +97,31 @@ export function getApiBase(): string {
 }
 
 export const API_BASE: string = computeApiBase();
+
+/**
+ * True when the configured API is the hosted SaaS backend — the only place
+ * "OpenDraft Cloud" is an accurate label. A self-hosted web build resolves
+ * the API to its own origin, so product UI keyed off this can say "this
+ * server" instead of implying the scripts live on someone else's.
+ */
+export function isSaasApi(): boolean {
+  try {
+    return new URL(getApiBase()).hostname === 'open-draft.com';
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * What to call the storage server in UI copy: the product's cloud name on
+ * the hosted service, or "this server" (translated) when self-hosted — the
+ * literal hostname would leak machine names into screenshots for no benefit,
+ * and the full URL is one tooltip away.
+ */
+export function serverLabel(): string {
+  if (isSaasApi()) return 'OpenDraft Cloud'; /* i18n-ignore: product name */
+  return tr('projects:list.thisServer');
+}
 
 /** Server root without the /api suffix (used for asset URLs, etc.) */
 export const SERVER_BASE: string = API_BASE.replace(/\/api$/, '');

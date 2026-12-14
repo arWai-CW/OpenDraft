@@ -13,6 +13,7 @@ import DemoBanner from './components/DemoBanner';
 import UpdateBanner from './components/UpdateBanner';
 import AuthGate from './components/AuthGate';
 import AuthBootstrap from './components/AuthBootstrap';
+import LoginWall from './components/LoginWall';
 import StorageFallbackDialog from './components/StorageFallbackDialog';
 import SaveErrorDialog from './components/SaveErrorDialog';
 import OneDriveWarningDialog from './components/OneDriveWarningDialog';
@@ -96,6 +97,7 @@ function App() {
       <Toast />
       <AuthGate />
       <AuthBootstrap />
+      <LoginWall />
       <StorageFallbackDialog />
       <SaveErrorDialog />
       <OneDriveWarningDialog />

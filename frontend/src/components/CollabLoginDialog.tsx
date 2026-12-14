@@ -14,6 +14,13 @@ import { t as tr } from '../i18n';
 interface CollabLoginDialogProps {
   onClose: () => void;
   onSuccess: () => void;
+  /**
+   * Standalone (login-wall) presentation: no backdrop click-out and no cancel
+   * button, because there is nothing to return to until the user signs in.
+   * onClose is still required — it fires only where cancel has meaning inside
+   * a sub-flow — but the usual ways to dismiss the dialog are not offered.
+   */
+  standalone?: boolean;
 }
 
 // Optional: remember the email only (never the password). Refreshes across
@@ -33,7 +40,7 @@ function clearRememberedEmail() {
   try { localStorage.removeItem(REMEMBERED_EMAIL_KEY); } catch { /* ignore */ }
 }
 
-const CollabLoginDialog: React.FC<CollabLoginDialogProps> = ({ onClose, onSuccess }) => {
+const CollabLoginDialog: React.FC<CollabLoginDialogProps> = ({ onClose, onSuccess, standalone = false }) => {
   const { t } = useTranslation(['collab', 'common']);
   const savedEmail = loadRememberedEmail();
   // The account whose session ended on its own (expired, refused) — offered
@@ -229,7 +236,7 @@ const CollabLoginDialog: React.FC<CollabLoginDialogProps> = ({ onClose, onSucces
       else if (tab === 'login') handleLogin();
       else handleRegister();
     } else if (e.key === 'Escape') {
-      onClose();
+      if (!standalone) onClose();
     }
   };
 
@@ -238,7 +245,7 @@ const CollabLoginDialog: React.FC<CollabLoginDialogProps> = ({ onClose, onSucces
   // confines fixed children to its bounds, which made the dialog open but
   // appear off-screen / clipped — so it looked like the tap did nothing.
   return createPortal(
-    <ModalOverlay className="dialog-overlay" onClick={onClose}>
+    <ModalOverlay className="dialog-overlay" onClick={standalone ? undefined : onClose}>
       <div
         className="dialog-box"
         style={{ maxWidth: 440 }}
@@ -396,7 +403,10 @@ const CollabLoginDialog: React.FC<CollabLoginDialogProps> = ({ onClose, onSucces
                     {t('login.forgotPassword')}
                   </button>
                 </div>
-              ) : !knownUser && serverConfig?.registrationOpen === false ? (
+              ) : serverConfig?.registrationOpen === false ? (
+                // Registration closed: everyone gets the explanation — a
+                // first-time visitor most of all, but a returning user has
+                // no other way to learn why there is no sign-up tab.
                 <div className="settings-auth-notice">
                   <span>{t('login.registrationClosedNotice')}</span>
                 </div>
@@ -573,10 +583,12 @@ const CollabLoginDialog: React.FC<CollabLoginDialogProps> = ({ onClose, onSucces
           )}
         </div>
 
-        <div className="dialog-footer">
-          <div style={{ flex: 1 }} />
-          <button className="dialog-btn" onClick={onClose}>{t('common:cancel')}</button>
-        </div>
+        {!standalone && (
+          <div className="dialog-footer">
+            <div style={{ flex: 1 }} />
+            <button className="dialog-btn" onClick={onClose}>{t('common:cancel')}</button>
+          </div>
+        )}
       </div>
     </ModalOverlay>,
     document.body,
