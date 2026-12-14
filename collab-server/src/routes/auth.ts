@@ -151,6 +151,10 @@ function deviceResponse(row: {
 
 router.post('/register', veryStrictLimiter, async (req, res) => {
   try {
+    if (!config.allowRegistration) {
+      res.status(403).json({ error: 'Sign-up is closed on this server. Ask the owner for an account.' });
+      return;
+    }
     const parsed = registerSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({ error: 'Invalid input', details: parsed.error.flatten().fieldErrors });
@@ -652,6 +656,8 @@ router.get('/config', (req, res) => {
     // SMTP, the new-device code can't be delivered, so enabling it would
     // lock users out of new devices.
     smtpConfigured: Boolean(config.smtpHost),
+    /** False: the sign-up tab should say the server is invite-only. */
+    registrationOpen: config.allowRegistration,
   });
 });
 

@@ -197,6 +197,8 @@ export interface CollabServerConfig {
   emailVerificationRequired: boolean;
   /** Whether outbound SMTP is configured. When false, 2FA cannot be enabled. */
   smtpConfigured?: boolean;
+  /** False: this server does not take sign-ups; hide the register tab. */
+  registrationOpen?: boolean;
 }
 
 export interface DeviceRecord {

@@ -270,6 +270,7 @@ const CollabLoginDialog: React.FC<CollabLoginDialogProps> = ({ onClose, onSucces
             <button
               className={`settings-auth-tab ${tab === 'register' ? 'active' : ''}`}
               onClick={() => { setTab('register'); setForgotMode(null); }}
+              hidden={serverConfig?.registrationOpen === false}
             >
               {t('login.createAccount')}
             </button>
